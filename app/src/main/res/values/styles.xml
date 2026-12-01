@@ -1,0 +1,10 @@
+<resources>
+    <string name="app_name">端侧人脸实验</string>
+    <style name="AppTheme" parent="android:style/Theme.Material.NoActionBar">
+        <item name="android:fontFamily">sans</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+        <item name="android:windowBackground">#101719</item>
+        <item name="android:colorAccent">#83E2BF</item>
+    </style>
+</resources>
