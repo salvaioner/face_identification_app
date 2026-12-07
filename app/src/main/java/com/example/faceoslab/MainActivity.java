@@ -5,9 +5,11 @@ import android.app.AlertDialog;
 import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.content.res.Configuration;
-import android.graphics.Color;
+import android.content.res.ColorStateList;
 import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
+import android.graphics.drawable.RippleDrawable;
+import android.graphics.drawable.StateListDrawable;
 import android.hardware.display.DisplayManager;
 import android.net.Uri;
 import android.os.Bundle;
@@ -16,6 +18,7 @@ import android.os.Handler;
 import android.os.Looper;
 import android.os.Process;
 import android.os.SystemClock;
+import android.text.TextUtils;
 import android.util.Log;
 import android.util.Size;
 import android.view.FrameMetrics;
@@ -31,6 +34,7 @@ import android.widget.ScrollView;
 import android.widget.TextView;
 import android.widget.Toast;
 import androidx.activity.ComponentActivity;
+import androidx.activity.OnBackPressedCallback;
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.camera.core.CameraSelector;
@@ -58,9 +62,11 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
 public final class MainActivity extends ComponentActivity {
-    private static final int BACKGROUND = 0xff101719, PANEL = 0xff1b282b;
-    private static final int TEXT = 0xffedf5f3, MUTED = 0xffadc0bc, MINT = 0xff83e2bf;
-    private static final int WARNING = 0xffffac9e;
+    private static final int BACKGROUND = 0xff11121b, PANEL = 0xff1c1d29, BORDER = 0xff343545;
+    private static final int TEXT = 0xfff4f3fb, MUTED = 0xffb6b6cb, ACCENT = 0xffc7bcff;
+    private static final int MINT = 0xff8ee5bf, WARNING = 0xffffb3a8;
+    private static final int[][] DISABLED_STATES = {{-android.R.attr.state_enabled}, {}};
+    private static final String[] CONFIG_NAMES = {"进程模式", "模型线程", "在途上限", "识别模型"};
     private final Handler main = new Handler(Looper.getMainLooper());
     private final ExecutorService cameraThread = Executors.newSingleThreadExecutor(r -> new Thread(r, "face-camera"));
     private final ExecutorService disk = Executors.newSingleThreadExecutor(r -> new Thread(r, "face-metrics-io"));
@@ -72,9 +78,12 @@ public final class MainActivity extends ComponentActivity {
     private Pipeline pipeline;
     private PreviewView preview;
     private FaceOverlay overlay;
+    private View home, statusDot;
     private ScrollView dashboard;
-    private TextView outcome, detail, debugText;
-    private Button debugButton, permissionButton, crashButton, enrollButton;
+    private TextView pageTitle, outcome, detail, timingText, processText, queueText, resourceText;
+    private Button homeTab, systemTab, permissionButton, crashButton, enrollButton;
+    private final Button[] configButtons = new Button[CONFIG_NAMES.length];
+    private OnBackPressedCallback returnToCamera;
     private ProcessCameraProvider camera;
     private ImageAnalysis analysis;
     private Preview cameraPreview;
@@ -84,6 +93,7 @@ public final class MainActivity extends ComponentActivity {
     private Pipeline.Result latest;
     private Enrollment enrollment;
     private int cameraRotation = Surface.ROTATION_0;
+    private int boundWidth, boundHeight;
     private long lastResourceTick, lastCpu, lastSampleUptime, lateFrames, windowFrames;
     private volatile int pssKb;
     private double cpuPercent;
@@ -95,6 +105,7 @@ public final class MainActivity extends ComponentActivity {
     private final ActivityResultLauncher<String> cameraPermission =
             registerForActivityResult(new ActivityResultContracts.RequestPermission(), granted -> {
                 permissionButton.setVisibility(granted ? View.GONE : View.VISIBLE);
+                updateEnrollmentButton();
                 if (granted) openCamera();
                 else show("相机权限未授权", "点下方按钮重试，或在系统应用设置中授权。", WARNING);
             });
@@ -125,12 +136,13 @@ public final class MainActivity extends ComponentActivity {
             long now = SystemClock.elapsedRealtime();
             if (enrollment != null && SystemClock.elapsedRealtimeNanos() > enrollment.deadline()) {
                 enrollment = null;
+                updateEnrollmentButton();
                 toast("注册超时，请保持单张真人脸在镜头内");
             }
             if (latest != null && SystemClock.elapsedRealtimeNanos() - latest.sample().callback > 1_800_000_000L) {
                 latest = null;
                 overlay.display(null);
-                if (analysis != null && !cameraProblem) show("等待推理结果", padHint(), MUTED);
+                if (analysis != null && !cameraProblem) show("等待画面分析", "请面向前置摄像头", MUTED);
             }
             if (now - lastResourceTick >= 1500) {
                 long uptime = SystemClock.uptimeMillis();
@@ -142,8 +154,6 @@ public final class MainActivity extends ComponentActivity {
                 if (dashboard.isShown()) disk.execute(() -> pssKb = (int) Math.min(Integer.MAX_VALUE, Debug.getPss()));
             }
             if (dashboard.isShown()) updateDashboard();
-            enrollButton.setEnabled(enrollment == null && latest != null && latest.embedding() != null
-                    && SystemClock.elapsedRealtimeNanos() - latest.sample().callback < 1_000_000_000L);
             main.postDelayed(this, 500);
         }
     };
@@ -157,8 +167,12 @@ public final class MainActivity extends ComponentActivity {
         pipeline = new Pipeline(this, pad, identities, this::render);
         displays = getSystemService(DisplayManager.class);
         buildUi();
+        returnToCamera = new OnBackPressedCallback(false) {
+            @Override public void handleOnBackPressed() { showDashboard(false); }
+        };
+        getOnBackPressedDispatcher().addCallback(this, returnToCamera);
         getWindow().addOnFrameMetricsAvailableListener(frameMonitor, main);
-        if (saved != null && saved.getBoolean("dashboard")) toggleDashboard();
+        showDashboard(saved != null && saved.getBoolean("dashboard"));
         if (saved == null && !hasCameraPermission()) cameraPermission.launch(Manifest.permission.CAMERA);
     }
 
@@ -177,6 +191,7 @@ public final class MainActivity extends ComponentActivity {
         displays.registerDisplayListener(displayListener, main);
         pad.setEnabled(config.remote());
         pipeline.start(config, metrics);
+        updateEnrollmentButton();
         if (hasCameraPermission()) openCamera();
         else {
             permissionButton.setVisibility(View.VISIBLE);
@@ -190,6 +205,7 @@ public final class MainActivity extends ComponentActivity {
         main.removeCallbacks(refresh);
         displays.unregisterDisplayListener(displayListener);
         enrollment = null;
+        updateEnrollmentButton();
         latest = null;
         overlay.display(null);
         pipeline.pause();
@@ -241,7 +257,8 @@ public final class MainActivity extends ComponentActivity {
     private void bindCamera() {
         if (!foreground || camera == null || !hasCameraPermission()) return;
         int rotation = preview.getDisplay() == null ? Surface.ROTATION_0 : preview.getDisplay().getRotation();
-        if (analysis != null && rotation == cameraRotation) return;
+        if (analysis != null && rotation == cameraRotation
+                && preview.getWidth() == boundWidth && preview.getHeight() == boundHeight) return;
         ViewPort viewPort = preview.getViewPort(rotation);
         if (viewPort == null) return;
         try {
@@ -256,6 +273,8 @@ public final class MainActivity extends ComponentActivity {
             overlay.display(null);
             pipeline.start(config, metrics);
             cameraRotation = rotation;
+            boundWidth = preview.getWidth();
+            boundHeight = preview.getHeight();
             cameraPreview = new Preview.Builder().setTargetRotation(rotation).build();
             cameraPreview.setSurfaceProvider(preview.getSurfaceProvider());
             ResolutionSelector selector = new ResolutionSelector.Builder()
@@ -269,7 +288,7 @@ public final class MainActivity extends ComponentActivity {
             UseCaseGroup group = new UseCaseGroup.Builder().setViewPort(viewPort)
                     .addUseCase(cameraPreview).addUseCase(analysis).build();
             cameraProblem = false;
-            show("正在启动前摄分析", padHint(), MUTED);
+            show("正在打开前摄", "相机就绪后会自动开始识别", MUTED);
             cameraStates = camera.bindToLifecycle(this, CameraSelector.DEFAULT_FRONT_CAMERA, group)
                     .getCameraInfo().getCameraState();
             cameraStates.observe(this, state -> {
@@ -291,18 +310,23 @@ public final class MainActivity extends ComponentActivity {
         latest = result;
         overlay.display(result);
         Metrics.Sample sample = result.sample();
-        String live = sample.rawLive < 0 ? "活体等待"
-                : String.format(Locale.CHINA, "活体分数 %.2f  ·  平滑 %.2f", sample.rawLive, sample.stableLive);
-        String similarity = sample.similarity >= -1 && result.embedding() != null
-                ? String.format(Locale.CHINA, "  ·  相似度 %.3f", sample.similarity) : "";
-        int tint = "attack".equals(sample.outcome) || "error".equals(sample.outcome) ? WARNING
-                : "matched".equals(sample.outcome) ? MINT : TEXT;
-        show(result.state(), live + similarity, tint);
+        String live = String.format(Locale.CHINA, "活体 %.2f", sample.stableLive);
+        switch (sample.outcome) {
+            case "matched" -> show(result.state(), live + similarity(sample), MINT);
+            case "unknown" -> show("未知身份", live + (sample.similarity >= -1
+                    ? similarity(sample) : "  ·  可注册至本机"), ACCENT);
+            case "no_face" -> show("等待人脸", "请面向前置摄像头", MUTED);
+            case "multiple_faces" -> show("画面中有多张脸", "请保持一人入镜", WARNING);
+            case "stabilizing" -> show("正在确认活体", "请保持正脸片刻", ACCENT);
+            case "attack" -> show("活体未通过", live + "  ·  请让真人正对镜头", WARNING);
+            default -> show("暂时无法识别", result.state(), WARNING);
+        }
         Enrollment pending = enrollment;
         if (pending != null && result.embedding() != null && sample.callback >= pending.request()
                 && SystemClock.elapsedRealtimeNanos() <= pending.deadline()
                 && SystemClock.elapsedRealtimeNanos() - sample.callback < 1_000_000_000L) {
             enrollment = null;
+            updateEnrollmentButton();
             disk.execute(() -> {
                 String message = identities.enroll(pending.name(), result.embedding(), sample.config.int8());
                 main.post(() -> { if (!isDestroyed()) toast(message); });
@@ -311,22 +335,34 @@ public final class MainActivity extends ComponentActivity {
         return true;
     }
 
-    private String padHint() { return config.remote() ? "双进程 · " + pad.status : "单进程 · 本地 CPU"; }
+    private String similarity(Metrics.Sample sample) {
+        return String.format(Locale.CHINA, "  ·  相似度 %.3f", sample.similarity);
+    }
 
     private void show(String title, String caption, int tint) {
-        outcome.setText(title);
-        outcome.setTextColor(tint);
-        detail.setText(caption);
+        setText(outcome, title);
+        setText(detail, caption);
+        if (outcome.getCurrentTextColor() != tint) {
+            outcome.setTextColor(tint);
+            statusDot.setBackground(shape(tint, 4));
+        }
     }
 
     private void promptEnrollment() {
-        if (latest == null || latest.embedding() == null) return;
+        if (enrollment != null) {
+            enrollment = null;
+            updateEnrollmentButton();
+            return;
+        }
         EditText input = new EditText(this);
         input.setSingleLine(true);
         input.setHint("名称或实验编号");
-        AlertDialog dialog = new AlertDialog.Builder(this).setTitle("经同意注册")
+        FrameLayout form = new FrameLayout(this);
+        form.setPadding(dp(24), dp(4), dp(24), 0);
+        form.addView(input, new FrameLayout.LayoutParams(-1, -2));
+        AlertDialog dialog = new AlertDialog.Builder(this).setTitle("注册人脸")
                 .setMessage("仅在本人同意后注册。应用会在本机保存人脸特征向量，可随时删除。")
-                .setView(input).setNegativeButton("取消", null).setPositiveButton("同意并采集", null).create();
+                .setView(form).setNegativeButton("取消", null).setPositiveButton("同意并采集", null).create();
         dialog.setOnShowListener(ignored -> dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(view -> {
             String name = input.getText().toString().trim();
             if (name.isEmpty() || name.length() > 30 || name.chars().anyMatch(Character::isISOControl)) {
@@ -335,10 +371,16 @@ public final class MainActivity extends ComponentActivity {
             }
             long now = SystemClock.elapsedRealtimeNanos();
             enrollment = new Enrollment(name, now, now + 8_000_000_000L);
+            updateEnrollmentButton();
             dialog.dismiss();
             toast("请面向前摄，正在采集通过活体检测的画面");
         }));
         dialog.show();
+    }
+
+    private void updateEnrollmentButton() {
+        enrollButton.setEnabled(hasCameraPermission());
+        setText(enrollButton, enrollment == null ? "注册人脸" : "取消采集");
     }
 
     private void manageTemplates() {
@@ -363,7 +405,6 @@ public final class MainActivity extends ComponentActivity {
     private void configure(int field) {
         String[][] labels = {{"单进程", "双进程"}, {"1", "2", "4"}, {"1 · 忙时丢帧", "4 · 短队列", "12 · 长队列"},
                 {"FP32 · 基线", "INT8 · 量化"}};
-        String[] titles = {"进程模式", "模型算子线程数", "在途任务上限", "识别模型精度"};
         int[] threads = {1, 2, 4}, capacities = {1, 4, 12};
         int checked = switch (field) {
             case 0 -> config.remote() ? 1 : 0;
@@ -371,7 +412,7 @@ public final class MainActivity extends ComponentActivity {
             case 2 -> config.capacity() == 1 ? 0 : config.capacity() == 4 ? 1 : 2;
             default -> config.int8() ? 1 : 0;
         };
-        new AlertDialog.Builder(this).setTitle(titles[field]).setSingleChoiceItems(labels[field], checked, (dialog, item) -> {
+        new AlertDialog.Builder(this).setTitle(CONFIG_NAMES[field]).setSingleChoiceItems(labels[field], checked, (dialog, item) -> {
             dialog.dismiss();
             if (item == checked) return;
             config = switch (field) {
@@ -382,18 +423,24 @@ public final class MainActivity extends ComponentActivity {
             };
             latest = null;
             enrollment = null;
+            updateEnrollmentButton();
             overlay.display(null);
             pad.setEnabled(config.remote());
             pipeline.start(config, metrics);
-            show("应用新配置", padHint(), MUTED);
+            show("正在切换配置", "相机继续运行", MUTED);
             updateDashboard();
         }).setNegativeButton("取消", null).show();
     }
 
-    private void toggleDashboard() {
-        boolean show = dashboard.getVisibility() != View.VISIBLE;
+    private void showDashboard(boolean show) {
+        // Keep the camera surface laid out while the opaque system page covers it.
         dashboard.setVisibility(show ? View.VISIBLE : View.GONE);
-        debugButton.setText(show ? "返回预览" : "系统状态");
+        home.setImportantForAccessibility(show ? View.IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS
+                : View.IMPORTANT_FOR_ACCESSIBILITY_AUTO);
+        homeTab.setSelected(!show);
+        systemTab.setSelected(show);
+        pageTitle.setText(show ? "系统状态" : "端侧人脸");
+        returnToCamera.setEnabled(show);
         if (show) updateDashboard();
     }
 
@@ -401,25 +448,39 @@ public final class MainActivity extends ComponentActivity {
         int permits = pipeline.available();
         Metrics.Sample s = latest == null ? null : latest.sample();
         String stages = s == null ? "等待分析帧" : String.format(Locale.CHINA,
-                "检测 %.1f  裁剪 %.1f  活体 %.1f  识别 %.1f ms\n帧 #%d · 排队 %.1f ms",
-                Metrics.ms(s.detectNs), Metrics.ms(s.cropNs), Metrics.ms(s.padNs), Metrics.ms(s.identityNs),
-                s.id, Metrics.ms(Math.max(0, s.started - s.queued)));
+                "检测 %s  ·  裁剪 %s\n活体 %s  ·  识别 %s\n帧 #%d  ·  排队 %.1f ms%s",
+                duration(s.detectNs), duration(s.cropNs), duration(s.padNs), duration(s.identityNs),
+                s.id, Metrics.ms(Math.max(0, s.started - s.queued)),
+                s.rawLive < 0 ? "" : String.format(Locale.CHINA, "\n活体分数 %.2f  ·  平滑 %.2f", s.rawLive, s.stableLive));
         String remote = config.remote() ? String.format(Locale.CHINA,
-                "推理进程 PID %d · face-pad TID %d\n连接 %s · 累计请求 %d · 失败 %d\n最近 IPC 往返 %.1f ms · 服务 PSS %.1f MiB",
+                "推理 PID %d  ·  face-pad TID %d\n%s  ·  请求 %d  ·  失败 %d\nIPC 往返 %s  ·  PSS %s",
                 pad.pid, pad.tid, pad.status, pad.requests(), pad.failures(),
-                Metrics.ms(pad.lastRtt()), pad.pss / 1024.0) : "活体模型由主进程的 face-ai 执行";
-        String resource = String.format(Locale.CHINA,
-                "主进程 CPU %.1f%%（单核=100%%） · PSS %s\n窗口慢帧 %d / %d（按屏幕刷新周期）",
-                cpuPercent, pssKb == 0 ? "采集中" : String.format(Locale.CHINA, "%.1f MiB", pssKb / 1024.0),
-                lateFrames, windowFrames);
-        debugText.setText(String.format(Locale.CHINA,
-                "%s · ORT %d 线程 · SFace %s\n\n主进程 PID %d · UI TID %d\nface-camera TID %d · face-ai TID %d\n%s\n\n"
-                        + "信号量许可 %d/%d · 在途 %d\n已处理 %d · 应用丢帧 %d · 错误 %d\n工作线程 %s\n\n%s\n%s\n\n%s",
-                config.remote() ? "双进程" : "单进程", config.threads(), config.int8() ? "INT8" : "FP32",
-                Process.myPid(), Process.myTid(), pipeline.cameraTid, pipeline.aiTid, remote,
+                duration(pad.lastRtt()), pss(pad.pss)) : "活体模型由主进程的 face-ai 执行";
+        setText(timingText, stages + "\n" + metrics.recent());
+        setText(processText, String.format(Locale.CHINA,
+                "主进程 PID %d  ·  UI TID %d\nface-camera TID %d  ·  face-ai TID %d\n%s",
+                Process.myPid(), Process.myTid(), pipeline.cameraTid, pipeline.aiTid, remote));
+        setText(queueText, String.format(Locale.CHINA,
+                "信号量许可 %d/%d  ·  在途 %d\n已处理 %d  ·  丢帧 %d  ·  错误 %d\n工作线程 %s",
                 permits, config.capacity(), config.capacity() - permits, metrics.processed.get(),
-                metrics.dropped.get(), metrics.errors.get(), pipeline.task, stages, metrics.recent(), resource));
+                metrics.dropped.get(), metrics.errors.get(), pipeline.task));
+        setText(resourceText, String.format(Locale.CHINA,
+                "主进程 CPU %.1f%%（单核为 100%%）\nPSS %s  ·  窗口慢帧 %d/%d",
+                cpuPercent, pss(pssKb), lateFrames, windowFrames));
+        String[] values = {config.remote() ? "双进程" : "单进程", config.threads() + " 线程",
+                String.valueOf(config.capacity()), config.int8() ? "INT8" : "FP32"};
+        for (int i = 0; i < values.length; i++) {
+            setText(configButtons[i], CONFIG_NAMES[i] + "\n" + values[i]);
+        }
         crashButton.setEnabled(config.remote() && pad.isConnected());
+    }
+
+    private static String duration(long ns) {
+        return ns == 0 ? "—" : String.format(Locale.CHINA, "%.1f ms", Metrics.ms(ns));
+    }
+
+    private static String pss(int kb) {
+        return kb == 0 ? "—" : String.format(Locale.CHINA, "%.1f MiB", kb / 1024.0);
     }
 
     private void exportMetrics() {
@@ -457,85 +518,139 @@ public final class MainActivity extends ComponentActivity {
         boolean landscape = getResources().getConfiguration().orientation == Configuration.ORIENTATION_LANDSCAPE;
         LinearLayout root = column();
         root.setBackgroundColor(BACKGROUND);
+        int spacing = dp(16);
         ViewCompat.setOnApplyWindowInsetsListener(root, (view, insets) -> {
             Insets bars = insets.getInsets(WindowInsetsCompat.Type.systemBars() | WindowInsetsCompat.Type.displayCutout());
-            view.setPadding(bars.left + dp(14), bars.top + dp(8), bars.right + dp(14), bars.bottom + dp(8));
+            view.setPadding(bars.left + spacing, bars.top, bars.right + spacing, bars.bottom);
             return insets;
         });
         LinearLayout header = new LinearLayout(this);
         header.setGravity(Gravity.CENTER_VERTICAL);
-        LinearLayout title = column();
-        title.addView(label("端侧人脸实验", 22, TEXT, true));
-        title.addView(label("前置摄像头 · 离线运行", 12, MUTED, false));
-        header.addView(title, new LinearLayout.LayoutParams(0, -2, 1));
-        debugButton = button("系统状态", this::toggleDashboard);
-        header.addView(debugButton);
+        header.setPadding(0, dp(8), 0, dp(10));
+        pageTitle = label("端侧人脸", 23, TEXT, true);
+        ViewCompat.setAccessibilityHeading(pageTitle, true);
+        header.addView(pageTitle, new LinearLayout.LayoutParams(0, -2, 1));
+        TextView offline = label("离线运行", 12, ACCENT, true);
+        offline.setPadding(dp(10), dp(5), dp(10), dp(5));
+        offline.setBackground(shape(0xff29243e, 999));
+        header.addView(offline);
         root.addView(header, new LinearLayout.LayoutParams(-1, -2));
 
-        LinearLayout body = new LinearLayout(this);
+        FrameLayout pages = new FrameLayout(this);
+        root.addView(pages, new LinearLayout.LayoutParams(-1, 0, 1));
+        home = buildHome(landscape);
+        pages.addView(home, new FrameLayout.LayoutParams(-1, -1));
+        dashboard = buildDashboard();
+        pages.addView(dashboard, new FrameLayout.LayoutParams(-1, -1));
+        LinearLayout navigation = row(homeTab = tab("识别", () -> showDashboard(false)),
+                systemTab = tab("系统", () -> showDashboard(true)));
+        navigation.setPadding(dp(4), dp(4), dp(4), dp(4));
+        navigation.setBackground(shape(PANEL, 18));
+        addWithMargin(root, navigation, 8, 8);
+        setContentView(root);
+        ViewCompat.requestApplyInsets(root);
+    }
+
+    private View buildHome(boolean landscape) {
+        LinearLayout body = column();
         body.setOrientation(landscape ? LinearLayout.HORIZONTAL : LinearLayout.VERTICAL);
-        root.addView(body, new LinearLayout.LayoutParams(-1, 0, 1));
         FrameLayout stage = new FrameLayout(this);
-        stage.setBackground(shape(Color.BLACK, 14));
+        stage.setBackground(shape(0xff181925, 22));
         stage.setClipToOutline(true);
         LinearLayout.LayoutParams stageSize = landscape
-                ? new LinearLayout.LayoutParams(0, -1, 1) : new LinearLayout.LayoutParams(-1, 0, 1);
-        stageSize.setMargins(0, dp(5), 0, 0);
+                ? new LinearLayout.LayoutParams(0, -1, 1) : new LinearLayout.LayoutParams(-1, dp(270), 1);
         body.addView(stage, stageSize);
 
         preview = new PreviewView(this);
         preview.setScaleType(PreviewView.ScaleType.FILL_CENTER);
         preview.setImplementationMode(PreviewView.ImplementationMode.COMPATIBLE);
         preview.addOnLayoutChangeListener((v, left, top, right, bottom, oldLeft, oldTop, oldRight, oldBottom) -> {
-            if (foreground && analysis == null && right > left && bottom > top) preview.post(this::bindCamera);
+            if (foreground && right > left && bottom > top
+                    && (analysis == null || right - left != boundWidth || bottom - top != boundHeight)) {
+                preview.post(this::bindCamera);
+            }
         });
         stage.addView(preview, new FrameLayout.LayoutParams(-1, -1));
         overlay = new FaceOverlay(this, preview);
         stage.addView(overlay, new FrameLayout.LayoutParams(-1, -1));
 
-        dashboard = new ScrollView(this);
-        dashboard.setFillViewport(true);
-        dashboard.setBackgroundColor(PANEL);
-        dashboard.setVisibility(View.GONE);
-        stage.addView(dashboard, new FrameLayout.LayoutParams(-1, -1));
-        LinearLayout board = column();
-        board.setPadding(dp(12), dp(10), dp(12), dp(12));
-        dashboard.addView(board, new ScrollView.LayoutParams(-1, -2));
-        debugText = label("等待数据", 13, TEXT, false);
-        debugText.setLineSpacing(dp(2), 1f);
-        board.addView(debugText);
-        board.addView(row(button("进程", () -> configure(0)), button("线程", () -> configure(1))));
-        board.addView(row(button("在途上限", () -> configure(2)), button("识别模型", () -> configure(3))));
-        crashButton = button("终止推理进程", pad::crashForExperiment);
-        board.addView(row(crashButton, button("导出 CSV", this::exportMetrics)));
-        board.addView(button("开始新一轮记录", () -> {
-            metrics = new Metrics();
-            lateFrames = windowFrames = 0;
-            pipeline.start(config, metrics);
-            updateDashboard();
-            toast("已清空当前帧记录");
-        }));
+        LinearLayout actions = column();
+        LinearLayout card = card();
+        LinearLayout resultLine = new LinearLayout(this);
+        resultLine.setGravity(Gravity.CENTER_VERTICAL);
+        statusDot = new View(this);
+        statusDot.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+        statusDot.setBackground(shape(MUTED, 4));
+        LinearLayout.LayoutParams dotSize = new LinearLayout.LayoutParams(dp(8), dp(8));
+        dotSize.setMarginEnd(dp(9));
+        resultLine.addView(statusDot, dotSize);
+        outcome = label("等待摄像头", 19, MUTED, true);
+        outcome.setSingleLine(true);
+        outcome.setEllipsize(TextUtils.TruncateAt.END);
+        resultLine.addView(outcome, new LinearLayout.LayoutParams(0, -2, 1));
+        card.addView(resultLine, new LinearLayout.LayoutParams(-1, -2));
+        detail = label("相机就绪后会自动开始识别", 13, MUTED, false);
+        detail.setLines(2);
+        detail.setEllipsize(TextUtils.TruncateAt.END);
+        addWithMargin(card, detail, 5, 0);
+        actions.addView(card, new LinearLayout.LayoutParams(-1, -2));
 
-        LinearLayout card = column();
-        card.setBackground(shape(PANEL, 14));
-        card.setPadding(dp(12), dp(7), dp(12), dp(5));
-        if (landscape) card.setGravity(Gravity.CENTER_VERTICAL);
-        LinearLayout.LayoutParams cardSize = landscape
-                ? new LinearLayout.LayoutParams(dp(245), -1) : new LinearLayout.LayoutParams(-1, -2);
-        cardSize.setMargins(landscape ? dp(9) : 0, dp(5), 0, 0);
-        body.addView(card, cardSize);
-        outcome = label("等待摄像头", 17, TEXT, true);
-        outcome.setMaxLines(3);
-        detail = label("活体等待", 12, MUTED, false);
-        card.addView(outcome);
-        card.addView(detail);
-        enrollButton = button("注册人脸", this::promptEnrollment);
-        enrollButton.setEnabled(false);
-        card.addView(row(enrollButton, button("本机模板", this::manageTemplates)));
-        permissionButton = button("授权相机", this::askPermission);
+        enrollButton = button("注册人脸", this::promptEnrollment, true);
+        Button templates = button("本机模板", this::manageTemplates, false);
+        addWithMargin(actions, row(enrollButton, templates), 8, 0);
+        permissionButton = button("授权相机", this::askPermission, true);
         permissionButton.setVisibility(View.GONE);
-        card.addView(permissionButton);
-        setContentView(root);
+        addWithMargin(actions, permissionButton, 8, 0);
+        if (landscape) {
+            ScrollView right = scroll(actions);
+            LinearLayout.LayoutParams rightSize = new LinearLayout.LayoutParams(0, -1, .85f);
+            rightSize.setMarginStart(dp(12));
+            body.addView(right, rightSize);
+            return body;
+        }
+        addWithMargin(body, actions, 10, 0);
+        return scroll(body);
+    }
+
+    private ScrollView buildDashboard() {
+        LinearLayout board = column();
+        LinearLayout settings = card();
+        heading(settings, "实验配置");
+        for (int i = 0; i < configButtons.length; i++) {
+            final int field = i;
+            configButtons[i] = button(CONFIG_NAMES[i], () -> configure(field), false);
+        }
+        addWithMargin(settings, row(configButtons[0], configButtons[1]), 9, 8);
+        settings.addView(row(configButtons[2], configButtons[3]), new LinearLayout.LayoutParams(-1, -2));
+        board.addView(settings, new LinearLayout.LayoutParams(-1, -2));
+        LinearLayout records = card();
+        heading(records, "实验记录");
+        addWithMargin(records, row(button("导出 CSV", this::exportMetrics, true),
+                button("新建记录", this::confirmNewRecording, false)), 9, 0);
+        addWithMargin(board, records, 10, 0);
+        timingText = metricCard(board, "帧率与耗时");
+        processText = metricCard(board, "进程与通信");
+        queueText = metricCard(board, "队列与信号量");
+        resourceText = metricCard(board, "资源占用");
+        crashButton = button("终止推理进程", pad::crashForExperiment, false);
+        addWithMargin(board, crashButton, 10, 4);
+        ScrollView page = scroll(board);
+        page.setBackgroundColor(BACKGROUND);
+        page.setClickable(true);
+        return page;
+    }
+
+    private void confirmNewRecording() {
+        new AlertDialog.Builder(this).setTitle("开始新一轮记录？")
+                .setMessage("当前帧记录会清空。需要保留时，请先导出 CSV。")
+                .setNegativeButton("取消", null)
+                .setPositiveButton("开始", (dialog, which) -> {
+                    metrics = new Metrics();
+                    lateFrames = windowFrames = 0;
+                    pipeline.start(config, metrics);
+                    updateDashboard();
+                    toast("已开始新一轮记录");
+                }).show();
     }
 
     private void askPermission() {
@@ -554,8 +669,51 @@ public final class MainActivity extends ComponentActivity {
     private LinearLayout row(Button... buttons) {
         LinearLayout result = new LinearLayout(this);
         result.setGravity(Gravity.CENTER_VERTICAL);
-        for (Button button : buttons) result.addView(button, new LinearLayout.LayoutParams(0, -2, 1));
+        for (int i = 0; i < buttons.length; i++) {
+            LinearLayout.LayoutParams size = new LinearLayout.LayoutParams(0, -2, 1);
+            if (i > 0) size.setMarginStart(dp(8));
+            result.addView(buttons[i], size);
+        }
         return result;
+    }
+
+    private ScrollView scroll(View contents) {
+        ScrollView scroll = new ScrollView(this);
+        scroll.setFillViewport(true);
+        scroll.setVerticalScrollBarEnabled(false);
+        scroll.addView(contents, new ScrollView.LayoutParams(-1, -2));
+        return scroll;
+    }
+
+    private LinearLayout card() {
+        LinearLayout card = column();
+        card.setPadding(dp(14), dp(12), dp(14), dp(12));
+        GradientDrawable background = shape(PANEL, 17);
+        background.setStroke(dp(1), BORDER);
+        card.setBackground(background);
+        return card;
+    }
+
+    private void heading(LinearLayout card, String title) {
+        TextView heading = label(title, 16, TEXT, true);
+        ViewCompat.setAccessibilityHeading(heading, true);
+        card.addView(heading, new LinearLayout.LayoutParams(-1, -2));
+    }
+
+    private TextView metricCard(LinearLayout board, String title) {
+        LinearLayout card = card();
+        heading(card, title);
+        TextView body = label("等待数据", 13, MUTED, false);
+        body.setLineSpacing(dp(3), 1f);
+        addWithMargin(card, body, 6, 0);
+        addWithMargin(board, card, 10, 0);
+        return body;
+    }
+
+    private void addWithMargin(LinearLayout column, View view, int top, int bottom) {
+        LinearLayout.LayoutParams size = new LinearLayout.LayoutParams(-1, -2);
+        size.setMargins(0, dp(top), 0, dp(bottom));
+        column.addView(view, size);
     }
 
     private TextView label(String value, int size, int color, boolean bold) {
@@ -567,15 +725,41 @@ public final class MainActivity extends ComponentActivity {
         return view;
     }
 
-    private Button button(String value, Runnable action) {
+    private Button button(String value, Runnable action, boolean primary) {
         Button button = new Button(this);
         button.setText(value);
-        button.setTextSize(13);
+        button.setTextSize(14);
         button.setAllCaps(false);
-        button.setTextColor(TEXT);
-        button.setMinHeight(dp(42));
+        button.setGravity(Gravity.CENTER);
+        button.setTypeface(Typeface.DEFAULT, Typeface.BOLD);
+        button.setTextColor(new ColorStateList(DISABLED_STATES, new int[]{0xff9292a5, primary ? 0xff231b42 : TEXT}));
+        button.setMinimumHeight(dp(48));
+        button.setMinHeight(dp(48));
+        button.setMinimumWidth(0);
+        button.setMinWidth(0);
+        button.setPadding(dp(10), dp(8), dp(10), dp(8));
+        button.setStateListAnimator(null);
+        StateListDrawable fill = new StateListDrawable();
+        fill.addState(DISABLED_STATES[0], shape(0xff262735, 12));
+        fill.addState(DISABLED_STATES[1], shape(primary ? ACCENT : 0xff2b2c3d, 12));
+        button.setBackground(new RippleDrawable(ColorStateList.valueOf(0x228a78ca), fill, null));
         button.setOnClickListener(view -> action.run());
         return button;
+    }
+
+    private Button tab(String value, Runnable action) {
+        Button button = button(value, action, false);
+        int[][] states = {{android.R.attr.state_selected}, {}};
+        StateListDrawable fill = new StateListDrawable();
+        fill.addState(states[0], shape(0xff353052, 14));
+        fill.addState(states[1], shape(0x001c1d29, 14));
+        button.setBackground(new RippleDrawable(ColorStateList.valueOf(0x228a78ca), fill, shape(0xffffffff, 14)));
+        button.setTextColor(new ColorStateList(states, new int[]{ACCENT, MUTED}));
+        return button;
+    }
+
+    private static void setText(TextView view, String text) {
+        if (!TextUtils.equals(view.getText(), text)) view.setText(text);
     }
 
     private GradientDrawable shape(int color, int radius) {
