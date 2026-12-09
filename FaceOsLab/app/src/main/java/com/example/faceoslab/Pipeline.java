@@ -30,7 +30,7 @@ import java.util.concurrent.atomic.AtomicLong;
 final class Pipeline implements AutoCloseable {
     record Config(boolean remote, int threads, int capacity, boolean int8) {}
     record Result(Metrics.Sample sample, List<FaceModels.Face> faces, OutputTransform source,
-                  String state, float[] embedding, long completed) {}
+                  String state, float[] embedding, Bitmap snapshot, long completed) {}
 
     interface Callback { boolean render(Result result); }
     static final class Run {
@@ -53,7 +53,8 @@ final class Pipeline implements AutoCloseable {
     private final ThreadPoolExecutor worker = new ThreadPoolExecutor(1, 1, 0, TimeUnit.MILLISECONDS,
             new ArrayBlockingQueue<>(12), action -> new Thread(action, "face-ai"));
     private volatile Run active;
-    private FaceModels models;
+    private volatile FaceModels models;
+    private volatile boolean captureRequested;
     private Run modelRun;
     private final ArrayDeque<Float> scores = new ArrayDeque<>();
     private RectF lastBox;
@@ -70,7 +71,12 @@ final class Pipeline implements AutoCloseable {
 
     void start(Config config, Metrics metrics) { active = new Run(config, metrics); }
 
-    void pause() { active = null; }
+    void pause() {
+        active = null;
+        captureRequested = false;
+    }
+
+    void setCaptureRequested(boolean requested) { captureRequested = requested; }
 
     int available() { Run run = active; return run == null ? 0 : run.slots.availablePermits(); }
 
@@ -114,7 +120,7 @@ final class Pipeline implements AutoCloseable {
                 row.finished = SystemClock.elapsedRealtimeNanos();
                 run.metrics.errors.incrementAndGet();
                 publish(run, new Result(row, Collections.emptyList(), null,
-                        "摄像头帧转换失败 · " + failure.getMessage(), null, row.finished));
+                        "摄像头帧转换失败 · " + failure.getMessage(), null, null, row.finished));
             }
         } finally {
             try { frame.close(); } finally {
@@ -152,6 +158,7 @@ final class Pipeline implements AutoCloseable {
     private void process(Run run, Metrics.Sample row, Bitmap image, OutputTransform source) {
         List<FaceModels.Face> faces = Collections.emptyList();
         float[] embedding = null;
+        Bitmap snapshot = null;
         String state;
         Trace.beginSection("FaceLab.ai.frame");
         try {
@@ -223,6 +230,9 @@ final class Pipeline implements AutoCloseable {
                         boolean accepted = match.name() != null && match.score() >= IdentityStore.ACCEPT;
                         row.outcome = accepted ? "matched" : "unknown";
                         state = accepted ? "已识别 · " + match.name() : "未知身份";
+                        if (captureRequested && run == active) {
+                            snapshot = mirrorPreviewSnapshot(image);
+                        }
                     } finally {
                         row.identityNs = SystemClock.elapsedRealtimeNanos() - start;
                         Trace.endSection();
@@ -234,6 +244,10 @@ final class Pipeline implements AutoCloseable {
             resetScores();
             state = error.getMessage() == null ? error.getClass().getSimpleName() : error.getMessage();
             embedding = null;
+            if (snapshot != null && !snapshot.isRecycled()) {
+                snapshot.recycle();
+                snapshot = null;
+            }
             run.metrics.errors.incrementAndGet();
             Log.w("FaceLab", "AI id=" + row.id + " failed", error);
         } finally {
@@ -242,9 +256,25 @@ final class Pipeline implements AutoCloseable {
             image.recycle();
             run.slots.release();
             Trace.endSection();
-            if ("cancelled".equals(row.outcome)) run.metrics.record(row);
+            if ("cancelled".equals(row.outcome)) {
+                if (snapshot != null && !snapshot.isRecycled()) {
+                    snapshot.recycle();
+                    snapshot = null;
+                }
+                run.metrics.record(row);
+            }
         }
-        publish(run, new Result(row, faces, source, state, embedding, row.finished));
+        publish(run, new Result(row, faces, source, state, embedding, snapshot, row.finished));
+    }
+
+    private static Bitmap mirrorPreviewSnapshot(Bitmap source) {
+        int width = source.getWidth();
+        int height = source.getHeight();
+        float scale = Math.min(1f, 640f / Math.max(1, Math.max(width, height)));
+        Matrix matrix = new Matrix();
+        matrix.postScale(-scale, scale);
+        Bitmap copy = Bitmap.createBitmap(source, 0, 0, width, height, matrix, true);
+        return copy != source ? copy : source.copy(Bitmap.Config.ARGB_8888, false);
     }
 
     private void publish(Run run, Result result) {
@@ -256,6 +286,8 @@ final class Pipeline implements AutoCloseable {
                 } finally {
                     Trace.endSection();
                 }
+            } else if (result.snapshot() != null && !result.snapshot().isRecycled()) {
+                result.snapshot().recycle();
             }
             run.metrics.record(result.sample);
         });

@@ -69,7 +69,24 @@ final class IdentityStore {
         return names;
     }
 
+    synchronized int count(boolean int8) {
+        return names(int8).size();
+    }
+
     synchronized boolean delete(String name, boolean int8) {
         return preferences.edit().remove(prefix(int8) + name).commit();
+    }
+
+    synchronized int clearAll(boolean int8) {
+        String prefix = prefix(int8);
+        SharedPreferences.Editor editor = preferences.edit();
+        int removed = 0;
+        for (String key : preferences.getAll().keySet()) {
+            if (key.startsWith(prefix)) {
+                editor.remove(key);
+                removed++;
+            }
+        }
+        return removed > 0 && editor.commit() ? removed : 0;
     }
 }

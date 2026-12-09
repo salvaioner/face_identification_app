@@ -1,11 +1,11 @@
 <resources>
-    <string name="app_name">端侧人脸实验</string>
+    <string name="app_name">眸界智识</string>
     <style name="AppTheme" parent="android:style/Theme.Material.NoActionBar">
         <item name="android:fontFamily">sans</item>
         <item name="android:windowLightStatusBar">false</item>
-        <item name="android:windowBackground">#11121B</item>
-        <item name="android:statusBarColor">#11121B</item>
-        <item name="android:navigationBarColor">#11121B</item>
-        <item name="android:colorAccent">#C7BCFF</item>
+        <item name="android:windowBackground">#0D0F1A</item>
+        <item name="android:statusBarColor">#0D0F1A</item>
+        <item name="android:navigationBarColor">#0D0F1A</item>
+        <item name="android:colorAccent">#7C9BFF</item>
     </style>
 </resources>

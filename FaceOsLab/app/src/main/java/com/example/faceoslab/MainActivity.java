@@ -4,9 +4,14 @@ import android.Manifest;
 import android.app.AlertDialog;
 import android.content.Intent;
 import android.content.pm.PackageManager;
-import android.content.res.Configuration;
 import android.content.res.ColorStateList;
+import android.content.res.Configuration;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
 import android.graphics.Typeface;
+import android.graphics.drawable.ColorDrawable;
 import android.graphics.drawable.GradientDrawable;
 import android.graphics.drawable.RippleDrawable;
 import android.graphics.drawable.StateListDrawable;
@@ -25,11 +30,14 @@ import android.view.FrameMetrics;
 import android.view.Gravity;
 import android.view.Surface;
 import android.view.View;
+import android.view.ViewGroup;
 import android.view.Window;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.FrameLayout;
+import android.widget.ImageView;
 import android.widget.LinearLayout;
+import android.widget.PopupWindow;
 import android.widget.ScrollView;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -62,11 +70,21 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
 public final class MainActivity extends ComponentActivity {
-    private static final int BACKGROUND = 0xff11121b, PANEL = 0xff1c1d29, BORDER = 0xff343545;
-    private static final int TEXT = 0xfff4f3fb, MUTED = 0xffb6b6cb, ACCENT = 0xffc7bcff;
-    private static final int MINT = 0xff8ee5bf, WARNING = 0xffffb3a8;
+    private static final int BACKGROUND = 0xff0d0f1a;
+    private static final int PANEL = 0xff161929;
+    private static final int PANEL_ALT = 0xff1e2338;
+    private static final int BORDER = 0xff2b314d;
+    private static final int TEXT = 0xfff5f7ff;
+    private static final int MUTED = 0xff9aa3c2;
+    private static final int ACCENT = 0xff7c9bff;
+    private static final int ACCENT_DEEP = 0xff5a76e8;
+    private static final int MINT = 0xff34d399;
+    private static final int WARNING = 0xfff87171;
+    private static final int AMBER = 0xfffbbf24;
+    private static final int CYAN = 0xff38bdf8;
     private static final int[][] DISABLED_STATES = {{-android.R.attr.state_enabled}, {}};
     private static final String[] CONFIG_NAMES = {"进程模式", "模型线程", "在途上限", "识别模型"};
+
     private final Handler main = new Handler(Looper.getMainLooper());
     private final ExecutorService cameraThread = Executors.newSingleThreadExecutor(r -> new Thread(r, "face-camera"));
     private final ExecutorService disk = Executors.newSingleThreadExecutor(r -> new Thread(r, "face-metrics-io"));
@@ -76,20 +94,31 @@ public final class MainActivity extends ComponentActivity {
     private PadClient pad;
     private IdentityStore identities;
     private Pipeline pipeline;
+
+    private View welcomeView;
+    private LinearLayout mainShell;
     private PreviewView preview;
     private FaceOverlay overlay;
     private View home, statusDot;
+    private LinearLayout enrollBanner;
     private ScrollView dashboard;
-    private TextView pageTitle, outcome, detail, timingText, processText, queueText, resourceText;
-    private Button homeTab, systemTab, permissionButton, crashButton, enrollButton;
+    private StageBarView stageBar;
+    private TextView pageTitle, modeBadge, liveBadge, latencyBadge, enrollBannerText;
+    private TextView outcome, detail, timingText, processText, queueText, resourceText;
+    private Button menuButton, permissionButton, crashButton;
     private final Button[] configButtons = new Button[CONFIG_NAMES.length];
-    private OnBackPressedCallback returnToCamera;
+    private PopupWindow menuPopup;
+    private AlertDialog captureDialog;
+    private Bitmap pendingSnapshot;
+    private OnBackPressedCallback backHandler;
+
     private ProcessCameraProvider camera;
     private ImageAnalysis analysis;
     private Preview cameraPreview;
     private LiveData<CameraState> cameraStates;
     private DisplayManager displays;
-    private boolean foreground, cameraLoading;
+
+    private boolean enteredApp, askedCameraPermission, foreground, cameraLoading, cameraProblem;
     private Pipeline.Result latest;
     private Enrollment enrollment;
     private int cameraRotation = Surface.ROTATION_0;
@@ -98,17 +127,21 @@ public final class MainActivity extends ComponentActivity {
     private volatile int pssKb;
     private double cpuPercent;
     private List<Metrics.Sample> exportSnapshot;
-    private boolean cameraProblem;
 
     private record Enrollment(String name, long request, long deadline) {}
 
     private final ActivityResultLauncher<String> cameraPermission =
             registerForActivityResult(new ActivityResultContracts.RequestPermission(), granted -> {
-                permissionButton.setVisibility(granted ? View.GONE : View.VISIBLE);
-                updateEnrollmentButton();
-                if (granted) openCamera();
-                else show("相机权限未授权", "点下方按钮重试，或在系统应用设置中授权。", WARNING);
+                if (permissionButton != null) {
+                    permissionButton.setVisibility(granted ? View.GONE : View.VISIBLE);
+                }
+                if (granted) {
+                    if (enteredApp && foreground) openCamera();
+                } else {
+                    show("相机权限未授权", "点击下方「授权相机」重试，或在系统设置中开启。", WARNING);
+                }
             });
+
     private final ActivityResultLauncher<String> saveCsv =
             registerForActivityResult(new ActivityResultContracts.CreateDocument("text/csv"), this::writeCsv);
 
@@ -116,7 +149,7 @@ public final class MainActivity extends ComponentActivity {
         @Override public void onDisplayAdded(int id) {}
         @Override public void onDisplayRemoved(int id) {}
         @Override public void onDisplayChanged(int id) {
-            if (foreground && preview.getDisplay() != null
+            if (enteredApp && foreground && preview.getDisplay() != null
                     && preview.getDisplay().getDisplayId() == id
                     && cameraRotation != preview.getDisplay().getRotation()) bindCamera();
         }
@@ -125,29 +158,31 @@ public final class MainActivity extends ComponentActivity {
     private final Window.OnFrameMetricsAvailableListener frameMonitor = (window, frame, dropped) -> {
         long duration = frame.getMetric(FrameMetrics.TOTAL_DURATION);
         if (duration < 0) return;
-        float hz = preview.getDisplay() == null ? 60 : preview.getDisplay().getRefreshRate();
+        float hz = preview == null || preview.getDisplay() == null ? 60 : preview.getDisplay().getRefreshRate();
         windowFrames++;
         if (duration > 1_000_000_000.0 / Math.max(1f, hz)) lateFrames++;
     };
 
     private final Runnable refresh = new Runnable() {
         @Override public void run() {
-            if (!foreground) return;
+            if (!foreground || !enteredApp) return;
             long now = SystemClock.elapsedRealtime();
             if (enrollment != null && SystemClock.elapsedRealtimeNanos() > enrollment.deadline()) {
-                enrollment = null;
-                updateEnrollmentButton();
-                toast("注册超时，请保持单张真人脸在镜头内");
+                clearEnrollment();
+                toast("采集超时，请保持单张真人脸正对镜头");
             }
             if (latest != null && SystemClock.elapsedRealtimeNanos() - latest.sample().callback > 1_800_000_000L) {
                 latest = null;
                 overlay.display(null);
-                if (analysis != null && !cameraProblem) show("等待画面分析", "请面向前置摄像头", MUTED);
+                setText(latencyBadge, "待机中");
+                if (analysis != null && !cameraProblem) show("等待人脸入镜", "请面向前置摄像头", MUTED);
             }
             if (now - lastResourceTick >= 1500) {
                 long uptime = SystemClock.uptimeMillis();
                 long cpu = Process.getElapsedCpuTime();
-                if (lastSampleUptime > 0) cpuPercent = (cpu - lastCpu) * 100.0 / Math.max(1, uptime - lastSampleUptime);
+                if (lastSampleUptime > 0) {
+                    cpuPercent = (cpu - lastCpu) * 100.0 / Math.max(1, uptime - lastSampleUptime);
+                }
                 lastCpu = cpu;
                 lastSampleUptime = uptime;
                 lastResourceTick = now;
@@ -160,20 +195,36 @@ public final class MainActivity extends ComponentActivity {
 
     @Override protected void onCreate(Bundle saved) {
         super.onCreate(saved);
-        if (saved != null) config = new Pipeline.Config(saved.getBoolean("remote", true),
-                saved.getInt("threads", 2), saved.getInt("capacity", 1), saved.getBoolean("int8"));
+        if (saved != null) {
+            config = new Pipeline.Config(saved.getBoolean("remote", true),
+                    saved.getInt("threads", 2), saved.getInt("capacity", 1), saved.getBoolean("int8"));
+            enteredApp = saved.getBoolean("enteredApp", false);
+            askedCameraPermission = saved.getBoolean("askedCameraPermission", false);
+        }
         pad = new PadClient(this);
         identities = new IdentityStore(this);
         pipeline = new Pipeline(this, pad, identities, this::render);
         displays = getSystemService(DisplayManager.class);
         buildUi();
-        returnToCamera = new OnBackPressedCallback(false) {
-            @Override public void handleOnBackPressed() { showDashboard(false); }
+
+        backHandler = new OnBackPressedCallback(false) {
+            @Override public void handleOnBackPressed() {
+                if (menuPopup != null && menuPopup.isShowing()) {
+                    menuPopup.dismiss();
+                } else if (dashboard.isShown()) {
+                    showDashboard(false);
+                } else if (enrollment != null) {
+                    clearEnrollment();
+                    toast("已取消人脸采集");
+                }
+            }
         };
-        getOnBackPressedDispatcher().addCallback(this, returnToCamera);
+        getOnBackPressedDispatcher().addCallback(this, backHandler);
         getWindow().addOnFrameMetricsAvailableListener(frameMonitor, main);
-        showDashboard(saved != null && saved.getBoolean("dashboard"));
-        if (saved == null && !hasCameraPermission()) cameraPermission.launch(Manifest.permission.CAMERA);
+
+        applyEntryVisibility();
+        showDashboard(enteredApp && saved != null && saved.getBoolean("dashboard"));
+        updateModeBadge();
     }
 
     @Override protected void onSaveInstanceState(Bundle out) {
@@ -182,6 +233,8 @@ public final class MainActivity extends ComponentActivity {
         out.putBoolean("int8", config.int8());
         out.putInt("threads", config.threads());
         out.putInt("capacity", config.capacity());
+        out.putBoolean("enteredApp", enteredApp);
+        out.putBoolean("askedCameraPermission", askedCameraPermission);
         out.putBoolean("dashboard", dashboard.isShown());
     }
 
@@ -189,38 +242,21 @@ public final class MainActivity extends ComponentActivity {
         super.onStart();
         foreground = true;
         displays.registerDisplayListener(displayListener, main);
-        pad.setEnabled(config.remote());
-        pipeline.start(config, metrics);
-        updateEnrollmentButton();
-        if (hasCameraPermission()) openCamera();
-        else {
-            permissionButton.setVisibility(View.VISIBLE);
-            show("需要相机权限", "用于前置摄像头预览和端侧分析。", MUTED);
+        if (enteredApp) {
+            activateRecognitionSession();
         }
-        refresh.run();
     }
 
     @Override protected void onStop() {
         foreground = false;
-        main.removeCallbacks(refresh);
+        dismissTransientUi();
         displays.unregisterDisplayListener(displayListener);
-        enrollment = null;
-        updateEnrollmentButton();
-        latest = null;
-        overlay.display(null);
-        pipeline.pause();
-        if (analysis != null) analysis.clearAnalyzer();
-        if (cameraStates != null) cameraStates.removeObservers(this);
-        cameraStates = null;
-        if (camera != null && cameraPreview != null && analysis != null) camera.unbind(cameraPreview, analysis);
-        analysis = null;
-        cameraPreview = null;
-        cameraRotation = Surface.ROTATION_0;
-        pad.setEnabled(false);
+        pauseCameraAndPipeline();
         super.onStop();
     }
 
     @Override protected void onDestroy() {
+        dismissTransientUi();
         getWindow().removeOnFrameMetricsAvailableListener(frameMonitor);
         pipeline.close();
         cameraThread.shutdown();
@@ -228,12 +264,88 @@ public final class MainActivity extends ComponentActivity {
         super.onDestroy();
     }
 
+    private void applyEntryVisibility() {
+        welcomeView.setVisibility(enteredApp ? View.GONE : View.VISIBLE);
+        mainShell.setVisibility(enteredApp ? View.VISIBLE : View.GONE);
+        updateBackHandler();
+    }
+
+    private void enterRecognition() {
+        enteredApp = true;
+        applyEntryVisibility();
+        showDashboard(false);
+        if (foreground) {
+            activateRecognitionSession();
+            if (!hasCameraPermission() && !askedCameraPermission) {
+                requestCameraPermission();
+            }
+        }
+    }
+
+    private void returnToWelcome() {
+        dismissTransientUi();
+        pauseCameraAndPipeline();
+        enteredApp = false;
+        showDashboard(false);
+        applyEntryVisibility();
+    }
+
+    private void activateRecognitionSession() {
+        pad.setEnabled(config.remote());
+        pipeline.start(config, metrics);
+        if (hasCameraPermission()) {
+            openCamera();
+        } else {
+            permissionButton.setVisibility(View.VISIBLE);
+            show("需要相机权限", "请点击下方「授权相机」开启前置人脸识别。", MUTED);
+        }
+        main.removeCallbacks(refresh);
+        refresh.run();
+    }
+
+    private void pauseCameraAndPipeline() {
+        main.removeCallbacks(refresh);
+        clearEnrollment();
+        latest = null;
+        if (overlay != null) overlay.display(null);
+        pipeline.pause();
+        if (analysis != null) analysis.clearAnalyzer();
+        if (cameraStates != null) cameraStates.removeObservers(this);
+        cameraStates = null;
+        if (camera != null && cameraPreview != null && analysis != null) {
+            camera.unbind(cameraPreview, analysis);
+        }
+        analysis = null;
+        cameraPreview = null;
+        cameraRotation = Surface.ROTATION_0;
+        pad.setEnabled(false);
+    }
+
+    private void dismissTransientUi() {
+        if (menuPopup != null && menuPopup.isShowing()) menuPopup.dismiss();
+        if (captureDialog != null && captureDialog.isShowing()) captureDialog.dismiss();
+        captureDialog = null;
+        recyclePendingSnapshot();
+    }
+
+    private void updateBackHandler() {
+        if (backHandler == null) return;
+        boolean shouldIntercept = (menuPopup != null && menuPopup.isShowing())
+                || (enteredApp && (dashboard.isShown() || enrollment != null));
+        backHandler.setEnabled(shouldIntercept);
+    }
+
     private boolean hasCameraPermission() {
         return checkSelfPermission(Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED;
     }
 
+    private void requestCameraPermission() {
+        askedCameraPermission = true;
+        cameraPermission.launch(Manifest.permission.CAMERA);
+    }
+
     private void openCamera() {
-        if (!foreground || !hasCameraPermission()) return;
+        if (!enteredApp || !foreground || !hasCameraPermission()) return;
         permissionButton.setVisibility(View.GONE);
         if (camera != null) {
             if (analysis == null) preview.post(this::bindCamera);
@@ -247,7 +359,7 @@ public final class MainActivity extends ComponentActivity {
             if (isDestroyed()) return;
             try {
                 camera = future.get();
-                if (foreground) preview.post(this::bindCamera);
+                if (enteredApp && foreground) preview.post(this::bindCamera);
             } catch (Exception error) {
                 show("相机初始化失败", readable(error), WARNING);
             }
@@ -255,7 +367,7 @@ public final class MainActivity extends ComponentActivity {
     }
 
     private void bindCamera() {
-        if (!foreground || camera == null || !hasCameraPermission()) return;
+        if (!enteredApp || !foreground || camera == null || !hasCameraPermission()) return;
         int rotation = preview.getDisplay() == null ? Surface.ROTATION_0 : preview.getDisplay().getRotation();
         if (analysis != null && rotation == cameraRotation
                 && preview.getWidth() == boundWidth && preview.getHeight() == boundHeight) return;
@@ -272,6 +384,7 @@ public final class MainActivity extends ComponentActivity {
             latest = null;
             overlay.display(null);
             pipeline.start(config, metrics);
+            pipeline.setCaptureRequested(enrollment != null);
             cameraRotation = rotation;
             boundWidth = preview.getWidth();
             boundHeight = preview.getHeight();
@@ -288,15 +401,17 @@ public final class MainActivity extends ComponentActivity {
             UseCaseGroup group = new UseCaseGroup.Builder().setViewPort(viewPort)
                     .addUseCase(cameraPreview).addUseCase(analysis).build();
             cameraProblem = false;
-            show("正在打开前摄", "相机就绪后会自动开始识别", MUTED);
+            show("正在开启前置摄像头", "相机就绪后自动开始识别", MUTED);
             cameraStates = camera.bindToLifecycle(this, CameraSelector.DEFAULT_FRONT_CAMERA, group)
                     .getCameraInfo().getCameraState();
             cameraStates.observe(this, state -> {
-                        if (state.getError() != null && foreground) {
-                            cameraProblem = true;
-                            show("摄像头不可用", "CameraX 错误码 " + state.getError().getCode(), WARNING);
-                        } else if (state.getType() == CameraState.Type.OPEN) cameraProblem = false;
-                    });
+                if (state.getError() != null && foreground && enteredApp) {
+                    cameraProblem = true;
+                    show("摄像头不可用", "CameraX 错误码 " + state.getError().getCode(), WARNING);
+                } else if (state.getType() == CameraState.Type.OPEN) {
+                    cameraProblem = false;
+                }
+            });
         } catch (Exception error) {
             if (analysis != null) analysis.clearAnalyzer();
             analysis = null;
@@ -306,37 +421,44 @@ public final class MainActivity extends ComponentActivity {
     }
 
     private boolean render(Pipeline.Result result) {
-        if (cameraProblem) return false;
+        Bitmap snapshot = result.snapshot();
+        if (!enteredApp || cameraProblem) {
+            recycleBitmap(snapshot);
+            return false;
+        }
         latest = result;
         overlay.display(result);
         Metrics.Sample sample = result.sample();
-        String live = String.format(Locale.CHINA, "活体 %.2f", sample.stableLive);
+        if (sample.finished > sample.callback) {
+            setText(latencyBadge, String.format(Locale.US, "%.0f ms", Metrics.ms(sample.finished - sample.callback)));
+        }
+        String live = String.format(Locale.CHINA, "活体分 %.2f", sample.stableLive);
         switch (sample.outcome) {
             case "matched" -> show(result.state(), live + similarity(sample), MINT);
             case "unknown" -> show("未知身份", live + (sample.similarity >= -1
-                    ? similarity(sample) : "  ·  可注册至本机"), ACCENT);
-            case "no_face" -> show("等待人脸", "请面向前置摄像头", MUTED);
-            case "multiple_faces" -> show("画面中有多张脸", "请保持一人入镜", WARNING);
-            case "stabilizing" -> show("正在确认活体", "请保持正脸片刻", ACCENT);
-            case "attack" -> show("活体未通过", live + "  ·  请让真人正对镜头", WARNING);
+                    ? similarity(sample) : "  ·  可从右上角菜单注册"), ACCENT);
+            case "no_face" -> show("等待人脸入镜", "请面向前置摄像头，保持光线充足", MUTED);
+            case "multiple_faces" -> show("画面中有多张人脸", "请保持单人入镜以完成识别", WARNING);
+            case "stabilizing" -> show("正在校验活体", "请保持正脸并轻微眨眼或静止片刻", AMBER);
+            case "attack" -> show("活体检测未通过", live + "  ·  请确保真人正对镜头", WARNING);
             default -> show("暂时无法识别", result.state(), WARNING);
         }
+
         Enrollment pending = enrollment;
-        if (pending != null && result.embedding() != null && sample.callback >= pending.request()
+        if (pending != null && result.embedding() != null && snapshot != null
+                && sample.callback >= pending.request()
                 && SystemClock.elapsedRealtimeNanos() <= pending.deadline()
-                && SystemClock.elapsedRealtimeNanos() - sample.callback < 1_000_000_000L) {
-            enrollment = null;
-            updateEnrollmentButton();
-            disk.execute(() -> {
-                String message = identities.enroll(pending.name(), result.embedding(), sample.config.int8());
-                main.post(() -> { if (!isDestroyed()) toast(message); });
-            });
+                && SystemClock.elapsedRealtimeNanos() - sample.callback < 1_500_000_000L) {
+            clearEnrollment();
+            showCaptureConfirmDialog(pending.name(), result.embedding(), snapshot, sample);
+            return true;
         }
+        recycleBitmap(snapshot);
         return true;
     }
 
     private String similarity(Metrics.Sample sample) {
-        return String.format(Locale.CHINA, "  ·  相似度 %.3f", sample.similarity);
+        return String.format(Locale.CHINA, "  ·  余弦相似度 %.3f", sample.similarity);
     }
 
     private void show(String title, String caption, int tint) {
@@ -344,62 +466,187 @@ public final class MainActivity extends ComponentActivity {
         setText(detail, caption);
         if (outcome.getCurrentTextColor() != tint) {
             outcome.setTextColor(tint);
-            statusDot.setBackground(shape(tint, 4));
+            statusDot.setBackground(shape(tint, 5));
         }
     }
 
     private void promptEnrollment() {
-        if (enrollment != null) {
-            enrollment = null;
-            updateEnrollmentButton();
+        if (!hasCameraPermission()) {
+            toast("请先授予相机权限后再采集人脸");
+            askPermission();
             return;
         }
+        if (enrollment != null) {
+            clearEnrollment();
+            toast("已取消当前人脸采集");
+            return;
+        }
+        if (dashboard.isShown()) showDashboard(false);
+
         EditText input = new EditText(this);
         input.setSingleLine(true);
-        input.setHint("名称或实验编号");
+        input.setHint("输入姓名或学号（1~30 字符）");
         FrameLayout form = new FrameLayout(this);
-        form.setPadding(dp(24), dp(4), dp(24), 0);
+        form.setPadding(dp(24), dp(8), dp(24), 0);
         form.addView(input, new FrameLayout.LayoutParams(-1, -2));
-        AlertDialog dialog = new AlertDialog.Builder(this).setTitle("注册人脸")
-                .setMessage("仅在本人同意后注册。应用会在本机保存人脸特征向量，可随时删除。")
-                .setView(form).setNegativeButton("取消", null).setPositiveButton("同意并采集", null).create();
+
+        AlertDialog dialog = new AlertDialog.Builder(this)
+                .setTitle("同意并采集人脸")
+                .setMessage("仅在本人知情同意后采集。系统将在捕获通过活体检测的画面后定格预览，经您二次确认再存入本机。")
+                .setView(form)
+                .setNegativeButton("取消", null)
+                .setPositiveButton("同意并开始采集", null)
+                .create();
         dialog.setOnShowListener(ignored -> dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(view -> {
             String name = input.getText().toString().trim();
             if (name.isEmpty() || name.length() > 30 || name.chars().anyMatch(Character::isISOControl)) {
                 input.setError("请输入 1 至 30 个有效字符");
                 return;
             }
-            long now = SystemClock.elapsedRealtimeNanos();
-            enrollment = new Enrollment(name, now, now + 8_000_000_000L);
-            updateEnrollmentButton();
             dialog.dismiss();
-            toast("请面向前摄，正在采集通过活体检测的画面");
+            startEnrollmentCapture(name);
         }));
         dialog.show();
     }
 
-    private void updateEnrollmentButton() {
-        enrollButton.setEnabled(hasCameraPermission());
-        setText(enrollButton, enrollment == null ? "注册人脸" : "取消采集");
+    private void startEnrollmentCapture(String name) {
+        long now = SystemClock.elapsedRealtimeNanos();
+        enrollment = new Enrollment(name, now, now + 12_000_000_000L);
+        pipeline.setCaptureRequested(true);
+        setText(enrollBannerText, "正在采集「" + name + "」· 请正视镜头，活体通过后自动定格");
+        enrollBanner.setVisibility(View.VISIBLE);
+        updateBackHandler();
+        toast("请正对前摄，等待活体通过后自动定格");
+    }
+
+    private void clearEnrollment() {
+        enrollment = null;
+        if (pipeline != null) pipeline.setCaptureRequested(false);
+        if (enrollBanner != null) enrollBanner.setVisibility(View.GONE);
+        updateBackHandler();
+    }
+
+    private void showCaptureConfirmDialog(String name, float[] embedding, Bitmap snapshot, Metrics.Sample sample) {
+        if (isDestroyed() || !foreground) {
+            recycleBitmap(snapshot);
+            return;
+        }
+        if (captureDialog != null && captureDialog.isShowing()) captureDialog.dismiss();
+        recyclePendingSnapshot();
+        pendingSnapshot = snapshot;
+
+        LinearLayout container = column();
+        container.setPadding(dp(20), dp(14), dp(20), dp(4));
+
+        FrameLayout frameBox = new FrameLayout(this);
+        GradientDrawable frameBg = shape(BACKGROUND, 16);
+        frameBg.setStroke(dp(1), BORDER);
+        frameBox.setBackground(frameBg);
+        frameBox.setPadding(dp(4), dp(4), dp(4), dp(4));
+
+        ImageView photo = new ImageView(this);
+        photo.setImageBitmap(snapshot);
+        photo.setScaleType(ImageView.ScaleType.FIT_CENTER);
+        photo.setAdjustViewBounds(true);
+        photo.setMaxHeight(dp(240));
+        frameBox.addView(photo, new FrameLayout.LayoutParams(-1, -2));
+        container.addView(frameBox, new LinearLayout.LayoutParams(-1, -2));
+
+        TextView summary = label(String.format(Locale.CHINA,
+                "注册名称：%s\n模型版本：%s\n检测置信度：%.1f%%   ·   活体分数：%.2f",
+                name, sample.config.int8() ? "SFace INT8" : "SFace FP32",
+                sample.score * 100f, sample.stableLive), 13, MUTED, false);
+        summary.setLineSpacing(dp(4), 1f);
+        addWithMargin(container, summary, 12, 0);
+
+        final boolean[] decided = {false};
+        AlertDialog dialog = new AlertDialog.Builder(this)
+                .setTitle("定格照片确认")
+                .setView(container)
+                .setPositiveButton("确认使用并注册", (d, w) -> {
+                    decided[0] = true;
+                    Bitmap toRecycle = pendingSnapshot;
+                    pendingSnapshot = null;
+                    recycleBitmap(toRecycle);
+                    disk.execute(() -> {
+                        String message = identities.enroll(name, embedding, sample.config.int8());
+                        main.post(() -> { if (!isDestroyed()) toast(message); });
+                    });
+                })
+                .setNeutralButton("重新采集", (d, w) -> {
+                    decided[0] = true;
+                    recyclePendingSnapshot();
+                    if (enteredApp && foreground) startEnrollmentCapture(name);
+                })
+                .setNegativeButton("取消", (d, w) -> {
+                    decided[0] = true;
+                    recyclePendingSnapshot();
+                    toast("已放弃本次定格照片");
+                })
+                .create();
+        dialog.setCanceledOnTouchOutside(false);
+        dialog.setOnDismissListener(d -> {
+            if (!decided[0]) recyclePendingSnapshot();
+            if (captureDialog == dialog) captureDialog = null;
+        });
+        captureDialog = dialog;
+        dialog.show();
+    }
+
+    private void recyclePendingSnapshot() {
+        recycleBitmap(pendingSnapshot);
+        pendingSnapshot = null;
+    }
+
+    private static void recycleBitmap(Bitmap bitmap) {
+        if (bitmap != null && !bitmap.isRecycled()) bitmap.recycle();
     }
 
     private void manageTemplates() {
         boolean int8 = config.int8();
         String[] names = identities.names(int8).toArray(new String[0]);
+        String modelTag = int8 ? "INT8" : "FP32";
         AlertDialog.Builder builder = new AlertDialog.Builder(this)
-                .setTitle(int8 ? "INT8 本机模板" : "FP32 本机模板").setNegativeButton("关闭", null);
-        if (names.length == 0) builder.setMessage("当前模型暂无已注册模板。");
-        else builder.setItems(names, (dialog, index) -> {
-            String name = names[index];
-            new AlertDialog.Builder(this).setTitle("删除「" + name + "」？")
-                    .setMessage("删除后需要重新注册才能匹配此模板。")
-                    .setNegativeButton("取消", null).setPositiveButton("删除", (confirm, which) ->
-                            disk.execute(() -> {
-                                boolean removed = identities.delete(name, int8);
-                                main.post(() -> { if (!isDestroyed()) toast(removed ? "模板已删除" : "删除失败"); });
-                            })).show();
-        });
+                .setTitle(modelTag + " 本机模板（" + names.length + "）")
+                .setNegativeButton("关闭", null);
+        if (names.length == 0) {
+            builder.setMessage("当前 " + modelTag + " 模型下暂无已注册人脸模板。");
+        } else {
+            builder.setItems(names, (dialog, index) -> {
+                String name = names[index];
+                new AlertDialog.Builder(this).setTitle("删除「" + name + "」？")
+                        .setMessage("删除后需要重新注册才能匹配此模板。")
+                        .setNegativeButton("取消", null)
+                        .setPositiveButton("删除", (confirm, which) -> disk.execute(() -> {
+                            boolean removed = identities.delete(name, int8);
+                            main.post(() -> { if (!isDestroyed()) toast(removed ? "已删除模板「" + name + "」" : "删除失败"); });
+                        })).show();
+            });
+            builder.setNeutralButton("清空全部", (d, w) ->
+                    new AlertDialog.Builder(this)
+                            .setTitle("清空所有 " + modelTag + " 模板？")
+                            .setMessage("将删除本机保存的全部 " + names.length + " 个人脸模板，此操作不可恢复。")
+                            .setNegativeButton("取消", null)
+                            .setPositiveButton("确认清空", (confirm, which) -> disk.execute(() -> {
+                                int removed = identities.clearAll(int8);
+                                main.post(() -> { if (!isDestroyed()) toast("已清空 " + removed + " 个模板"); });
+                            })).show());
+        }
         builder.show();
+    }
+
+    private void openQuickConfigMenu() {
+        String[] items = {
+                "进程模式：" + (config.remote() ? "双进程 (:inference)" : "单进程"),
+                "模型线程：" + config.threads() + " 线程",
+                "在途上限：" + config.capacity(),
+                "识别模型：" + (config.int8() ? "SFace INT8" : "SFace FP32")
+        };
+        new AlertDialog.Builder(this)
+                .setTitle("快捷实验配置")
+                .setItems(items, (dialog, which) -> configure(which))
+                .setNegativeButton("关闭", null)
+                .show();
     }
 
     private void configure(int field) {
@@ -422,31 +669,39 @@ public final class MainActivity extends ComponentActivity {
                 default -> new Pipeline.Config(config.remote(), config.threads(), config.capacity(), item == 1);
             };
             latest = null;
-            enrollment = null;
-            updateEnrollmentButton();
+            clearEnrollment();
             overlay.display(null);
             pad.setEnabled(config.remote());
             pipeline.start(config, metrics);
-            show("正在切换配置", "相机继续运行", MUTED);
+            updateModeBadge();
+            show("正在应用新配置", "相机继续运行", MUTED);
             updateDashboard();
         }).setNegativeButton("取消", null).show();
     }
 
+    private void updateModeBadge() {
+        if (modeBadge == null) return;
+        String text = (config.remote() ? "双进程" : "单进程") + " · "
+                + (config.int8() ? "INT8" : "FP32") + " · " + config.threads() + "T";
+        setText(modeBadge, text);
+    }
+
     private void showDashboard(boolean show) {
-        // Keep the camera surface laid out while the opaque system page covers it.
         dashboard.setVisibility(show ? View.VISIBLE : View.GONE);
         home.setImportantForAccessibility(show ? View.IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS
                 : View.IMPORTANT_FOR_ACCESSIBILITY_AUTO);
-        homeTab.setSelected(!show);
-        systemTab.setSelected(show);
-        pageTitle.setText(show ? "系统状态" : "端侧人脸");
-        returnToCamera.setEnabled(show);
+        setText(pageTitle, show ? "系统状态与实验面板" : "眸界智识");
+        updateBackHandler();
         if (show) updateDashboard();
     }
 
     private void updateDashboard() {
         int permits = pipeline.available();
         Metrics.Sample s = latest == null ? null : latest.sample();
+        if (stageBar != null) {
+            if (s == null) stageBar.update(0, 0, 0, 0);
+            else stageBar.update(s.detectNs, s.cropNs, s.padNs, s.identityNs);
+        }
         String stages = s == null ? "等待分析帧" : String.format(Locale.CHINA,
                 "检测 %s  ·  裁剪 %s\n活体 %s  ·  识别 %s\n帧 #%d  ·  排队 %.1f ms%s",
                 duration(s.detectNs), duration(s.cropNs), duration(s.padNs), duration(s.identityNs),
@@ -465,7 +720,7 @@ public final class MainActivity extends ComponentActivity {
                 permits, config.capacity(), config.capacity() - permits, metrics.processed.get(),
                 metrics.dropped.get(), metrics.errors.get(), pipeline.task));
         setText(resourceText, String.format(Locale.CHINA,
-                "主进程 CPU %.1f%%（单核为 100%%）\nPSS %s  ·  窗口慢帧 %d/%d",
+                "主进程 CPU %.1f%%（单核为 100%%）\n主进程 PSS %s  ·  窗口慢帧 %d/%d",
                 cpuPercent, pss(pssKb), lateFrames, windowFrames));
         String[] values = {config.remote() ? "双进程" : "单进程", config.threads() + " 线程",
                 String.valueOf(config.capacity()), config.int8() ? "INT8" : "FP32"};
@@ -514,102 +769,319 @@ public final class MainActivity extends ComponentActivity {
         });
     }
 
+    private void showTopRightMenu() {
+        if (menuPopup != null && menuPopup.isShowing()) {
+            menuPopup.dismiss();
+            return;
+        }
+        LinearLayout menuCard = column();
+        GradientDrawable bg = shape(0xf5191d30, 16);
+        bg.setStroke(dp(1), BORDER);
+        menuCard.setBackground(bg);
+        menuCard.setPadding(dp(8), dp(8), dp(8), dp(8));
+
+        boolean onDashboard = dashboard.isShown();
+        int templateCount = identities.count(config.int8());
+
+        addMenuItem(menuCard,
+                enrollment == null ? "注册人脸" : "取消当前采集",
+                enrollment == null ? "活体通过后定格照片并确认注册" : "中止等待采集状态",
+                enrollment == null ? MINT : WARNING,
+                this::promptEnrollment);
+        addMenuDivider(menuCard);
+        addMenuItem(menuCard,
+                "本机模板管理（" + templateCount + "）",
+                "查看、删除或清空本地人脸模板",
+                TEXT,
+                this::manageTemplates);
+        addMenuDivider(menuCard);
+        addMenuItem(menuCard,
+                onDashboard ? "返回人脸识别" : "系统状态与实验面板",
+                onDashboard ? "回到前置摄像头实时预览页" : "进程 PID、IPC 时延、信号量与导出",
+                ACCENT,
+                () -> showDashboard(!onDashboard));
+        addMenuDivider(menuCard);
+        addMenuItem(menuCard,
+                "快捷实验配置",
+                (config.remote() ? "双进程" : "单进程") + " · " + config.threads() + " 线程 · 在途 "
+                        + config.capacity() + " · " + (config.int8() ? "INT8" : "FP32"),
+                TEXT,
+                this::openQuickConfigMenu);
+        addMenuDivider(menuCard);
+        addMenuItem(menuCard,
+                "返回欢迎确认页",
+                "重新展示启动确认与隐私说明界面",
+                MUTED,
+                this::returnToWelcome);
+
+        PopupWindow popup = new PopupWindow(menuCard, dp(248), ViewGroup.LayoutParams.WRAP_CONTENT, true);
+        popup.setBackgroundDrawable(new ColorDrawable(0x00000000));
+        popup.setOutsideTouchable(true);
+        popup.setElevation(dp(12));
+        popup.setOnDismissListener(() -> {
+            if (menuPopup == popup) menuPopup = null;
+            updateBackHandler();
+        });
+        menuPopup = popup;
+        updateBackHandler();
+        popup.showAsDropDown(menuButton, menuButton.getWidth() - dp(248), dp(8));
+    }
+
+    private void addMenuItem(LinearLayout parent, String title, String subtitle, int titleColor, Runnable action) {
+        LinearLayout item = column();
+        item.setPadding(dp(12), dp(10), dp(12), dp(10));
+        GradientDrawable normal = shape(0x00000000, 10);
+        item.setBackground(new RippleDrawable(ColorStateList.valueOf(0x287c9bff), normal, shape(0xffffffff, 10)));
+        TextView titleView = label(title, 14, titleColor, true);
+        TextView subView = label(subtitle, 11.5f, MUTED, false);
+        item.addView(titleView, new LinearLayout.LayoutParams(-1, -2));
+        addWithMargin(item, subView, 2, 0);
+        item.setOnClickListener(v -> {
+            if (menuPopup != null) menuPopup.dismiss();
+            action.run();
+        });
+        parent.addView(item, new LinearLayout.LayoutParams(-1, -2));
+    }
+
+    private void addMenuDivider(LinearLayout parent) {
+        View divider = new View(this);
+        divider.setBackgroundColor(0x552b314d);
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-1, dp(1));
+        lp.setMargins(dp(10), dp(2), dp(10), dp(2));
+        parent.addView(divider, lp);
+    }
+
     private void buildUi() {
         boolean landscape = getResources().getConfiguration().orientation == Configuration.ORIENTATION_LANDSCAPE;
-        LinearLayout root = column();
-        root.setBackgroundColor(BACKGROUND);
+        FrameLayout rootContainer = new FrameLayout(this);
+        rootContainer.setBackgroundColor(BACKGROUND);
+
+        welcomeView = buildWelcomeView();
+        rootContainer.addView(welcomeView, new FrameLayout.LayoutParams(-1, -1));
+
+        mainShell = column();
+        GradientDrawable mainBg = new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM,
+                new int[]{0xff0d0f1a, 0xff111528, 0xff0d0f1a});
+        mainShell.setBackground(mainBg);
         int spacing = dp(16);
-        ViewCompat.setOnApplyWindowInsetsListener(root, (view, insets) -> {
+        ViewCompat.setOnApplyWindowInsetsListener(mainShell, (view, insets) -> {
             Insets bars = insets.getInsets(WindowInsetsCompat.Type.systemBars() | WindowInsetsCompat.Type.displayCutout());
-            view.setPadding(bars.left + spacing, bars.top, bars.right + spacing, bars.bottom);
+            view.setPadding(bars.left + spacing, bars.top, bars.right + spacing, bars.bottom + dp(10));
             return insets;
         });
+
         LinearLayout header = new LinearLayout(this);
         header.setGravity(Gravity.CENTER_VERTICAL);
-        header.setPadding(0, dp(8), 0, dp(10));
-        pageTitle = label("端侧人脸", 23, TEXT, true);
+        header.setPadding(0, dp(10), 0, dp(10));
+
+        LinearLayout titleCol = column();
+        pageTitle = label("眸界智识", 22, TEXT, true);
         ViewCompat.setAccessibilityHeading(pageTitle, true);
-        header.addView(pageTitle, new LinearLayout.LayoutParams(0, -2, 1));
-        TextView offline = label("离线运行", 12, ACCENT, true);
-        offline.setPadding(dp(10), dp(5), dp(10), dp(5));
-        offline.setBackground(shape(0xff29243e, 999));
-        header.addView(offline);
-        root.addView(header, new LinearLayout.LayoutParams(-1, -2));
+        titleCol.addView(pageTitle, new LinearLayout.LayoutParams(-2, -2));
+
+        LinearLayout subBadges = new LinearLayout(this);
+        subBadges.setGravity(Gravity.CENTER_VERTICAL);
+        TextView offlineTag = pill("离线端侧推理", MINT, 0xff112e2a);
+        subBadges.addView(offlineTag);
+        modeBadge = pill("双进程 · FP32 · 2T", ACCENT, 0xff1c2442);
+        LinearLayout.LayoutParams modeLp = new LinearLayout.LayoutParams(-2, -2);
+        modeLp.setMarginStart(dp(6));
+        subBadges.addView(modeBadge, modeLp);
+        addWithMargin(titleCol, subBadges, 4, 0);
+
+        header.addView(titleCol, new LinearLayout.LayoutParams(0, -2, 1));
+
+        menuButton = compactMenuButton();
+        header.addView(menuButton, new LinearLayout.LayoutParams(-2, -2));
+        mainShell.addView(header, new LinearLayout.LayoutParams(-1, -2));
 
         FrameLayout pages = new FrameLayout(this);
-        root.addView(pages, new LinearLayout.LayoutParams(-1, 0, 1));
+        mainShell.addView(pages, new LinearLayout.LayoutParams(-1, 0, 1));
         home = buildHome(landscape);
         pages.addView(home, new FrameLayout.LayoutParams(-1, -1));
         dashboard = buildDashboard();
         pages.addView(dashboard, new FrameLayout.LayoutParams(-1, -1));
-        LinearLayout navigation = row(homeTab = tab("识别", () -> showDashboard(false)),
-                systemTab = tab("系统", () -> showDashboard(true)));
-        navigation.setPadding(dp(4), dp(4), dp(4), dp(4));
-        navigation.setBackground(shape(PANEL, 18));
-        addWithMargin(root, navigation, 8, 8);
-        setContentView(root);
-        ViewCompat.requestApplyInsets(root);
+
+        rootContainer.addView(mainShell, new FrameLayout.LayoutParams(-1, -1));
+        setContentView(rootContainer);
+        ViewCompat.requestApplyInsets(mainShell);
+    }
+
+    private ScrollView buildWelcomeView() {
+        LinearLayout page = column();
+        page.setGravity(Gravity.CENTER);
+        int padH = dp(22);
+        GradientDrawable bg = new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM,
+                new int[]{0xff0a0c16, 0xff141a33, 0xff0d0f1a});
+        page.setBackground(bg);
+        ViewCompat.setOnApplyWindowInsetsListener(page, (view, insets) -> {
+            Insets bars = insets.getInsets(WindowInsetsCompat.Type.systemBars() | WindowInsetsCompat.Type.displayCutout());
+            view.setPadding(bars.left + padH, bars.top + dp(16), bars.right + padH, bars.bottom + dp(20));
+            return insets;
+        });
+
+        LinearLayout heroCard = column();
+        heroCard.setGravity(Gravity.CENTER_HORIZONTAL);
+        heroCard.setPadding(dp(20), dp(24), dp(20), dp(22));
+        GradientDrawable cardBg = shape(0xe6151a2e, 24);
+        cardBg.setStroke(dp(1), 0xaa303a60);
+        heroCard.setBackground(cardBg);
+
+        FrameLayout iconBadge = new FrameLayout(this);
+        GradientDrawable iconBg = shape(0xff1c2444, 22);
+        iconBg.setStroke(dp(1.2f), 0x887c9bff);
+        iconBadge.setBackground(iconBg);
+        iconBadge.setPadding(dp(10), dp(10), dp(10), dp(10));
+        ImageView icon = new ImageView(this);
+        icon.setImageResource(R.drawable.ic_launcher);
+        iconBadge.addView(icon, new FrameLayout.LayoutParams(dp(56), dp(56)));
+        heroCard.addView(iconBadge, new LinearLayout.LayoutParams(-2, -2));
+
+        TextView appTitle = label("眸界智识", 28, TEXT, true);
+        appTitle.setGravity(Gravity.CENTER);
+        addWithMargin(heroCard, appTitle, 16, 0);
+
+        TextView subtitle = label("AURA FACE · 轻量化端侧生物特征识别", 13, ACCENT, true);
+        subtitle.setGravity(Gravity.CENTER);
+        addWithMargin(heroCard, subtitle, 4, 0);
+
+        LinearLayout tagsRow = new LinearLayout(this);
+        tagsRow.setGravity(Gravity.CENTER);
+        TextView t1 = pill("离线推理", MINT, 0xff112e2a);
+        TextView t2 = pill("活体防伪", ACCENT, 0xff1c2442);
+        TextView t3 = pill("双进程隔离", AMBER, 0xff2f2514);
+        tagsRow.addView(t1);
+        LinearLayout.LayoutParams lp2 = new LinearLayout.LayoutParams(-2, -2);
+        lp2.setMarginStart(dp(6));
+        tagsRow.addView(t2, lp2);
+        LinearLayout.LayoutParams lp3 = new LinearLayout.LayoutParams(-2, -2);
+        lp3.setMarginStart(dp(6));
+        tagsRow.addView(t3, lp3);
+        addWithMargin(heroCard, tagsRow, 14, 0);
+
+        LinearLayout noticeCard = column();
+        noticeCard.setPadding(dp(14), dp(12), dp(14), dp(12));
+        GradientDrawable noticeBg = shape(PANEL_ALT, 16);
+        noticeBg.setStroke(dp(1), BORDER);
+        noticeCard.setBackground(noticeBg);
+        TextView noticeTitle = label("启动确认与隐私承诺", 14, TEXT, true);
+        noticeCard.addView(noticeTitle, new LinearLayout.LayoutParams(-1, -2));
+        TextView noticeBody = label(
+                "• 全流程在手机端侧离线运行，不向云端上传任何图像或人脸数据。\n"
+                + "• 仅在您确认进入后调用前置摄像头进行实时检测、活体防伪与身份识别。\n"
+                + "• 注册人脸时将先定格照片由您二次确认，本机仅保存特征向量，可随时删除。",
+                12.5f, MUTED, false);
+        noticeBody.setLineSpacing(dp(4), 1f);
+        addWithMargin(noticeCard, noticeBody, 6, 0);
+        addWithMargin(heroCard, noticeCard, 18, 0);
+
+        Button enterBtn = gradientPrimaryButton("同意并进入人脸识别", this::enterRecognition);
+        addWithMargin(heroCard, enterBtn, 18, 0);
+
+        Button exitBtn = button("暂不确认，退出软件", this::finishAffinity, false);
+        addWithMargin(heroCard, exitBtn, 10, 0);
+
+        page.addView(heroCard, new LinearLayout.LayoutParams(-1, -2));
+        ScrollView scroll = scroll(page);
+        scroll.setBackgroundColor(BACKGROUND);
+        return scroll;
     }
 
     private View buildHome(boolean landscape) {
         LinearLayout body = column();
         body.setOrientation(landscape ? LinearLayout.HORIZONTAL : LinearLayout.VERTICAL);
+
         FrameLayout stage = new FrameLayout(this);
-        stage.setBackground(shape(0xff181925, 22));
+        GradientDrawable stageBg = shape(0xff131626, 22);
+        stageBg.setStroke(dp(1), BORDER);
+        stage.setBackground(stageBg);
         stage.setClipToOutline(true);
         LinearLayout.LayoutParams stageSize = landscape
-                ? new LinearLayout.LayoutParams(0, -1, 1) : new LinearLayout.LayoutParams(-1, dp(270), 1);
+                ? new LinearLayout.LayoutParams(0, -1, 1) : new LinearLayout.LayoutParams(-1, 0, 1);
         body.addView(stage, stageSize);
 
         preview = new PreviewView(this);
         preview.setScaleType(PreviewView.ScaleType.FILL_CENTER);
         preview.setImplementationMode(PreviewView.ImplementationMode.COMPATIBLE);
         preview.addOnLayoutChangeListener((v, left, top, right, bottom, oldLeft, oldTop, oldRight, oldBottom) -> {
-            if (foreground && right > left && bottom > top
+            if (enteredApp && foreground && right > left && bottom > top
                     && (analysis == null || right - left != boundWidth || bottom - top != boundHeight)) {
                 preview.post(this::bindCamera);
             }
         });
         stage.addView(preview, new FrameLayout.LayoutParams(-1, -1));
+
         overlay = new FaceOverlay(this, preview);
         stage.addView(overlay, new FrameLayout.LayoutParams(-1, -1));
 
-        LinearLayout actions = column();
+        LinearLayout topHud = new LinearLayout(this);
+        topHud.setGravity(Gravity.CENTER_VERTICAL);
+        topHud.setPadding(dp(12), dp(12), dp(12), 0);
+        liveBadge = pill("前置活体门控", TEXT, 0xb30d0f1a);
+        topHud.addView(liveBadge);
+        View spacer = new View(this);
+        topHud.addView(spacer, new LinearLayout.LayoutParams(0, 1, 1));
+        latencyBadge = pill("待机中", ACCENT, 0xb30d0f1a);
+        topHud.addView(latencyBadge);
+        stage.addView(topHud, new FrameLayout.LayoutParams(-1, -2, Gravity.TOP));
+
+        enrollBanner = new LinearLayout(this);
+        enrollBanner.setGravity(Gravity.CENTER_VERTICAL);
+        enrollBanner.setPadding(dp(12), dp(8), dp(10), dp(8));
+        GradientDrawable bannerBg = shape(0xe617243d, 14);
+        bannerBg.setStroke(dp(1), ACCENT);
+        enrollBanner.setBackground(bannerBg);
+        enrollBannerText = label("正在采集 · 请正视镜头", 12.5f, TEXT, true);
+        enrollBannerText.setSingleLine(true);
+        enrollBannerText.setEllipsize(TextUtils.TruncateAt.END);
+        enrollBanner.addView(enrollBannerText, new LinearLayout.LayoutParams(0, -2, 1));
+        TextView cancelChip = pill("取消", WARNING, 0xff3b1b22);
+        cancelChip.setOnClickListener(v -> {
+            clearEnrollment();
+            toast("已取消人脸采集");
+        });
+        LinearLayout.LayoutParams cancelLp = new LinearLayout.LayoutParams(-2, -2);
+        cancelLp.setMarginStart(dp(8));
+        enrollBanner.addView(cancelChip, cancelLp);
+        enrollBanner.setVisibility(View.GONE);
+        FrameLayout.LayoutParams bannerLp = new FrameLayout.LayoutParams(-1, -2, Gravity.BOTTOM);
+        bannerLp.setMargins(dp(12), 0, dp(12), dp(12));
+        stage.addView(enrollBanner, bannerLp);
+
+        LinearLayout statusPanel = column();
         LinearLayout card = card();
         LinearLayout resultLine = new LinearLayout(this);
         resultLine.setGravity(Gravity.CENTER_VERTICAL);
         statusDot = new View(this);
         statusDot.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
-        statusDot.setBackground(shape(MUTED, 4));
-        LinearLayout.LayoutParams dotSize = new LinearLayout.LayoutParams(dp(8), dp(8));
-        dotSize.setMarginEnd(dp(9));
+        statusDot.setBackground(shape(MUTED, 5));
+        LinearLayout.LayoutParams dotSize = new LinearLayout.LayoutParams(dp(10), dp(10));
+        dotSize.setMarginEnd(dp(10));
         resultLine.addView(statusDot, dotSize);
-        outcome = label("等待摄像头", 19, MUTED, true);
+        outcome = label("等待摄像头", 18, MUTED, true);
         outcome.setSingleLine(true);
         outcome.setEllipsize(TextUtils.TruncateAt.END);
         resultLine.addView(outcome, new LinearLayout.LayoutParams(0, -2, 1));
         card.addView(resultLine, new LinearLayout.LayoutParams(-1, -2));
-        detail = label("相机就绪后会自动开始识别", 13, MUTED, false);
+
+        detail = label("相机就绪后会自动开始检测与识别", 13, MUTED, false);
         detail.setLines(2);
         detail.setEllipsize(TextUtils.TruncateAt.END);
-        addWithMargin(card, detail, 5, 0);
-        actions.addView(card, new LinearLayout.LayoutParams(-1, -2));
+        addWithMargin(card, detail, 6, 0);
+        statusPanel.addView(card, new LinearLayout.LayoutParams(-1, -2));
 
-        enrollButton = button("注册人脸", this::promptEnrollment, true);
-        Button templates = button("本机模板", this::manageTemplates, false);
-        addWithMargin(actions, row(enrollButton, templates), 8, 0);
-        permissionButton = button("授权相机", this::askPermission, true);
+        permissionButton = gradientPrimaryButton("授权相机", this::askPermission);
         permissionButton.setVisibility(View.GONE);
-        addWithMargin(actions, permissionButton, 8, 0);
+        addWithMargin(statusPanel, permissionButton, 10, 0);
+
         if (landscape) {
-            ScrollView right = scroll(actions);
-            LinearLayout.LayoutParams rightSize = new LinearLayout.LayoutParams(0, -1, .85f);
+            LinearLayout.LayoutParams rightSize = new LinearLayout.LayoutParams(0, -1, .75f);
             rightSize.setMarginStart(dp(12));
-            body.addView(right, rightSize);
+            body.addView(statusPanel, rightSize);
             return body;
         }
-        addWithMargin(body, actions, 10, 0);
-        return scroll(body);
+        addWithMargin(body, statusPanel, 12, 0);
+        return body;
     }
 
     private ScrollView buildDashboard() {
@@ -623,21 +1095,55 @@ public final class MainActivity extends ComponentActivity {
         addWithMargin(settings, row(configButtons[0], configButtons[1]), 9, 8);
         settings.addView(row(configButtons[2], configButtons[3]), new LinearLayout.LayoutParams(-1, -2));
         board.addView(settings, new LinearLayout.LayoutParams(-1, -2));
+
         LinearLayout records = card();
         heading(records, "实验记录");
         addWithMargin(records, row(button("导出 CSV", this::exportMetrics, true),
                 button("新建记录", this::confirmNewRecording, false)), 9, 0);
         addWithMargin(board, records, 10, 0);
-        timingText = metricCard(board, "帧率与耗时");
-        processText = metricCard(board, "进程与通信");
-        queueText = metricCard(board, "队列与信号量");
-        resourceText = metricCard(board, "资源占用");
-        crashButton = button("终止推理进程", pad::crashForExperiment, false);
-        addWithMargin(board, crashButton, 10, 4);
+
+        LinearLayout timingCard = card();
+        heading(timingCard, "帧率与分阶段耗时");
+        stageBar = new StageBarView(this);
+        addWithMargin(timingCard, stageBar, 8, 2);
+        LinearLayout legendRow = new LinearLayout(this);
+        legendRow.setGravity(Gravity.CENTER_VERTICAL);
+        addLegendDot(legendRow, ACCENT, "检测");
+        addLegendDot(legendRow, CYAN, "裁剪");
+        addLegendDot(legendRow, MINT, "活体");
+        addLegendDot(legendRow, AMBER, "识别");
+        addWithMargin(timingCard, legendRow, 4, 4);
+        timingText = label("等待数据", 13, MUTED, false);
+        timingText.setLineSpacing(dp(3), 1f);
+        addWithMargin(timingCard, timingText, 4, 0);
+        addWithMargin(board, timingCard, 10, 0);
+
+        processText = metricCard(board, "进程与 Binder IPC");
+        queueText = metricCard(board, "Semaphore 与队列");
+        resourceText = metricCard(board, "资源占用与慢帧");
+        crashButton = button("终止推理进程（模拟异常重连）", () -> {
+            pad.crashForExperiment();
+            toast("已触发推理进程终止，观察断连提示与自动重连");
+            main.postDelayed(this::updateDashboard, 200);
+        }, false);
+        addWithMargin(board, crashButton, 10, 12);
+
         ScrollView page = scroll(board);
         page.setBackgroundColor(BACKGROUND);
         page.setClickable(true);
         return page;
+    }
+
+    private void addLegendDot(LinearLayout row, int color, String text) {
+        View dot = new View(this);
+        dot.setBackground(shape(color, 4));
+        LinearLayout.LayoutParams dotLp = new LinearLayout.LayoutParams(dp(8), dp(8));
+        dotLp.setMarginEnd(dp(4));
+        row.addView(dot, dotLp);
+        TextView tv = label(text, 11, MUTED, false);
+        LinearLayout.LayoutParams tvLp = new LinearLayout.LayoutParams(-2, -2);
+        tvLp.setMarginEnd(dp(12));
+        row.addView(tv, tvLp);
     }
 
     private void confirmNewRecording() {
@@ -654,10 +1160,59 @@ public final class MainActivity extends ComponentActivity {
     }
 
     private void askPermission() {
-        if (!shouldShowRequestPermissionRationale(Manifest.permission.CAMERA)) {
+        if (askedCameraPermission && !shouldShowRequestPermissionRationale(Manifest.permission.CAMERA)) {
             startActivity(new Intent(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
                     Uri.fromParts("package", getPackageName(), null)));
-        } else cameraPermission.launch(Manifest.permission.CAMERA);
+        } else {
+            requestCameraPermission();
+        }
+    }
+
+    private Button compactMenuButton() {
+        Button btn = new Button(this);
+        btn.setText("功能 ▾");
+        btn.setTextSize(13.5f);
+        btn.setAllCaps(false);
+        btn.setTextColor(TEXT);
+        btn.setTypeface(Typeface.DEFAULT, Typeface.BOLD);
+        btn.setPadding(dp(14), dp(8), dp(14), dp(8));
+        btn.setMinimumHeight(dp(40));
+        btn.setMinHeight(dp(40));
+        btn.setMinimumWidth(0);
+        btn.setMinWidth(0);
+        btn.setStateListAnimator(null);
+        GradientDrawable fill = shape(PANEL_ALT, 999);
+        fill.setStroke(dp(1), BORDER);
+        btn.setBackground(new RippleDrawable(ColorStateList.valueOf(0x337c9bff), fill, null));
+        btn.setOnClickListener(v -> showTopRightMenu());
+        return btn;
+    }
+
+    private Button gradientPrimaryButton(String value, Runnable action) {
+        Button button = new Button(this);
+        button.setText(value);
+        button.setTextSize(15);
+        button.setAllCaps(false);
+        button.setGravity(Gravity.CENTER);
+        button.setTypeface(Typeface.DEFAULT, Typeface.BOLD);
+        button.setTextColor(TEXT);
+        button.setMinimumHeight(dp(50));
+        button.setMinHeight(dp(50));
+        button.setPadding(dp(14), dp(10), dp(14), dp(10));
+        button.setStateListAnimator(null);
+        GradientDrawable grad = new GradientDrawable(GradientDrawable.Orientation.LEFT_RIGHT,
+                new int[]{ACCENT_DEEP, ACCENT});
+        grad.setCornerRadius(dp(14));
+        button.setBackground(new RippleDrawable(ColorStateList.valueOf(0x33ffffff), grad, null));
+        button.setOnClickListener(v -> action.run());
+        return button;
+    }
+
+    private TextView pill(String text, int fg, int bg) {
+        TextView view = label(text, 11.5f, fg, true);
+        view.setPadding(dp(9), dp(4), dp(9), dp(4));
+        view.setBackground(shape(bg, 999));
+        return view;
     }
 
     private LinearLayout column() {
@@ -688,14 +1243,14 @@ public final class MainActivity extends ComponentActivity {
     private LinearLayout card() {
         LinearLayout card = column();
         card.setPadding(dp(14), dp(12), dp(14), dp(12));
-        GradientDrawable background = shape(PANEL, 17);
+        GradientDrawable background = shape(PANEL, 18);
         background.setStroke(dp(1), BORDER);
         card.setBackground(background);
         return card;
     }
 
     private void heading(LinearLayout card, String title) {
-        TextView heading = label(title, 16, TEXT, true);
+        TextView heading = label(title, 15.5f, TEXT, true);
         ViewCompat.setAccessibilityHeading(heading, true);
         card.addView(heading, new LinearLayout.LayoutParams(-1, -2));
     }
@@ -716,7 +1271,7 @@ public final class MainActivity extends ComponentActivity {
         column.addView(view, size);
     }
 
-    private TextView label(String value, int size, int color, boolean bold) {
+    private TextView label(String value, float size, int color, boolean bold) {
         TextView view = new TextView(this);
         view.setText(value);
         view.setTextColor(color);
@@ -732,7 +1287,7 @@ public final class MainActivity extends ComponentActivity {
         button.setAllCaps(false);
         button.setGravity(Gravity.CENTER);
         button.setTypeface(Typeface.DEFAULT, Typeface.BOLD);
-        button.setTextColor(new ColorStateList(DISABLED_STATES, new int[]{0xff9292a5, primary ? 0xff231b42 : TEXT}));
+        button.setTextColor(new ColorStateList(DISABLED_STATES, new int[]{0xff6e7694, primary ? BACKGROUND : TEXT}));
         button.setMinimumHeight(dp(48));
         button.setMinHeight(dp(48));
         button.setMinimumWidth(0);
@@ -740,21 +1295,12 @@ public final class MainActivity extends ComponentActivity {
         button.setPadding(dp(10), dp(8), dp(10), dp(8));
         button.setStateListAnimator(null);
         StateListDrawable fill = new StateListDrawable();
-        fill.addState(DISABLED_STATES[0], shape(0xff262735, 12));
-        fill.addState(DISABLED_STATES[1], shape(primary ? ACCENT : 0xff2b2c3d, 12));
-        button.setBackground(new RippleDrawable(ColorStateList.valueOf(0x228a78ca), fill, null));
+        fill.addState(DISABLED_STATES[0], shape(0xff191d2e, 14));
+        GradientDrawable enabledBg = shape(primary ? ACCENT : PANEL_ALT, 14);
+        if (!primary) enabledBg.setStroke(dp(1), BORDER);
+        fill.addState(DISABLED_STATES[1], enabledBg);
+        button.setBackground(new RippleDrawable(ColorStateList.valueOf(0x287c9bff), fill, null));
         button.setOnClickListener(view -> action.run());
-        return button;
-    }
-
-    private Button tab(String value, Runnable action) {
-        Button button = button(value, action, false);
-        int[][] states = {{android.R.attr.state_selected}, {}};
-        StateListDrawable fill = new StateListDrawable();
-        fill.addState(states[0], shape(0xff353052, 14));
-        fill.addState(states[1], shape(0x001c1d29, 14));
-        button.setBackground(new RippleDrawable(ColorStateList.valueOf(0x228a78ca), fill, shape(0xffffffff, 14)));
-        button.setTextColor(new ColorStateList(states, new int[]{ACCENT, MUTED}));
         return button;
     }
 
@@ -762,7 +1308,7 @@ public final class MainActivity extends ComponentActivity {
         if (!TextUtils.equals(view.getText(), text)) view.setText(text);
     }
 
-    private GradientDrawable shape(int color, int radius) {
+    private GradientDrawable shape(int color, float radius) {
         GradientDrawable drawable = new GradientDrawable();
         drawable.setColor(color);
         drawable.setCornerRadius(dp(radius));
@@ -774,5 +1320,53 @@ public final class MainActivity extends ComponentActivity {
     private static String readable(Throwable error) {
         Log.w("FaceLab", "设备操作失败", error);
         return error.getMessage() == null ? error.getClass().getSimpleName() : error.getMessage();
+    }
+
+    private static final class StageBarView extends View {
+        private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
+        private final RectF seg = new RectF();
+        private long d, c, p, i;
+
+        StageBarView(MainActivity context) {
+            super(context);
+            setMinimumHeight(context.dp(10));
+        }
+
+        void update(long detectNs, long cropNs, long padNs, long identityNs) {
+            if (d == detectNs && c == cropNs && p == padNs && i == identityNs) return;
+            d = Math.max(0, detectNs);
+            c = Math.max(0, cropNs);
+            p = Math.max(0, padNs);
+            i = Math.max(0, identityNs);
+            invalidate();
+        }
+
+        @Override protected void onMeasure(int widthMeasureSpec, int heightMeasureSpec) {
+            int h = Math.round(10 * getResources().getDisplayMetrics().density);
+            setMeasuredDimension(getDefaultSize(getSuggestedMinimumWidth(), widthMeasureSpec), h);
+        }
+
+        @Override protected void onDraw(Canvas canvas) {
+            super.onDraw(canvas);
+            float w = getWidth();
+            float h = getHeight();
+            float r = h / 2f;
+            paint.setColor(PANEL_ALT);
+            seg.set(0, 0, w, h);
+            canvas.drawRoundRect(seg, r, r, paint);
+            long total = d + c + p + i;
+            if (total <= 0) return;
+            long[] vals = {d, c, p, i};
+            int[] cols = {ACCENT, CYAN, MINT, AMBER};
+            float x = 0;
+            for (int idx = 0; idx < vals.length; idx++) {
+                if (vals[idx] <= 0) continue;
+                float sw = w * vals[idx] / (float) total;
+                paint.setColor(cols[idx]);
+                seg.set(x, 0, Math.min(w, x + Math.max(2f, sw)), h);
+                canvas.drawRoundRect(seg, r, r, paint);
+                x += sw;
+            }
+        }
     }
 }

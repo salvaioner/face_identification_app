@@ -150,10 +150,13 @@ final class FaceModels implements AutoCloseable {
     }
 
     static byte[] padCrop(Bitmap image, RectF box) {
-        float scale = Math.min(2.7f, Math.min((image.getWidth() - 1f) / box.width(),
-                (image.getHeight() - 1f) / box.height()));
-        float width = box.width() * scale;
-        float height = box.height() * scale;
+        float boxW = Math.max(1f, box.width());
+        float boxH = Math.max(1f, box.height());
+        float scale = Math.min(2.7f, Math.min((image.getWidth() - 1f) / boxW,
+                (image.getHeight() - 1f) / boxH));
+        scale = Math.max(0.01f, scale);
+        float width = Math.max(1f, boxW * scale);
+        float height = Math.max(1f, boxH * scale);
         float left = Math.max(0, Math.min(box.centerX() - width / 2, image.getWidth() - width));
         float top = Math.max(0, Math.min(box.centerY() - height / 2, image.getHeight() - height));
         Bitmap crop = Bitmap.createBitmap(PAD_SIZE, PAD_SIZE, Bitmap.Config.ARGB_8888);
