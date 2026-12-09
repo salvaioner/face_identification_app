@@ -1,21 +1,56 @@
-# 端侧人脸实验 · FaceOsLab
+# 眸界智识 · FaceOsLab
 
-Android Studio 原生 Java 工程。前摄画面在设备上依次经过 YuNet 人脸检测、MiniFASNetV2 活体检测和 SFace 身份匹配。应用安装后可离线运行。源工程已包含四个 ONNX 权重文件，SFace 有 FP32 与 INT8 两个版本。
+Android Studio 原生 Java 工程（《操作系统》综合实验项目）。前置摄像头画面在手机端侧离线依次经过 **YuNet 人脸检测**、**MiniFASNetV2 活体检测** 与 **SFace 身份识别**，并将 Android 进程隔离（Binder IPC）、线程池与 CPU 调度、Semaphore 限流背压、I/O 事件链时间戳和系统 Trace 完整接入实际运行流程。
+
+源工程已内置四个经过校验的 ONNX 权重文件（其中 SFace 同时包含 `FP32` 与 `INT8` 两个版本），安装后即可完全离线运行。
+
+## 工程模块结构
+
+```text
+FaceOsLab/
+├── app/src/main/
+│   ├── assets/models/        # 内置 YuNet / MiniFASNetV2 / SFace (FP32 & INT8) ONNX 模型及许可文本
+│   ├── java/com/example/faceoslab/
+│   │   ├── MainActivity.java # 欢迎确认页、右上角折叠菜单、采集定格确认弹窗、状态与实验面板
+│   │   ├── Pipeline.java     # 摄像头帧回调、Semaphore 限流排队、AI 流水线调度与快照生成
+│   │   ├── FaceModels.java   # ONNX Runtime 加载、YuNet 解码与 NMS、PAD 裁剪、五点相似对齐
+│   │   ├── FaceOverlay.java  # CameraX 坐标变换绘制取景框、人脸框、五点关键点与胶囊标签
+│   │   ├── PadService.java   # 独立 :inference 进程中的 Binder Messenger 活体推理服务
+│   │   ├── PadClient.java    # 主进程 IPC 客户端、RTT/PID/TID/PSS 采集、断连超时与自动重连
+│   │   ├── IdentityStore.java# 本地人脸模板存储、余弦相似度匹配、删除与一键清空
+│   │   └── Metrics.java      # 近 5 秒滑动 FPS、P50/P95 延迟统计与 12,000 条 CSV 导出
+│   └── res/                  # 应用名称「眸界智识」、深空主题样式与矢量图标
+└── tools/
+    ├── prepare_models.py     # 模型下载、MiniFASNetV2 ONNX 导出与 SHA-256 一致性校验
+    └── summarize_metrics.py  # 汇总真机导出的多轮 CSV 实验指标
+```
 
 ## 在 Android Studio 运行
 
-1. 解压工程 ZIP，在 Android Studio 选择 **File → Open**，打开含有 `settings.gradle` 的 **FaceOsLab** 目录。
-2. 在 Gradle 设置中选择 **Embedded JDK** 或 JDK 17–21。工程使用 Gradle 8.13、Android Gradle Plugin 8.13.2、Android SDK Platform 36、CameraX 1.4.2 和 ONNX Runtime Android 1.22.0。首次同步需要访问 Google Maven 与 Maven Central。
-3. 连接 Android 8.0（API 26）及以上、有前置摄像头的真机，打开 USB 调试。在 Android Studio 选择该设备，点击 **Run ▶**，首次启动时授予相机权限。
-4. 也可在项目目录运行 `.\gradlew.bat :app:assembleDebug`，通过 `adb install -r app/build/outputs/apk/debug/app-debug.apk` 安装。随工程交付的调试 APK 可直接用于安装。
+1. 在 Android Studio 选择 **File → Open**，打开含有 `settings.gradle` 的 **`FaceOsLab`** 目录。
+2. 在 Gradle 设置中选择 **Embedded JDK** 或 **JDK 17–21**。工程使用 Gradle `8.13`、Android Gradle Plugin `8.13.2`、Android SDK Platform `36`、`minSdk 26`、CameraX `1.4.2` 和 ONNX Runtime Android `1.22.0`。首次同步需要访问 Google Maven 与 Maven Central。
+3. 连接 Android 8.0（API 26）及以上、具备前置摄像头的真机并开启 **USB 调试**，在 Android Studio 选择设备后点击 **Run ▶**。
+4. 也可在本目录运行命令行构建与安装：
+   ```powershell
+   .\gradlew.bat :app:assembleDebug
+   adb install -r app\build\outputs\apk\debug\app-debug.apk
+   ```
 
-## 操作
+## 操作指南
 
-- 首页底部选择 **识别**，查看前摄预览和识别结果。检测框附有五个关键点、置信度与检测耗时。请保持一人入镜。
-- 选择 **注册人脸**，取得本人同意后填写名称并开始采集。应用用同意之后的一帧活体通过画面提取模板，可在采集期间取消。相同名称或已匹配人脸会提示重复。选择 **本机模板** 可删除。
-- 当注册者再次面对摄像头时，应用显示匹配身份或未知身份。FP32 与 INT8 分别管理模板，切换模型后，请为该版本重新注册。数据保存在应用私有目录，关闭系统备份，应用只保存注册名称和特征向量。
-- 底部选择 **系统**，在 **实验配置** 中切换单/双进程、ORT 线程数 1/2/4、在途上限 1/4/12 或 FP32/INT8。向下滚动可查阅分阶段耗时和诊断信息。双进程模式可点 **终止推理进程** 观察断开、重连与 PID 变化。预览和分析在查看状态页时继续运行。
-- 先预热，再在 **实验记录** 点 **新建记录**。采样结束后点 **导出 CSV**。导出保留最近 12,000 条回调记录，包含应用丢帧、处理阶段和 PID/TID，省略照片、名称与人脸向量。
+- **启动欢迎与合规确认**：打开应用首先进入「眸界智识」欢迎确认页，展示端侧离线隐私承诺与核心能力。点击 **「同意并进入人脸识别」** 后方才申请相机权限并开启前置识别；点击 **「暂不确认，退出软件」** 则直接退出应用。
+- **实时人脸识别**：进入识别页后，大尺寸取景框实时展示前摄镜像预览、人脸检测框、五点关键点、置信度及检测耗时；底部卡片实时显示识别身份/提示、端到端耗时、活体分数与余弦相似度。请保持单人正对镜头。
+- **右上角折叠功能菜单（`功能 ▾`）**：页面顶部右上角集成了全部核心功能：
+  - **注册人脸**：填写名称（1–30 字符）并确认同意后开始采集；当捕获到单张人脸且活体通过的一帧时，**自动定格当前画面**（镜像预览展示）并弹出**二次确认弹窗**，显示检测置信度与活体分数，支持 **「确认使用并注册」**、**「重新采集」** 或 **「取消」**。
+  - **本机模板管理**：查看当前精度（`FP32` / `INT8`）下已注册模板数量，支持点击单个删除或一键 **「清空全部」**。切换 `FP32`/`INT8` 后模板分开存储，需分别注册。
+  - **系统状态与实验面板**：切换查看 OS 实验控制台与实时指标面板（切换期间相机预览与分析继续运行）。
+  - **快捷实验配置**：不离开当前页直接切换单/双进程、模型线程数、在途上限与识别模型精度。
+  - **返回欢迎确认页**：重新展示启动确认页，方便演示完整启动流程。
+- **系统状态页与实验记录**：
+  - 支持切换 **单/双进程**、**ORT 线程数（1/2/4）**、**在途上限（1/4/12）** 与 **识别模型（FP32/INT8）**。
+  - 新增 **四阶段耗时占比可视化条**（检测 / 裁剪 / 活体 / 识别），并实时展示主进程与 `:inference` 进程 PID/TID、Binder IPC 往返耗时、Semaphore 可用许可、主进程 CPU/PSS 及窗口慢帧统计。
+  - 双进程模式下可点击 **「终止推理进程（模拟异常重连）」** 观察进程断连报错、3 秒超时保护、自动重连与新 PID 变化。
+  - 预热后在 **实验记录** 点击 **「新建记录」**，采样结束后点击 **「导出 CSV」**（保留最近 12,000 条回调记录，不含图像与人脸特征向量）。
 
 ## 系统设计
 
@@ -33,47 +68,46 @@ flowchart LR
     L --> G["连续帧活体判断"]
     R --> G
     G -->|通过| I["五点对齐 · SFace · 余弦匹配"]
-    I --> U["UI 绘制框和状态"]
+    I --> U["UI 绘制框、状态或定格确认"]
     G -->|未通过| U
 ```
 
-- `MainActivity.java` 管理相机权限、生命周期、旋转、显示、注册和调试界面。`FaceOverlay.java` 使用 CameraX 共享 ViewPort 的坐标变换绘制镜像预览上的检测结果。推理始终接收旋转校正后的未镜像图像。
-- `Pipeline.java` 在 `face-camera` 尝试取得 Semaphore 许可，再把位图交给单个 `face-ai` 工作线程。许可覆盖排队与执行，转换异常、工作队列拒绝、推理超时和取消时均会释放。1 是忙时立即丢弃新帧，4 和 12 用于观察短、长队列的影响。CameraX 另有 KEEP_ONLY_LATEST 背压。普通 Java Semaphore 的作用域为主进程。
-- `PadService.java` 在 Manifest 的 `:inference` 进程启动 `face-pad`。双进程每次传输 19,200 字节的 80×80 BGR 裁剪张量与请求编号，服务返回 PAD 分数、PID、TID 和时间戳。等待最多 3 秒，断连时结束等待并安排重连。单进程路径在 `face-ai` 调用同一个模型实现。
-- `FaceModels.java` 实现张量预处理、YuNet 三尺度解码与 NMS、PAD 的 2.7 倍裁剪和五点相似变换。YuNet 检测阈值 0.65、IoU NMS 阈值 0.30。PAD 类别 1 为真人，稳定判断使用最多 5 帧且至少 3 帧，移动平均阈值 0.70、当前帧最低分 0.50。识别使用 128 维归一化向量和余弦相似度，初始匹配阈值 0.363。先过活体再识别可以省去被拒帧上不必要的识别运算，也是注册入口的约束。
-- CPU 线程选项设置 ORT 的模型内并行数。应用队列负责提交顺序和帧流控，内核依据线程状态、CPU 和负载进行调度。可用 Perfetto 查看 `face-camera`、`face-ai`、`face-pad` 和主线程的运行、等待、唤醒以及 `FaceLab.*` 区段。硬件事件经驱动、HAL 和系统服务传到 CameraX，应用观测点从 CameraX 回调开始。
+- `MainActivity.java` 管理欢迎确认门槛、相机权限、生命周期、屏幕旋转、定格确认弹窗及折叠功能菜单与调试面板。`FaceOverlay.java` 使用 CameraX 共享 `ViewPort` 的 `CoordinateTransform` 绘制镜像预览上的检测框与五点关键点；模型推理始终接收旋转校正后的未镜像图像。
+- `Pipeline.java` 在 `face-camera` 线程尝试获取 `Semaphore` 许可，再投递至单个 `face-ai` 工作线程。许可覆盖排队与推理全过程，转换异常、队列拒绝、超时及取消均确保释放许可。`1` 表示忙时立即丢帧，`4` 和 `12` 用于对照短/长队列排队效应；CameraX 另配置 `STRATEGY_KEEP_ONLY_LATEST` 背压。仅在采集待确认时按需生成单帧镜像预览快照并确保及时回收。
+- `PadService.java` 在 Manifest 的 `:inference` 独立进程启动 `face-pad` 线程。双进程模式下每次 IPC 传递 `19,200` 字节的 `80×80` BGR 裁剪张量与请求编号，返回活体分数、服务端 PID/TID、PSS 与时间戳；客户端等待超时为 3 秒，断连后自动触发重连。
+- `FaceModels.java` 实现图像预处理、YuNet 三尺度解码与 NMS（置信度阈值 `0.65`，NMS IoU `0.30`）、MiniFASNetV2 2.7 倍裁剪框、以及基于五点相似变换的 SFace 对齐推理。连续帧活体平滑采用最多 5 帧、至少 3 帧窗口（滑动均值 ≥ `0.70` 且当前帧 ≥ `0.50`）；识别使用 128 维 L2 归一化向量与余弦相似度（默认阈值 `0.363`）。
+- 应用内打点与系统 `Trace` 区段（`FaceLab.*`）覆盖相机回调、入队、检测、活体、识别与 UI 更新，可配合 **Perfetto** / **Android Studio Profiler** 观测 `face-camera`、`face-ai`、`face-pad` 与主线程的运行、等待与调度状态。
 
 ## 真机测量
 
-固定手机型号、Android 版本、温度、设备方向、光照、距离、样本及操作顺序。每组配置预热后独立记录至少 3 轮。真人、打印照和另一屏幕显示的照片或视频使用获得同意的样本。登记每轮的真实标签、拒绝与误判情况。
+固定手机型号、Android 版本、机身温度、方向、光照、距离及样本序列，每组配置预热后独立记录至少 3 轮：
 
-| 对照 | 操作 | 记录 |
+| 对照实验 | 操作设置 | 重点观测指标 |
 | --- | --- | --- |
-| 基线 | FP32、双进程、2 线程、在途 1 | 三阶段、端到端均值/P50/P95、有效分析 FPS |
-| 权重量化 | 同一配置分别选 FP32、INT8 | 模型体积、识别耗时、误接受与误拒绝，另检查活体结果 |
-| 进程 | 固定其他参数比较单/双进程，双进程执行一次终止测试 | RTT、两侧 PSS、端到端延迟及重连日志 |
-| 线程 | 其他参数一致，选 1 与 2 或 4 | CPU、窗口慢帧、端到端 P50/P95 |
-| 背压 | 其他参数一致，选在途 1 与 12 | 排队、丢帧、内存和有效 FPS |
-| I/O | 在 Android Studio Profiler 或 Perfetto 记录一次完整流水线 | 应用回调、入队、推理、UI 更新及可观测线程状态 |
+| **基线** | FP32、双进程、2 线程、在途 1 | 三阶段耗时、端到端均值 / P50 / P95、有效分析 FPS |
+| **权重量化** | 同配置对比 SFace FP32 与 INT8 | 模型体积、识别耗时、误接受/误拒绝及活体表现 |
+| **进程与 IPC** | 对比单/双进程；双进程执行一次终止测试 | IPC RTT、两侧 PSS、端到端延迟与断连重连恢复日志 |
+| **线程调度** | 保持其余参数一致，对比 1 / 2 / 4 线程 | 主进程 CPU、窗口慢帧率、端到端 P50 / P95 |
+| **信号量与背压** | 保持其余参数一致，对比在途 1 / 4 / 12 | 排队延迟、应用丢帧率、内存与有效 FPS |
+| **I/O 事件链** | 使用 Android Studio Profiler / Perfetto 抓取单次完整链路 | 回调、入队、推理、UI 提交时间戳及可观测线程状态 |
 
-`python tools/summarize_metrics.py run1.csv run2.csv run3.csv` 按文件与配置输出性能统计。CSV 中 `callback_ns` 到 `displayed_ns` 表示应用收到回调到提交 UI 更新的耗时。传感器时间戳单独保留，硬件时钟域取决于设备。应用丢帧率以收到的 CameraX 回调为分母。身份耗时仅统计实际进入识别阶段的样本。双进程记录服务处理时间与 IPC 往返，其中 `往返 − 服务处理` 包含 Binder 和调度等待。资源对照可从状态页截图，CPU 显示主进程平均百分比，以单核为 100%，双进程完整 CPU 对照可结合 Profiler。单目活体阈值和识别阈值需要按本机样本校准，模板方案定位于课程演示。
+使用自带脚本统计多轮 CSV 导出结果：
+
+```powershell
+python tools/summarize_metrics.py run1.csv run2.csv run3.csv
+```
 
 ## 模型来源与复现
 
-| App 权重 | 上游 | 输入 | 许可 |
+| App 内置权重 | 上游来源 | 输入规范 | 开源许可 |
 | --- | --- | --- | --- |
-| `yunet.onnx` | [OpenCV Zoo YuNet](https://github.com/opencv/opencv_zoo/tree/48b10fa505aeb51fbd127fc60a5c660040e823b7/models/face_detection_yunet) | 1×3×640×640，BGR，0–255 | MIT |
-| `sface-fp32.onnx`，`sface-int8.onnx` | [OpenCV Zoo SFace](https://github.com/opencv/opencv_zoo/tree/48b10fa505aeb51fbd127fc60a5c660040e823b7/models/face_recognition_sface) | 1×3×112×112，RGB，0–255 | Apache 2.0 |
-| `minifasnetv2.onnx` | [MiniVision MiniFASNetV2](https://github.com/minivision-ai/Silent-Face-Anti-Spoofing/tree/b6d5f04ad78778917853b25c778acef6d5626d15) 的 2.7_80x80 checkpoint，经本项目转换为 ONNX opset 12 | 1×3×80×80，BGR，0–255 | Apache 2.0 |
+| `yunet.onnx` | [OpenCV Zoo YuNet](https://github.com/opencv/opencv_zoo/tree/48b10fa505aeb51fbd127fc60a5c660040e823b7/models/face_detection_yunet) | `1×3×640×640`，BGR，`0–255` | MIT |
+| `sface-fp32.onnx` / `sface-int8.onnx` | [OpenCV Zoo SFace](https://github.com/opencv/opencv_zoo/tree/48b10fa505aeb51fbd127fc60a5c660040e823b7/models/face_recognition_sface) | `1×3×112×112`，RGB，`0–255` | Apache 2.0 |
+| `minifasnetv2.onnx` | [MiniVision MiniFASNetV2](https://github.com/minivision-ai/Silent-Face-Anti-Spoofing/tree/b6d5f04ad78778917853b25c778acef6d5626d15)（`2.7_80x80` 权重导出 ONNX opset 12） | `1×3×80×80`，BGR，`0–255` | Apache 2.0 |
 
-模型许可文本位于 `app/src/main/assets/models`，并随 APK 打包。两套 SFace 权重分别为约 36.9 MiB 与 9.4 MiB。两者均使用 ONNX Runtime CPU 执行，量化的时延和精度变化按真机结果报告。
-
-重建模型时可使用正式版 Python 3.12 环境：
+模型许可文本位于 `app/src/main/assets/models/` 并随 APK 打包。如需重新下载校验或导出模型，可在 Python 3.12 环境中运行：
 
 ```powershell
 python -m pip install torch==2.7.1 onnx==1.18.0 onnxruntime==1.22.0
-python tools/prepare_models.py
 python tools/prepare_models.py --verify-only
 ```
-
-脚本核对 OpenCV 权重及 MiniVision 上游源文件和 checkpoint 的 SHA-256，检查 PAD 导出的 ONNX 与 PyTorch 输出一致，并验证各模型的输入和输出张量。若已有固定版本的 MiniVision 源码 ZIP，可传入 `--pad-archive`。常规 Android 构建直接使用工程内的模型，无需安装 Python。
