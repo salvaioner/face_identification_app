@@ -14,6 +14,9 @@ import android.os.RemoteException;
 import android.os.SystemClock;
 import android.util.Log;
 import java.io.IOException;
+import java.time.LocalTime;
+import java.time.format.DateTimeFormatter;
+import java.util.ArrayDeque;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ExecutionException;
@@ -24,17 +27,20 @@ import java.util.concurrent.atomic.AtomicLong;
 final class PadClient {
     private record Reply(float live, String error, int pid, int tid, long start, long end, long received) {}
 
+    private static final int MAX_EVENTS = 5;
+    private static final DateTimeFormatter TIME_FMT = DateTimeFormatter.ofPattern("HH:mm:ss");
     private final Context context;
     private final Handler main = new Handler(Looper.getMainLooper());
     private final Messenger replies = new Messenger(new Handler(Looper.getMainLooper(), this::onMessage));
     private final ConcurrentHashMap<Long, CompletableFuture<Reply>> pending = new ConcurrentHashMap<>();
+    private final ArrayDeque<String> events = new ArrayDeque<>();
     private final AtomicLong requests = new AtomicLong();
     private final AtomicLong lastRtt = new AtomicLong();
     private final AtomicLong failures = new AtomicLong();
     private volatile Messenger remote;
     volatile String status = "未连接";
     volatile int pid, tid, pss;
-    private boolean enabled, bound;
+    private boolean enabled, bound, loggedConnected;
     private final Runnable retry = this::rebind;
 
     PadClient(Context context) { this.context = context.getApplicationContext(); }
@@ -64,12 +70,15 @@ final class PadClient {
         if (enabled) rebind();
         else {
             main.removeCallbacks(retry);
+            logEvent("切回单进程，已解绑服务");
             disconnect("未连接");
             unbind();
         }
     }
 
     private void disconnected(String reason) {
+        int oldPid = pid;
+        logEvent(reason + (oldPid > 0 ? " (旧PID " + oldPid + ")" : "") + "，等待重连");
         disconnect(reason + "，等待重连");
         if (enabled) {
             main.removeCallbacks(retry);
@@ -79,6 +88,7 @@ final class PadClient {
 
     private void disconnect(String reason) {
         remote = null;
+        loggedConnected = false;
         pid = tid = pss = 0;
         status = reason;
         pending.forEach((id, reply) -> reply.completeExceptionally(new IOException(reason)));
@@ -94,6 +104,7 @@ final class PadClient {
         if (!enabled) return;
         unbind();
         status = "正在绑定";
+        logEvent("绑定 :inference 服务");
         bound = context.bindService(new Intent(context, PadService.class),
                 connection, Context.BIND_AUTO_CREATE);
         if (!bound) disconnected("无法绑定服务");
@@ -153,6 +164,10 @@ final class PadClient {
         long now = SystemClock.elapsedRealtimeNanos();
         pid = result.getInt("pid");
         tid = result.getInt("tid");
+        if (message.what == PadService.HELLO && !loggedConnected && pid > 0) {
+            loggedConnected = true;
+            logEvent("已连接 (PID " + pid + ", TID " + tid + ")");
+        }
         if (message.what == PadService.DONE) {
             lastRtt.set(now - result.getLong("sent"));
             pss = result.getInt("pss");
@@ -169,10 +184,21 @@ final class PadClient {
     void crashForExperiment() {
         Messenger target = remote;
         if (target == null) return;
+        logEvent("故障注入：终止推理进程 (PID " + pid + ")");
         try {
             target.send(Message.obtain(null, PadService.CRASH));
         } catch (RemoteException error) {
             disconnected("故障注入时服务已断开");
         }
+    }
+
+    private synchronized void logEvent(String detail) {
+        if (events.size() == MAX_EVENTS) events.removeFirst();
+        events.addLast(LocalTime.now().format(TIME_FMT) + "  " + detail);
+    }
+
+    synchronized String recentEvents() {
+        if (events.isEmpty()) return "暂无 IPC 事件";
+        return String.join("\n", events);
     }
 }

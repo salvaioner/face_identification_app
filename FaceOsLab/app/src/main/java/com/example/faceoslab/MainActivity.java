@@ -9,6 +9,7 @@ import android.content.res.Configuration;
 import android.graphics.Bitmap;
 import android.graphics.Canvas;
 import android.graphics.Paint;
+import android.graphics.Path;
 import android.graphics.RectF;
 import android.graphics.Typeface;
 import android.graphics.drawable.ColorDrawable;
@@ -103,6 +104,7 @@ public final class MainActivity extends ComponentActivity {
     private LinearLayout enrollBanner;
     private ScrollView dashboard;
     private StageBarView stageBar;
+    private LatencySparklineView latencyChart;
     private TextView pageTitle, modeBadge, liveBadge, latencyBadge, enrollBannerText;
     private TextView outcome, detail, timingText, processText, queueText, resourceText;
     private Button menuButton, permissionButton, crashButton;
@@ -702,23 +704,29 @@ public final class MainActivity extends ComponentActivity {
             if (s == null) stageBar.update(0, 0, 0, 0);
             else stageBar.update(s.detectNs, s.cropNs, s.padNs, s.identityNs);
         }
+        if (latencyChart != null) {
+            latencyChart.update(metrics.recentLatenciesMs(30));
+        }
         String stages = s == null ? "等待分析帧" : String.format(Locale.CHINA,
                 "检测 %s  ·  裁剪 %s\n活体 %s  ·  识别 %s\n帧 #%d  ·  排队 %.1f ms%s",
                 duration(s.detectNs), duration(s.cropNs), duration(s.padNs), duration(s.identityNs),
                 s.id, Metrics.ms(Math.max(0, s.started - s.queued)),
                 s.rawLive < 0 ? "" : String.format(Locale.CHINA, "\n活体分数 %.2f  ·  平滑 %.2f", s.rawLive, s.stableLive));
         String remote = config.remote() ? String.format(Locale.CHINA,
-                "推理 PID %d  ·  face-pad TID %d\n%s  ·  请求 %d  ·  失败 %d\nIPC 往返 %s  ·  PSS %s",
+                "推理 PID %d  ·  face-pad TID %d\n%s  ·  请求 %d  ·  失败 %d\nIPC 往返 %s  ·  PSS %s\n最近 IPC 事件：\n%s",
                 pad.pid, pad.tid, pad.status, pad.requests(), pad.failures(),
-                duration(pad.lastRtt()), pss(pad.pss)) : "活体模型由主进程的 face-ai 执行";
+                duration(pad.lastRtt()), pss(pad.pss), pad.recentEvents())
+                : "活体模型由主进程的 face-ai 执行\n最近 IPC 事件：\n" + pad.recentEvents();
         setText(timingText, stages + "\n" + metrics.recent());
         setText(processText, String.format(Locale.CHINA,
                 "主进程 PID %d  ·  UI TID %d\nface-camera TID %d  ·  face-ai TID %d\n%s",
                 Process.myPid(), Process.myTid(), pipeline.cameraTid, pipeline.aiTid, remote));
+        String poolInfo = "face-camera(1) · face-ai(1, 队列12) · ORT(" + config.threads() + "线程)"
+                + (config.remote() ? " · face-pad(1)" : "");
         setText(queueText, String.format(Locale.CHINA,
-                "信号量许可 %d/%d  ·  在途 %d\n已处理 %d  ·  丢帧 %d  ·  错误 %d\n工作线程 %s",
+                "信号量许可 %d/%d  ·  在途 %d\n已处理 %d  ·  丢帧 %d  ·  错误 %d\n工作线程 %s\n线程池：%s",
                 permits, config.capacity(), config.capacity() - permits, metrics.processed.get(),
-                metrics.dropped.get(), metrics.errors.get(), pipeline.task));
+                metrics.dropped.get(), metrics.errors.get(), pipeline.task, poolInfo));
         setText(resourceText, String.format(Locale.CHINA,
                 "主进程 CPU %.1f%%（单核为 100%%）\n主进程 PSS %s  ·  窗口慢帧 %d/%d",
                 cpuPercent, pss(pssKb), lateFrames, windowFrames));
@@ -1113,6 +1121,8 @@ public final class MainActivity extends ComponentActivity {
         addLegendDot(legendRow, MINT, "活体");
         addLegendDot(legendRow, AMBER, "识别");
         addWithMargin(timingCard, legendRow, 4, 4);
+        latencyChart = new LatencySparklineView(this);
+        addWithMargin(timingCard, latencyChart, 4, 6);
         timingText = label("等待数据", 13, MUTED, false);
         timingText.setLineSpacing(dp(3), 1f);
         addWithMargin(timingCard, timingText, 4, 0);
@@ -1367,6 +1377,110 @@ public final class MainActivity extends ComponentActivity {
                 canvas.drawRoundRect(seg, r, r, paint);
                 x += sw;
             }
+        }
+    }
+
+    private static final class LatencySparklineView extends View {
+        private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
+        private final Path linePath = new Path();
+        private final Path areaPath = new Path();
+        private final RectF box = new RectF();
+        private float[] values = new float[0];
+
+        LatencySparklineView(MainActivity context) {
+            super(context);
+            setMinimumHeight(context.dp(56));
+        }
+
+        void update(float[] next) {
+            this.values = next == null ? new float[0] : next;
+            invalidate();
+        }
+
+        @Override protected void onMeasure(int widthMeasureSpec, int heightMeasureSpec) {
+            int h = Math.round(56 * getResources().getDisplayMetrics().density);
+            setMeasuredDimension(getDefaultSize(getSuggestedMinimumWidth(), widthMeasureSpec), h);
+        }
+
+        @Override protected void onDraw(Canvas canvas) {
+            super.onDraw(canvas);
+            float dp = getResources().getDisplayMetrics().density;
+            float w = getWidth();
+            float h = getHeight();
+            if (w <= 0 || h <= 0) return;
+
+            box.set(0, 0, w, h);
+            paint.setStyle(Paint.Style.FILL);
+            paint.setColor(PANEL_ALT);
+            canvas.drawRoundRect(box, 10 * dp, 10 * dp, paint);
+            paint.setStyle(Paint.Style.STROKE);
+            paint.setStrokeWidth(dp);
+            paint.setColor(BORDER);
+            canvas.drawRoundRect(box, 10 * dp, 10 * dp, paint);
+
+            if (values.length == 0) {
+                paint.setStyle(Paint.Style.FILL);
+                paint.setColor(MUTED);
+                paint.setTextSize(11 * dp);
+                canvas.drawText("端到端延迟趋势 · 等待有效帧...", 10 * dp, h / 2f + 4 * dp, paint);
+                return;
+            }
+
+            float min = values[0], max = values[0];
+            for (float v : values) {
+                if (v < min) min = v;
+                if (v > max) max = v;
+            }
+            float span = Math.max(10f, max - min);
+            float padX = 10 * dp;
+            float padTop = 18 * dp;
+            float padBottom = 8 * dp;
+            float plotW = Math.max(1f, w - padX * 2f);
+            float plotH = Math.max(1f, h - padTop - padBottom);
+
+            paint.setStyle(Paint.Style.STROKE);
+            paint.setStrokeWidth(0.8f * dp);
+            paint.setColor(0x442b314d);
+            float midY = padTop + plotH / 2f;
+            canvas.drawLine(padX, midY, w - padX, midY, paint);
+
+            linePath.reset();
+            areaPath.reset();
+            float lastX = padX, lastY = padTop + plotH / 2f;
+            for (int i = 0; i < values.length; i++) {
+                float x = values.length == 1 ? w / 2f : padX + plotW * i / (values.length - 1f);
+                float y = padTop + plotH * (1f - (values[i] - min) / span);
+                if (i == 0) {
+                    linePath.moveTo(x, y);
+                    areaPath.moveTo(x, h - padBottom);
+                    areaPath.lineTo(x, y);
+                } else {
+                    linePath.lineTo(x, y);
+                    areaPath.lineTo(x, y);
+                }
+                lastX = x;
+                lastY = y;
+            }
+            if (values.length > 1) {
+                areaPath.lineTo(lastX, h - padBottom);
+                areaPath.close();
+                paint.setStyle(Paint.Style.FILL);
+                paint.setColor(0x287c9bff);
+                canvas.drawPath(areaPath, paint);
+                paint.setStyle(Paint.Style.STROKE);
+                paint.setStrokeWidth(1.8f * dp);
+                paint.setColor(ACCENT);
+                canvas.drawPath(linePath, paint);
+            }
+
+            paint.setStyle(Paint.Style.FILL);
+            paint.setColor(MINT);
+            canvas.drawCircle(lastX, lastY, 3 * dp, paint);
+
+            paint.setColor(MUTED);
+            paint.setTextSize(10.5f * dp);
+            String caption = String.format(Locale.US, "近%d帧端到端 %.0f~%.0f ms", values.length, min, max);
+            canvas.drawText(caption, padX, 13 * dp, paint);
         }
     }
 }

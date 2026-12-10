@@ -53,6 +53,24 @@ final class Metrics {
 
     synchronized List<Sample> snapshot() { return new ArrayList<>(samples); }
 
+    synchronized float[] recentLatenciesMs(int limit) {
+        if (limit <= 0 || samples.isEmpty()) return new float[0];
+        List<Float> reversed = new ArrayList<>(Math.min(limit, samples.size()));
+        var it = samples.descendingIterator();
+        while (it.hasNext() && reversed.size() < limit) {
+            Sample row = it.next();
+            if ("dropped".equals(row.outcome) || "cancelled".equals(row.outcome)) continue;
+            if (row.displayed > row.callback && row.callback > 0) {
+                reversed.add((float) ms(row.displayed - row.callback));
+            }
+        }
+        float[] result = new float[reversed.size()];
+        for (int i = 0; i < result.length; i++) {
+            result[i] = reversed.get(result.length - 1 - i);
+        }
+        return result;
+    }
+
     synchronized String recent() {
         long cutoff = SystemClock.elapsedRealtimeNanos() - 5_000_000_000L;
         List<Long> latency = new ArrayList<>();
