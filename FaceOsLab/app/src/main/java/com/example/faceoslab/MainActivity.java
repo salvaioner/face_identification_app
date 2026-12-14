@@ -1,6 +1,11 @@
 package com.example.faceoslab;
 
 import android.Manifest;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.animation.AnimatorSet;
+import android.animation.ObjectAnimator;
+import android.animation.ValueAnimator;
 import android.app.AlertDialog;
 import android.content.Intent;
 import android.content.pm.PackageManager;
@@ -10,7 +15,9 @@ import android.graphics.Bitmap;
 import android.graphics.Canvas;
 import android.graphics.Paint;
 import android.graphics.Path;
+import android.graphics.RadialGradient;
 import android.graphics.RectF;
+import android.graphics.Shader;
 import android.graphics.Typeface;
 import android.graphics.drawable.ColorDrawable;
 import android.graphics.drawable.GradientDrawable;
@@ -29,10 +36,14 @@ import android.util.Log;
 import android.util.Size;
 import android.view.FrameMetrics;
 import android.view.Gravity;
+import android.view.MotionEvent;
 import android.view.Surface;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.Window;
+import android.view.animation.AccelerateDecelerateInterpolator;
+import android.view.animation.DecelerateInterpolator;
+import android.view.animation.LinearInterpolator;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.FrameLayout;
@@ -45,6 +56,7 @@ import android.widget.Toast;
 import androidx.activity.ComponentActivity;
 import androidx.activity.OnBackPressedCallback;
 import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.PickVisualMediaRequest;
 import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.camera.core.CameraSelector;
 import androidx.camera.core.CameraState;
@@ -89,6 +101,7 @@ public final class MainActivity extends ComponentActivity {
     private final Handler main = new Handler(Looper.getMainLooper());
     private final ExecutorService cameraThread = Executors.newSingleThreadExecutor(r -> new Thread(r, "face-camera"));
     private final ExecutorService disk = Executors.newSingleThreadExecutor(r -> new Thread(r, "face-metrics-io"));
+    private final ExecutorService photoWorker = Executors.newSingleThreadExecutor(r -> new Thread(r, "face-photo"));
 
     private Pipeline.Config config = new Pipeline.Config(true, 2, 1, false);
     private Metrics metrics = new Metrics();
@@ -97,10 +110,11 @@ public final class MainActivity extends ComponentActivity {
     private Pipeline pipeline;
 
     private View welcomeView;
+    private LinearLayout welcomeHeroCard;
     private LinearLayout mainShell;
     private PreviewView preview;
     private FaceOverlay overlay;
-    private View home, statusDot;
+    private View home, statusDot, statusHalo, shutterFlash;
     private LinearLayout enrollBanner;
     private ScrollView dashboard;
     private StageBarView stageBar;
@@ -111,7 +125,11 @@ public final class MainActivity extends ComponentActivity {
     private final Button[] configButtons = new Button[CONFIG_NAMES.length];
     private PopupWindow menuPopup;
     private AlertDialog captureDialog;
+    private AlertDialog photoDialog;
+    private boolean photoBusy;
     private Bitmap pendingSnapshot;
+    private Bitmap photoPreviewBitmap;
+    private AnimatorSet haloPulseAnimator;
     private OnBackPressedCallback backHandler;
 
     private ProcessCameraProvider camera;
@@ -146,6 +164,8 @@ public final class MainActivity extends ComponentActivity {
 
     private final ActivityResultLauncher<String> saveCsv =
             registerForActivityResult(new ActivityResultContracts.CreateDocument("text/csv"), this::writeCsv);
+    private final ActivityResultLauncher<PickVisualMediaRequest> photoPicker =
+            registerForActivityResult(new ActivityResultContracts.PickVisualMedia(), this::recognizePhoto);
 
     private final DisplayManager.DisplayListener displayListener = new DisplayManager.DisplayListener() {
         @Override public void onDisplayAdded(int id) {}
@@ -227,6 +247,9 @@ public final class MainActivity extends ComponentActivity {
         applyEntryVisibility();
         showDashboard(enteredApp && saved != null && saved.getBoolean("dashboard"));
         updateModeBadge();
+        if (!enteredApp && saved == null) {
+            playWelcomeEntrance();
+        }
     }
 
     @Override protected void onSaveInstanceState(Bundle out) {
@@ -247,10 +270,12 @@ public final class MainActivity extends ComponentActivity {
         if (enteredApp) {
             activateRecognitionSession();
         }
+        syncHaloPulse();
     }
 
     @Override protected void onStop() {
         foreground = false;
+        syncHaloPulse();
         dismissTransientUi();
         displays.unregisterDisplayListener(displayListener);
         pauseCameraAndPipeline();
@@ -258,23 +283,28 @@ public final class MainActivity extends ComponentActivity {
     }
 
     @Override protected void onDestroy() {
+        if (haloPulseAnimator != null) haloPulseAnimator.cancel();
         dismissTransientUi();
         getWindow().removeOnFrameMetricsAvailableListener(frameMonitor);
         pipeline.close();
         cameraThread.shutdown();
         disk.shutdown();
+        photoWorker.shutdownNow();
         super.onDestroy();
     }
 
     private void applyEntryVisibility() {
         welcomeView.setVisibility(enteredApp ? View.GONE : View.VISIBLE);
         mainShell.setVisibility(enteredApp ? View.VISIBLE : View.GONE);
+        syncHaloPulse();
         updateBackHandler();
     }
 
     private void enterRecognition() {
         enteredApp = true;
         applyEntryVisibility();
+        mainShell.setAlpha(0f);
+        mainShell.animate().alpha(1f).setDuration(260).setInterpolator(new DecelerateInterpolator()).start();
         showDashboard(false);
         if (foreground) {
             activateRecognitionSession();
@@ -290,6 +320,19 @@ public final class MainActivity extends ComponentActivity {
         enteredApp = false;
         showDashboard(false);
         applyEntryVisibility();
+        playWelcomeEntrance();
+    }
+
+    private void playWelcomeEntrance() {
+        if (welcomeHeroCard == null) return;
+        welcomeHeroCard.setAlpha(0f);
+        welcomeHeroCard.setTranslationY(dp(22));
+        welcomeHeroCard.animate()
+                .alpha(1f)
+                .translationY(0f)
+                .setDuration(420)
+                .setInterpolator(new DecelerateInterpolator(1.6f))
+                .start();
     }
 
     private void activateRecognitionSession() {
@@ -327,7 +370,37 @@ public final class MainActivity extends ComponentActivity {
         if (menuPopup != null && menuPopup.isShowing()) menuPopup.dismiss();
         if (captureDialog != null && captureDialog.isShowing()) captureDialog.dismiss();
         captureDialog = null;
+        if (photoDialog != null && photoDialog.isShowing()) photoDialog.dismiss();
+        photoDialog = null;
+        photoBusy = false;
         recyclePendingSnapshot();
+        recyclePhotoPreview();
+    }
+
+    private void syncHaloPulse() {
+        if (statusHalo == null) return;
+        boolean shouldRun = foreground && enteredApp && !dashboard.isShown();
+        if (shouldRun) {
+            if (haloPulseAnimator == null) {
+                ObjectAnimator sx = ObjectAnimator.ofFloat(statusHalo, View.SCALE_X, 1f, 2.2f);
+                ObjectAnimator sy = ObjectAnimator.ofFloat(statusHalo, View.SCALE_Y, 1f, 2.2f);
+                ObjectAnimator alpha = ObjectAnimator.ofFloat(statusHalo, View.ALPHA, 0.75f, 0f);
+                for (ObjectAnimator anim : new ObjectAnimator[]{sx, sy, alpha}) {
+                    anim.setRepeatCount(ValueAnimator.INFINITE);
+                    anim.setRepeatMode(ValueAnimator.RESTART);
+                }
+                haloPulseAnimator = new AnimatorSet();
+                haloPulseAnimator.playTogether(sx, sy, alpha);
+                haloPulseAnimator.setDuration(1500L);
+                haloPulseAnimator.setInterpolator(new DecelerateInterpolator());
+            }
+            if (!haloPulseAnimator.isStarted()) haloPulseAnimator.start();
+        } else if (haloPulseAnimator != null && haloPulseAnimator.isStarted()) {
+            haloPulseAnimator.cancel();
+            statusHalo.setScaleX(1f);
+            statusHalo.setScaleY(1f);
+            statusHalo.setAlpha(0f);
+        }
     }
 
     private void updateBackHandler() {
@@ -437,8 +510,8 @@ public final class MainActivity extends ComponentActivity {
         String live = String.format(Locale.CHINA, "活体分 %.2f", sample.stableLive);
         switch (sample.outcome) {
             case "matched" -> show(result.state(), live + similarity(sample), MINT);
-            case "unknown" -> show("未知身份", live + (sample.similarity >= -1
-                    ? similarity(sample) : "  ·  可从右上角菜单注册"), ACCENT);
+            case "unknown" -> show("未知身份", live + "  ·  " + result.state()
+                    + (sample.similarity >= -1 ? similarity(sample) : ""), ACCENT);
             case "no_face" -> show("等待人脸入镜", "请面向前置摄像头，保持光线充足", MUTED);
             case "multiple_faces" -> show("画面中有多张人脸", "请保持单人入镜以完成识别", WARNING);
             case "stabilizing" -> show("正在校验活体", "请保持正脸并轻微眨眼或静止片刻", AMBER);
@@ -452,6 +525,7 @@ public final class MainActivity extends ComponentActivity {
                 && SystemClock.elapsedRealtimeNanos() <= pending.deadline()
                 && SystemClock.elapsedRealtimeNanos() - sample.callback < 1_500_000_000L) {
             clearEnrollment();
+            triggerShutterFlash();
             showCaptureConfirmDialog(pending.name(), result.embedding(), snapshot, sample);
             return true;
         }
@@ -459,8 +533,162 @@ public final class MainActivity extends ComponentActivity {
         return true;
     }
 
+    private void triggerShutterFlash() {
+        if (shutterFlash == null) return;
+        shutterFlash.animate().cancel();
+        shutterFlash.setAlpha(0.68f);
+        shutterFlash.setVisibility(View.VISIBLE);
+        shutterFlash.animate()
+                .alpha(0f)
+                .setDuration(220L)
+                .setInterpolator(new DecelerateInterpolator())
+                .withEndAction(() -> {
+                    if (shutterFlash != null) shutterFlash.setVisibility(View.GONE);
+                })
+                .start();
+    }
+
     private String similarity(Metrics.Sample sample) {
         return String.format(Locale.CHINA, "  ·  余弦相似度 %.3f", sample.similarity);
+    }
+
+    private void pickPhoto() {
+        if (!photoBusy) {
+            photoPicker.launch(new PickVisualMediaRequest.Builder()
+                    .setMediaType(ActivityResultContracts.PickVisualMedia.ImageOnly.INSTANCE).build());
+        }
+    }
+
+    private void recognizePhoto(Uri uri) {
+        if (uri == null || photoBusy || !enteredApp || isDestroyed()) return;
+        Pipeline.Config selected = config;
+        boolean useGallery = !selected.int8() && identities.galleryEnabled();
+        photoBusy = true;
+        if (photoDialog != null && photoDialog.isShowing()) photoDialog.dismiss();
+        photoDialog = new AlertDialog.Builder(this)
+                .setTitle("正在离线识别照片")
+                .setMessage("正在端侧执行 YuNet 人脸检测、五点对齐与 SFace 模板匹配...")
+                .setCancelable(false)
+                .show();
+        photoWorker.execute(() -> {
+            try {
+                PhotoRecognition.Result result = PhotoRecognition.recognize(
+                        getApplicationContext(), uri, selected, identities, useGallery);
+                main.post(() -> showPhotoResult(result, selected, useGallery));
+            } catch (Exception | LinkageError error) {
+                Log.w("FaceLab", "Photo recognition failed", error);
+                main.post(() -> {
+                    if (finishPhoto()) {
+                        photoDialog = new AlertDialog.Builder(this)
+                                .setTitle("照片识别失败")
+                                .setMessage(readable(error))
+                                .setPositiveButton("关闭", null)
+                                .show();
+                    }
+                });
+            }
+        });
+    }
+
+    private boolean finishPhoto() {
+        photoBusy = false;
+        if (photoDialog != null && photoDialog.isShowing()) photoDialog.dismiss();
+        photoDialog = null;
+        return !isFinishing() && !isDestroyed() && enteredApp && foreground;
+    }
+
+    private void showPhotoResult(PhotoRecognition.Result result, Pipeline.Config selected, boolean useGallery) {
+        if (!finishPhoto()) {
+            recycleBitmap(result.preview());
+            return;
+        }
+        recyclePhotoPreview();
+        photoPreviewBitmap = result.preview();
+
+        LinearLayout container = column();
+        container.setPadding(dp(20), dp(12), dp(20), dp(4));
+
+        if (photoPreviewBitmap != null) {
+            FrameLayout frameBox = new FrameLayout(this);
+            GradientDrawable frameBg = shape(BACKGROUND, 16);
+            frameBg.setStroke(dp(1), BORDER);
+            frameBox.setBackground(frameBg);
+            frameBox.setPadding(dp(4), dp(4), dp(4), dp(4));
+
+            ImageView photoView = new ImageView(this);
+            photoView.setImageBitmap(photoPreviewBitmap);
+            photoView.setScaleType(ImageView.ScaleType.FIT_CENTER);
+            photoView.setAdjustViewBounds(true);
+            photoView.setMaxHeight(dp(220));
+            frameBox.addView(photoView, new FrameLayout.LayoutParams(-1, -2));
+            container.addView(frameBox, new LinearLayout.LayoutParams(-1, -2));
+        }
+
+        IdentityStore.Match match = result.match();
+        boolean accepted = match != null && match.accepted();
+        int badgeFg = accepted ? MINT : (result.faceCount() != 1 ? WARNING : ACCENT);
+        int badgeBg = accepted ? 0xff102f27 : (result.faceCount() != 1 ? 0xff361921 : 0xff1c2444);
+
+        LinearLayout badgeRow = new LinearLayout(this);
+        badgeRow.setGravity(Gravity.CENTER_VERTICAL);
+        TextView statusBadge = pill(result.title(), badgeFg, badgeBg);
+        badgeRow.addView(statusBadge);
+        View gap = new View(this);
+        badgeRow.addView(gap, new LinearLayout.LayoutParams(0, 1, 1));
+        badgeRow.addView(pill(result.milliseconds() + " ms", MUTED, PANEL_ALT));
+        addWithMargin(container, badgeRow, 12, 0);
+
+        if (match != null && match.name() != null) {
+            SimilarityBarView simBar = new SimilarityBarView(this);
+            simBar.update(match.score(), match.runnerUp(), match.threshold(), accepted);
+            addWithMargin(container, simBar, 10, 0);
+        }
+
+        StringBuilder info = new StringBuilder("静态照片 · 未进行活体检测\n")
+                .append(selected.int8() ? "SFace INT8" : "SFace FP32")
+                .append(useGallery ? " · LFW 5,749 实验库及本机模板" : " · 仅本机模板");
+        if (match != null) {
+            info.append("\n判定结果：").append(match.decision());
+            if (match.name() != null) {
+                info.append(String.format(Locale.CHINA, "\n最高匹配：%s（%.3f / 阈值 %.3f）",
+                        match.name(), match.score(), match.threshold()));
+                if (match.runnerUp() >= -1) {
+                    info.append(String.format(Locale.CHINA, "\n前两名分差：%.3f（要求 ≥ %.3f）",
+                            match.score() - match.runnerUp(), match.minimumGap()));
+                }
+            }
+        }
+        TextView detailText = label(info.toString(), 12.5f, MUTED, false);
+        detailText.setLineSpacing(dp(4), 1f);
+        addWithMargin(container, detailText, 10, 0);
+
+        AlertDialog dialog = new AlertDialog.Builder(this)
+                .setTitle("相册照片识别结果")
+                .setView(container)
+                .setPositiveButton("关闭", null)
+                .setNeutralButton("再选一张", (d, w) -> pickPhoto())
+                .create();
+        dialog.setOnDismissListener(d -> {
+            recyclePhotoPreview();
+            if (photoDialog == dialog) photoDialog = null;
+        });
+        photoDialog = dialog;
+        dialog.show();
+    }
+
+    private void showGallerySetting() {
+        boolean enabled = identities.galleryEnabled();
+        new AlertDialog.Builder(this)
+                .setTitle("LFW 实验模板库")
+                .setMessage("内置 " + IdentityStore.GALLERY_COUNT + " 个 SFace FP32 身份模板。"
+                        + "启用时，前摄和相册识别都会在本地一并匹配这些身份，并启用双条件拒识判定（阈值 0.52 / 分差 0.06）。"
+                        + "\n\n注意：INT8 模式仅使用本机注册的 INT8 模板。")
+                .setNegativeButton("取消", null)
+                .setPositiveButton(enabled ? "停用实验库" : "启用实验库", (dialog, which) -> {
+                    identities.setGalleryEnabled(!enabled);
+                    updateModeBadge();
+                    toast(enabled ? "已停用 LFW 实验模板库" : "已启用 LFW 实验模板库");
+                }).show();
     }
 
     private void show(String title, String caption, int tint) {
@@ -469,6 +697,9 @@ public final class MainActivity extends ComponentActivity {
         if (outcome.getCurrentTextColor() != tint) {
             outcome.setTextColor(tint);
             statusDot.setBackground(shape(tint, 5));
+            if (statusHalo != null) {
+                statusHalo.setBackground(shape((tint & 0xffffff) | 0x55000000, 10));
+            }
         }
     }
 
@@ -517,6 +748,8 @@ public final class MainActivity extends ComponentActivity {
         pipeline.setCaptureRequested(true);
         setText(enrollBannerText, "正在采集「" + name + "」· 请正视镜头，活体通过后自动定格");
         enrollBanner.setVisibility(View.VISIBLE);
+        enrollBanner.setAlpha(0f);
+        enrollBanner.animate().alpha(1f).setDuration(200L).start();
         updateBackHandler();
         toast("请正对前摄，等待活体通过后自动定格");
     }
@@ -598,6 +831,11 @@ public final class MainActivity extends ComponentActivity {
     private void recyclePendingSnapshot() {
         recycleBitmap(pendingSnapshot);
         pendingSnapshot = null;
+    }
+
+    private void recyclePhotoPreview() {
+        recycleBitmap(photoPreviewBitmap);
+        photoPreviewBitmap = null;
     }
 
     private static void recycleBitmap(Bitmap bitmap) {
@@ -684,7 +922,9 @@ public final class MainActivity extends ComponentActivity {
     private void updateModeBadge() {
         if (modeBadge == null) return;
         String text = (config.remote() ? "双进程" : "单进程") + " · "
-                + (config.int8() ? "INT8" : "FP32") + " · " + config.threads() + "T";
+                + (config.int8() ? "INT8" : "FP32")
+                + (!config.int8() && identities.galleryEnabled() ? "+LFW" : "")
+                + " · " + config.threads() + "T";
         setText(modeBadge, text);
     }
 
@@ -693,6 +933,7 @@ public final class MainActivity extends ComponentActivity {
         home.setImportantForAccessibility(show ? View.IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS
                 : View.IMPORTANT_FOR_ACCESSIBILITY_AUTO);
         setText(pageTitle, show ? "系统状态与实验面板" : "眸界智识");
+        syncHaloPulse();
         updateBackHandler();
         if (show) updateDashboard();
     }
@@ -783,8 +1024,8 @@ public final class MainActivity extends ComponentActivity {
             return;
         }
         LinearLayout menuCard = column();
-        GradientDrawable bg = shape(0xf5191d30, 16);
-        bg.setStroke(dp(1), BORDER);
+        GradientDrawable bg = shape(0xf5171b2e, 18);
+        bg.setStroke(dp(1), 0xff364066);
         menuCard.setBackground(bg);
         menuCard.setPadding(dp(8), dp(8), dp(8), dp(8));
 
@@ -798,10 +1039,23 @@ public final class MainActivity extends ComponentActivity {
                 this::promptEnrollment);
         addMenuDivider(menuCard);
         addMenuItem(menuCard,
+                "从相册识别",
+                "选择单人照片进行离线检测与身份匹配",
+                CYAN,
+                this::pickPhoto);
+        addMenuDivider(menuCard);
+        addMenuItem(menuCard,
                 "本机模板管理（" + templateCount + "）",
                 "查看、删除或清空本地人脸模板",
                 TEXT,
                 this::manageTemplates);
+        addMenuDivider(menuCard);
+        addMenuItem(menuCard,
+                "LFW 实验模板库",
+                config.int8() ? "切换至 FP32 后可用（" + IdentityStore.GALLERY_COUNT + " 身份）"
+                        : (identities.galleryEnabled() ? "已启用 · " + IdentityStore.GALLERY_COUNT + " 个身份" : "已停用 · 仅匹配本机"),
+                TEXT,
+                this::showGallerySetting);
         addMenuDivider(menuCard);
         addMenuItem(menuCard,
                 onDashboard ? "返回人脸识别" : "系统状态与实验面板",
@@ -822,22 +1076,35 @@ public final class MainActivity extends ComponentActivity {
                 MUTED,
                 this::returnToWelcome);
 
-        PopupWindow popup = new PopupWindow(menuCard, dp(248), ViewGroup.LayoutParams.WRAP_CONTENT, true);
+        menuCard.setAlpha(0f);
+        menuCard.setScaleX(0.94f);
+        menuCard.setScaleY(0.94f);
+        menuCard.setTranslationY(-dp(8));
+
+        PopupWindow popup = new PopupWindow(menuCard, dp(258), ViewGroup.LayoutParams.WRAP_CONTENT, true);
         popup.setBackgroundDrawable(new ColorDrawable(0x00000000));
         popup.setOutsideTouchable(true);
-        popup.setElevation(dp(12));
+        popup.setElevation(dp(16));
         popup.setOnDismissListener(() -> {
             if (menuPopup == popup) menuPopup = null;
             updateBackHandler();
         });
         menuPopup = popup;
         updateBackHandler();
-        popup.showAsDropDown(menuButton, menuButton.getWidth() - dp(248), dp(8));
+        popup.showAsDropDown(menuButton, menuButton.getWidth() - dp(258), dp(8));
+        menuCard.animate()
+                .alpha(1f)
+                .scaleX(1f)
+                .scaleY(1f)
+                .translationY(0f)
+                .setDuration(170L)
+                .setInterpolator(new DecelerateInterpolator(1.5f))
+                .start();
     }
 
     private void addMenuItem(LinearLayout parent, String title, String subtitle, int titleColor, Runnable action) {
         LinearLayout item = column();
-        item.setPadding(dp(12), dp(10), dp(12), dp(10));
+        item.setPadding(dp(12), dp(9), dp(12), dp(9));
         GradientDrawable normal = shape(0x00000000, 10);
         item.setBackground(new RippleDrawable(ColorStateList.valueOf(0x287c9bff), normal, shape(0xffffffff, 10)));
         TextView titleView = label(title, 14, titleColor, true);
@@ -855,7 +1122,7 @@ public final class MainActivity extends ComponentActivity {
         View divider = new View(this);
         divider.setBackgroundColor(0x552b314d);
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-1, dp(1));
-        lp.setMargins(dp(10), dp(2), dp(10), dp(2));
+        lp.setMargins(dp(10), dp(1), dp(10), dp(1));
         parent.addView(divider, lp);
     }
 
@@ -869,7 +1136,7 @@ public final class MainActivity extends ComponentActivity {
 
         mainShell = column();
         GradientDrawable mainBg = new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM,
-                new int[]{0xff0d0f1a, 0xff111528, 0xff0d0f1a});
+                new int[]{0xff0c0e19, 0xff11162a, 0xff0d0f1a});
         mainShell.setBackground(mainBg);
         int spacing = dp(16);
         ViewCompat.setOnApplyWindowInsetsListener(mainShell, (view, insets) -> {
@@ -891,7 +1158,7 @@ public final class MainActivity extends ComponentActivity {
         subBadges.setGravity(Gravity.CENTER_VERTICAL);
         TextView offlineTag = pill("离线端侧推理", MINT, 0xff112e2a);
         subBadges.addView(offlineTag);
-        modeBadge = pill("双进程 · FP32 · 2T", ACCENT, 0xff1c2442);
+        modeBadge = pill("双进程 · FP32+LFW · 2T", ACCENT, 0xff1c2442);
         LinearLayout.LayoutParams modeLp = new LinearLayout.LayoutParams(-2, -2);
         modeLp.setMarginStart(dp(6));
         subBadges.addView(modeBadge, modeLp);
@@ -915,49 +1182,58 @@ public final class MainActivity extends ComponentActivity {
         ViewCompat.requestApplyInsets(mainShell);
     }
 
-    private ScrollView buildWelcomeView() {
+    private FrameLayout buildWelcomeView() {
+        FrameLayout wrapper = new FrameLayout(this);
+        GradientDrawable baseBg = new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM,
+                new int[]{0xff090b15, 0xff131a34, 0xff0c0f1d});
+        wrapper.setBackground(baseBg);
+
+        AmbientGlowView ambient = new AmbientGlowView(this);
+        wrapper.addView(ambient, new FrameLayout.LayoutParams(-1, -1));
+
         LinearLayout page = column();
         page.setGravity(Gravity.CENTER);
         int padH = dp(22);
-        GradientDrawable bg = new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM,
-                new int[]{0xff0a0c16, 0xff141a33, 0xff0d0f1a});
-        page.setBackground(bg);
         ViewCompat.setOnApplyWindowInsetsListener(page, (view, insets) -> {
             Insets bars = insets.getInsets(WindowInsetsCompat.Type.systemBars() | WindowInsetsCompat.Type.displayCutout());
             view.setPadding(bars.left + padH, bars.top + dp(16), bars.right + padH, bars.bottom + dp(20));
             return insets;
         });
 
-        LinearLayout heroCard = column();
-        heroCard.setGravity(Gravity.CENTER_HORIZONTAL);
-        heroCard.setPadding(dp(20), dp(24), dp(20), dp(22));
-        GradientDrawable cardBg = shape(0xe6151a2e, 24);
-        cardBg.setStroke(dp(1), 0xaa303a60);
-        heroCard.setBackground(cardBg);
+        welcomeHeroCard = column();
+        welcomeHeroCard.setGravity(Gravity.CENTER_HORIZONTAL);
+        welcomeHeroCard.setPadding(dp(20), dp(22), dp(20), dp(22));
+        GradientDrawable cardBg = new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM,
+                new int[]{0xeb181f38, 0xe613172b});
+        cardBg.setCornerRadius(dp(26));
+        cardBg.setStroke(dp(1), 0xaa3b4776);
+        welcomeHeroCard.setBackground(cardBg);
 
+        RadarBadgeView radarBadge = new RadarBadgeView(this);
         FrameLayout iconBadge = new FrameLayout(this);
-        GradientDrawable iconBg = shape(0xff1c2444, 22);
-        iconBg.setStroke(dp(1.2f), 0x887c9bff);
+        GradientDrawable iconBg = shape(0xff1c2548, 22);
+        iconBg.setStroke(dp(1.2f), 0xaa7c9bff);
         iconBadge.setBackground(iconBg);
         iconBadge.setPadding(dp(10), dp(10), dp(10), dp(10));
         ImageView icon = new ImageView(this);
         icon.setImageResource(R.drawable.ic_launcher);
-        iconBadge.addView(icon, new FrameLayout.LayoutParams(dp(56), dp(56)));
-        heroCard.addView(iconBadge, new LinearLayout.LayoutParams(-2, -2));
+        iconBadge.addView(icon, new FrameLayout.LayoutParams(dp(54), dp(54)));
+        radarBadge.addView(iconBadge, new FrameLayout.LayoutParams(-2, -2, Gravity.CENTER));
+        welcomeHeroCard.addView(radarBadge, new LinearLayout.LayoutParams(dp(116), dp(116)));
 
-        TextView appTitle = label("眸界智识", 28, TEXT, true);
+        TextView appTitle = label("眸界智识", 29, TEXT, true);
         appTitle.setGravity(Gravity.CENTER);
-        addWithMargin(heroCard, appTitle, 16, 0);
+        addWithMargin(welcomeHeroCard, appTitle, 8, 0);
 
         TextView subtitle = label("AURA FACE · 轻量化端侧生物特征识别", 13, ACCENT, true);
         subtitle.setGravity(Gravity.CENTER);
-        addWithMargin(heroCard, subtitle, 4, 0);
+        addWithMargin(welcomeHeroCard, subtitle, 4, 0);
 
         LinearLayout tagsRow = new LinearLayout(this);
         tagsRow.setGravity(Gravity.CENTER);
         TextView t1 = pill("离线推理", MINT, 0xff112e2a);
         TextView t2 = pill("活体防伪", ACCENT, 0xff1c2442);
-        TextView t3 = pill("双进程隔离", AMBER, 0xff2f2514);
+        TextView t3 = pill("LFW 5749 库", CYAN, 0xff122b3d);
         tagsRow.addView(t1);
         LinearLayout.LayoutParams lp2 = new LinearLayout.LayoutParams(-2, -2);
         lp2.setMarginStart(dp(6));
@@ -965,11 +1241,11 @@ public final class MainActivity extends ComponentActivity {
         LinearLayout.LayoutParams lp3 = new LinearLayout.LayoutParams(-2, -2);
         lp3.setMarginStart(dp(6));
         tagsRow.addView(t3, lp3);
-        addWithMargin(heroCard, tagsRow, 14, 0);
+        addWithMargin(welcomeHeroCard, tagsRow, 14, 0);
 
         LinearLayout noticeCard = column();
         noticeCard.setPadding(dp(14), dp(12), dp(14), dp(12));
-        GradientDrawable noticeBg = shape(PANEL_ALT, 16);
+        GradientDrawable noticeBg = shape(0xd81b2138, 16);
         noticeBg.setStroke(dp(1), BORDER);
         noticeCard.setBackground(noticeBg);
         TextView noticeTitle = label("启动确认与隐私承诺", 14, TEXT, true);
@@ -977,22 +1253,22 @@ public final class MainActivity extends ComponentActivity {
         TextView noticeBody = label(
                 "• 全流程在手机端侧离线运行，不向云端上传任何图像或人脸数据。\n"
                 + "• 仅在您确认进入后调用前置摄像头进行实时检测、活体防伪与身份识别。\n"
-                + "• 注册人脸时将先定格照片由您二次确认，本机仅保存特征向量，可随时删除。",
+                + "• 支持相册静态照片离线识别，注册人脸需定格照片二次确认，可随时删除。",
                 12.5f, MUTED, false);
         noticeBody.setLineSpacing(dp(4), 1f);
         addWithMargin(noticeCard, noticeBody, 6, 0);
-        addWithMargin(heroCard, noticeCard, 18, 0);
+        addWithMargin(welcomeHeroCard, noticeCard, 18, 0);
 
         Button enterBtn = gradientPrimaryButton("同意并进入人脸识别", this::enterRecognition);
-        addWithMargin(heroCard, enterBtn, 18, 0);
+        addWithMargin(welcomeHeroCard, enterBtn, 18, 0);
 
         Button exitBtn = button("暂不确认，退出软件", this::finishAffinity, false);
-        addWithMargin(heroCard, exitBtn, 10, 0);
+        addWithMargin(welcomeHeroCard, exitBtn, 10, 0);
 
-        page.addView(heroCard, new LinearLayout.LayoutParams(-1, -2));
+        page.addView(welcomeHeroCard, new LinearLayout.LayoutParams(-1, -2));
         ScrollView scroll = scroll(page);
-        scroll.setBackgroundColor(BACKGROUND);
-        return scroll;
+        wrapper.addView(scroll, new FrameLayout.LayoutParams(-1, -1));
+        return wrapper;
     }
 
     private View buildHome(boolean landscape) {
@@ -1001,7 +1277,7 @@ public final class MainActivity extends ComponentActivity {
 
         FrameLayout stage = new FrameLayout(this);
         GradientDrawable stageBg = shape(0xff131626, 22);
-        stageBg.setStroke(dp(1), BORDER);
+        stageBg.setStroke(dp(1), 0xff323b5e);
         stage.setBackground(stageBg);
         stage.setClipToOutline(true);
         LinearLayout.LayoutParams stageSize = landscape
@@ -1021,6 +1297,12 @@ public final class MainActivity extends ComponentActivity {
 
         overlay = new FaceOverlay(this, preview);
         stage.addView(overlay, new FrameLayout.LayoutParams(-1, -1));
+
+        shutterFlash = new View(this);
+        shutterFlash.setBackgroundColor(0xffffffff);
+        shutterFlash.setAlpha(0f);
+        shutterFlash.setVisibility(View.GONE);
+        stage.addView(shutterFlash, new FrameLayout.LayoutParams(-1, -1));
 
         LinearLayout topHud = new LinearLayout(this);
         topHud.setGravity(Gravity.CENTER_VERTICAL);
@@ -1057,19 +1339,35 @@ public final class MainActivity extends ComponentActivity {
         stage.addView(enrollBanner, bannerLp);
 
         LinearLayout statusPanel = column();
-        LinearLayout card = card();
+        LinearLayout card = glassCard();
         LinearLayout resultLine = new LinearLayout(this);
         resultLine.setGravity(Gravity.CENTER_VERTICAL);
+
+        FrameLayout dotBox = new FrameLayout(this);
+        statusHalo = new View(this);
+        statusHalo.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+        statusHalo.setBackground(shape((MUTED & 0xffffff) | 0x55000000, 10));
+        statusHalo.setAlpha(0f);
+        dotBox.addView(statusHalo, new FrameLayout.LayoutParams(dp(14), dp(14), Gravity.CENTER));
         statusDot = new View(this);
         statusDot.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
         statusDot.setBackground(shape(MUTED, 5));
-        LinearLayout.LayoutParams dotSize = new LinearLayout.LayoutParams(dp(10), dp(10));
-        dotSize.setMarginEnd(dp(10));
-        resultLine.addView(statusDot, dotSize);
-        outcome = label("等待摄像头", 18, MUTED, true);
+        dotBox.addView(statusDot, new FrameLayout.LayoutParams(dp(10), dp(10), Gravity.CENTER));
+
+        LinearLayout.LayoutParams dotBoxLp = new LinearLayout.LayoutParams(dp(20), dp(20));
+        dotBoxLp.setMarginEnd(dp(8));
+        resultLine.addView(dotBox, dotBoxLp);
+
+        outcome = label("等待摄像头", 17.5f, MUTED, true);
         outcome.setSingleLine(true);
         outcome.setEllipsize(TextUtils.TruncateAt.END);
         resultLine.addView(outcome, new LinearLayout.LayoutParams(0, -2, 1));
+
+        TextView photoChip = actionPill("相册识别", CYAN, 0xff132a3d, this::pickPhoto);
+        LinearLayout.LayoutParams chipLp = new LinearLayout.LayoutParams(-2, -2);
+        chipLp.setMarginStart(dp(8));
+        resultLine.addView(photoChip, chipLp);
+
         card.addView(resultLine, new LinearLayout.LayoutParams(-1, -2));
 
         detail = label("相机就绪后会自动开始检测与识别", 13, MUTED, false);
@@ -1083,7 +1381,7 @@ public final class MainActivity extends ComponentActivity {
         addWithMargin(statusPanel, permissionButton, 10, 0);
 
         if (landscape) {
-            LinearLayout.LayoutParams rightSize = new LinearLayout.LayoutParams(0, -1, .75f);
+            LinearLayout.LayoutParams rightSize = new LinearLayout.LayoutParams(0, -1, .78f);
             rightSize.setMarginStart(dp(12));
             body.addView(statusPanel, rightSize);
             return body;
@@ -1192,8 +1490,9 @@ public final class MainActivity extends ComponentActivity {
         btn.setMinWidth(0);
         btn.setStateListAnimator(null);
         GradientDrawable fill = shape(PANEL_ALT, 999);
-        fill.setStroke(dp(1), BORDER);
+        fill.setStroke(dp(1), 0xff364066);
         btn.setBackground(new RippleDrawable(ColorStateList.valueOf(0x337c9bff), fill, null));
+        attachPressScale(btn);
         btn.setOnClickListener(v -> showTopRightMenu());
         return btn;
     }
@@ -1212,10 +1511,36 @@ public final class MainActivity extends ComponentActivity {
         button.setStateListAnimator(null);
         GradientDrawable grad = new GradientDrawable(GradientDrawable.Orientation.LEFT_RIGHT,
                 new int[]{ACCENT_DEEP, ACCENT});
-        grad.setCornerRadius(dp(14));
+        grad.setCornerRadius(dp(15));
+        grad.setStroke(dp(1), 0x44ffffff);
         button.setBackground(new RippleDrawable(ColorStateList.valueOf(0x33ffffff), grad, null));
+        attachPressScale(button);
         button.setOnClickListener(v -> action.run());
         return button;
+    }
+
+    private TextView actionPill(String text, int fg, int bg, Runnable action) {
+        TextView view = label(text, 12, fg, true);
+        view.setPadding(dp(11), dp(5), dp(11), dp(5));
+        GradientDrawable drawable = shape(bg, 999);
+        drawable.setStroke(dp(1), (fg & 0xffffff) | 0x55000000);
+        view.setBackground(new RippleDrawable(ColorStateList.valueOf((fg & 0xffffff) | 0x33000000), drawable, null));
+        attachPressScale(view);
+        view.setOnClickListener(v -> action.run());
+        return view;
+    }
+
+    private void attachPressScale(View view) {
+        view.setOnTouchListener((v, event) -> {
+            switch (event.getActionMasked()) {
+                case MotionEvent.ACTION_DOWN ->
+                        v.animate().scaleX(0.96f).scaleY(0.96f).setDuration(90L).start();
+                case MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL ->
+                        v.animate().scaleX(1f).scaleY(1f).setDuration(140L).start();
+                default -> {}
+            }
+            return false;
+        });
     }
 
     private TextView pill(String text, int fg, int bg) {
@@ -1255,6 +1580,17 @@ public final class MainActivity extends ComponentActivity {
         card.setPadding(dp(14), dp(12), dp(14), dp(12));
         GradientDrawable background = shape(PANEL, 18);
         background.setStroke(dp(1), BORDER);
+        card.setBackground(background);
+        return card;
+    }
+
+    private LinearLayout glassCard() {
+        LinearLayout card = column();
+        card.setPadding(dp(14), dp(13), dp(14), dp(13));
+        GradientDrawable background = new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM,
+                new int[]{0xf01c2238, 0xe814182a});
+        background.setCornerRadius(dp(20));
+        background.setStroke(dp(1), 0xff354066);
         card.setBackground(background);
         return card;
     }
@@ -1310,6 +1646,7 @@ public final class MainActivity extends ComponentActivity {
         if (!primary) enabledBg.setStroke(dp(1), BORDER);
         fill.addState(DISABLED_STATES[1], enabledBg);
         button.setBackground(new RippleDrawable(ColorStateList.valueOf(0x287c9bff), fill, null));
+        attachPressScale(button);
         button.setOnClickListener(view -> action.run());
         return button;
     }
@@ -1330,6 +1667,200 @@ public final class MainActivity extends ComponentActivity {
     private static String readable(Throwable error) {
         Log.w("FaceLab", "设备操作失败", error);
         return error.getMessage() == null ? error.getClass().getSimpleName() : error.getMessage();
+    }
+
+    private static final class AmbientGlowView extends View {
+        private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
+        private final ValueAnimator animator;
+        private float phase;
+        private int lastW, lastH;
+        private RadialGradient indigoGlow, mintGlow;
+
+        AmbientGlowView(MainActivity context) {
+            super(context);
+            animator = ValueAnimator.ofFloat(0f, (float) (Math.PI * 2.0));
+            animator.setDuration(9000L);
+            animator.setRepeatCount(ValueAnimator.INFINITE);
+            animator.setInterpolator(new LinearInterpolator());
+            animator.addUpdateListener(anim -> {
+                phase = (float) anim.getAnimatedValue();
+                invalidate();
+            });
+        }
+
+        @Override protected void onAttachedToWindow() {
+            super.onAttachedToWindow();
+            sync();
+        }
+
+        @Override protected void onVisibilityChanged(View changedView, int visibility) {
+            super.onVisibilityChanged(changedView, visibility);
+            sync();
+        }
+
+        @Override protected void onDetachedFromWindow() {
+            animator.cancel();
+            super.onDetachedFromWindow();
+        }
+
+        private void sync() {
+            boolean run = isAttachedToWindow() && isShown();
+            if (run && !animator.isStarted()) animator.start();
+            else if (!run && animator.isStarted()) animator.cancel();
+        }
+
+        @Override protected void onDraw(Canvas canvas) {
+            super.onDraw(canvas);
+            int w = getWidth(), h = getHeight();
+            if (w <= 0 || h <= 0) return;
+            float r = Math.max(w, h) * 0.55f;
+            if (w != lastW || h != lastH || indigoGlow == null) {
+                indigoGlow = new RadialGradient(0, 0, r,
+                        new int[]{0x387c9bff, 0x007c9bff}, new float[]{0f, 1f}, Shader.TileMode.CLAMP);
+                mintGlow = new RadialGradient(0, 0, r * 0.85f,
+                        new int[]{0x2834d399, 0x0034d399}, new float[]{0f, 1f}, Shader.TileMode.CLAMP);
+                lastW = w;
+                lastH = h;
+            }
+            float dx1 = w * 0.25f + (float) Math.cos(phase) * w * 0.14f;
+            float dy1 = h * 0.22f + (float) Math.sin(phase) * h * 0.08f;
+            canvas.save();
+            canvas.translate(dx1, dy1);
+            paint.setShader(indigoGlow);
+            canvas.drawCircle(0, 0, r, paint);
+            canvas.restore();
+
+            float dx2 = w * 0.78f - (float) Math.cos(phase) * w * 0.12f;
+            float dy2 = h * 0.76f - (float) Math.sin(phase) * h * 0.08f;
+            canvas.save();
+            canvas.translate(dx2, dy2);
+            paint.setShader(mintGlow);
+            canvas.drawCircle(0, 0, r * 0.85f, paint);
+            canvas.restore();
+            paint.setShader(null);
+        }
+    }
+
+    private static final class RadarBadgeView extends FrameLayout {
+        private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
+        private final ValueAnimator animator;
+        private float progress;
+
+        RadarBadgeView(MainActivity context) {
+            super(context);
+            setWillNotDraw(false);
+            animator = ValueAnimator.ofFloat(0f, 1f);
+            animator.setDuration(2400L);
+            animator.setRepeatCount(ValueAnimator.INFINITE);
+            animator.setInterpolator(new LinearInterpolator());
+            animator.addUpdateListener(anim -> {
+                progress = (float) anim.getAnimatedValue();
+                invalidate();
+            });
+        }
+
+        @Override protected void onAttachedToWindow() {
+            super.onAttachedToWindow();
+            sync();
+        }
+
+        @Override protected void onVisibilityChanged(View changedView, int visibility) {
+            super.onVisibilityChanged(changedView, visibility);
+            sync();
+        }
+
+        @Override protected void onDetachedFromWindow() {
+            animator.cancel();
+            super.onDetachedFromWindow();
+        }
+
+        private void sync() {
+            boolean run = isAttachedToWindow() && isShown();
+            if (run && !animator.isStarted()) animator.start();
+            else if (!run && animator.isStarted()) animator.cancel();
+        }
+
+        @Override protected void onDraw(Canvas canvas) {
+            super.onDraw(canvas);
+            float cx = getWidth() / 2f;
+            float cy = getHeight() / 2f;
+            float maxR = Math.min(cx, cy) - 2f;
+            float minR = maxR * 0.62f;
+            float dp = getResources().getDisplayMetrics().density;
+            paint.setStyle(Paint.Style.STROKE);
+            paint.setStrokeWidth(1.5f * dp);
+            for (int ring = 0; ring < 2; ring++) {
+                float p = (progress + ring * 0.5f) % 1f;
+                float r = minR + (maxR - minR) * p;
+                int alpha = Math.round((1f - p) * 0x88);
+                paint.setColor(((ring == 0 ? ACCENT : MINT) & 0xffffff) | (alpha << 24));
+                canvas.drawCircle(cx, cy, r, paint);
+            }
+        }
+    }
+
+    private static final class SimilarityBarView extends View {
+        private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
+        private final RectF bar = new RectF();
+        private float score, runnerUp, threshold;
+        private boolean accepted;
+
+        SimilarityBarView(MainActivity context) {
+            super(context);
+            setMinimumHeight(context.dp(30));
+        }
+
+        void update(float score, float runnerUp, float threshold, boolean accepted) {
+            this.score = Math.max(0f, Math.min(1f, score));
+            this.runnerUp = runnerUp;
+            this.threshold = Math.max(0f, Math.min(1f, threshold));
+            this.accepted = accepted;
+            invalidate();
+        }
+
+        @Override protected void onMeasure(int widthMeasureSpec, int heightMeasureSpec) {
+            int h = Math.round(30 * getResources().getDisplayMetrics().density);
+            setMeasuredDimension(getDefaultSize(getSuggestedMinimumWidth(), widthMeasureSpec), h);
+        }
+
+        @Override protected void onDraw(Canvas canvas) {
+            super.onDraw(canvas);
+            float dp = getResources().getDisplayMetrics().density;
+            float w = getWidth();
+            float trackTop = 14 * dp;
+            float trackBottom = 22 * dp;
+            float r = 4 * dp;
+
+            paint.setStyle(Paint.Style.FILL);
+            paint.setColor(PANEL_ALT);
+            bar.set(0, trackTop, w, trackBottom);
+            canvas.drawRoundRect(bar, r, r, paint);
+
+            if (runnerUp > 0) {
+                float rw = Math.max(2 * dp, w * Math.min(1f, runnerUp));
+                paint.setColor(0x559aa3c2);
+                bar.set(0, trackTop, rw, trackBottom);
+                canvas.drawRoundRect(bar, r, r, paint);
+            }
+
+            float sw = Math.max(4 * dp, w * score);
+            paint.setColor(accepted ? MINT : ACCENT);
+            bar.set(0, trackTop, sw, trackBottom);
+            canvas.drawRoundRect(bar, r, r, paint);
+
+            float tx = w * threshold;
+            paint.setColor(AMBER);
+            paint.setStrokeWidth(2 * dp);
+            canvas.drawLine(tx, trackTop - 3 * dp, tx, trackBottom + 3 * dp, paint);
+
+            paint.setTextSize(10.5f * dp);
+            paint.setColor(MUTED);
+            canvas.drawText(String.format(Locale.US, "相似度 %.3f", score), 0, 10 * dp, paint);
+            String thLabel = String.format(Locale.US, "阈值 %.2f", threshold);
+            float tw = paint.measureText(thLabel);
+            paint.setColor(AMBER);
+            canvas.drawText(thLabel, Math.max(0, Math.min(w - tw, tx - tw / 2f)), 10 * dp, paint);
+        }
     }
 
     private static final class StageBarView extends View {

@@ -17,6 +17,8 @@ final class Metrics {
         long ipcSent, ipcStart, ipcEnd, ipcReceived;
         int faceCount = -1;
         float score = -1, rawLive = -1, stableLive = -1, similarity = -1;
+        float runnerUp = -2, threshold = -1, minimumGap = -1;
+        boolean gallery;
         String outcome = "error";
         Sample(long id, long sensor, Pipeline.Config config) {
             this.id = id;
@@ -26,19 +28,20 @@ final class Metrics {
         }
         String csv() {
             return String.format(Locale.US,
-                    "%d,%s,%d,%d,%s,%s,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%.5f,%.5f,%.5f,%.5f,%d\n",
+                    "%d,%s,%d,%d,%s,%s,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%.5f,%.5f,%.5f,%.5f,%d,%.5f,%.5f,%.5f,%b\n",
                     id, config.remote() ? "dual" : "single", config.threads(), config.capacity(),
                     config.int8() ? "int8" : "fp32", outcome, mainPid, remotePid, cameraTid, aiTid,
                     remoteTid, sensor, callback, queued, started, detectNs, cropNs, padNs, identityNs,
                     finished, displayed, ipcSent, ipcStart, ipcEnd, ipcReceived,
-                    score, rawLive, stableLive, similarity, faceCount);
+                    score, rawLive, stableLive, similarity, faceCount, runnerUp, threshold, minimumGap, gallery);
         }
     }
 
     static final String HEADER = "id,process_mode,ort_threads,inflight_limit,sface,outcome,main_pid,remote_pid,"
             + "camera_tid,ai_tid,remote_tid,sensor_ns,callback_ns,queued_ns,started_ns,detect_ns,crop_ns,"
             + "pad_ns,identity_ns,finished_ns,displayed_ns,ipc_send_ns,ipc_server_start_ns,"
-            + "ipc_server_end_ns,ipc_reply_ns,det_score,p_live_raw,p_live_stable,cosine,face_count\n";
+            + "ipc_server_end_ns,ipc_reply_ns,det_score,p_live_raw,p_live_stable,cosine,face_count,"
+            + "runner_up_cosine,accept_threshold,minimum_gap,lfw_gallery\n";
 
     final AtomicLong processed = new AtomicLong();
     final AtomicLong dropped = new AtomicLong();

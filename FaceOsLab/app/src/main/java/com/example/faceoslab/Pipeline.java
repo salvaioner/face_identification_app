@@ -225,11 +225,16 @@ final class Pipeline implements AutoCloseable {
                     Trace.beginSection("FaceLab.identify");
                     try {
                         embedding = models.embedding(image, face.points());
-                        IdentityStore.Match match = identities.match(embedding, run.config.int8());
+                        boolean useGallery = !run.config.int8() && identities.galleryEnabled();
+                        IdentityStore.Match match = identities.match(embedding, run.config.int8(), useGallery);
                         row.similarity = match.score();
-                        boolean accepted = match.name() != null && match.score() >= IdentityStore.ACCEPT;
+                        row.runnerUp = match.runnerUp();
+                        row.threshold = match.threshold();
+                        row.minimumGap = match.minimumGap();
+                        row.gallery = useGallery;
+                        boolean accepted = match.accepted();
                         row.outcome = accepted ? "matched" : "unknown";
-                        state = accepted ? "已识别 · " + match.name() : "未知身份";
+                        state = accepted ? "已识别 · " + match.name() : match.decision();
                         if (captureRequested && run == active) {
                             snapshot = mirrorPreviewSnapshot(image);
                         }
