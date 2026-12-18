@@ -16,9 +16,13 @@ import java.util.List;
 import java.util.Map;
 
 final class IdentityStore {
-    private static final float DUPLICATE = .363f;
-    private static final int DIMENSIONS = 128;
-    static final int GALLERY_COUNT = 5749;
+    private static final float DUPLICATE = .60f;
+    static final int DIMENSIONS = 512;
+    static final int GALLERY_COUNT = 5727;
+    static final float ACCEPTANCE = .52f;
+    static final float MINIMUM_GAP = .06f;
+    static final float GALLERY_ACCEPTANCE = .412f;
+    static final float GALLERY_MINIMUM_GAP = 0f;
     private static final String GALLERY_ENABLED = "lfw_gallery_enabled";
     private final Context context;
     private final SharedPreferences preferences;
@@ -43,7 +47,7 @@ final class IdentityStore {
 
     IdentityStore(Context context) {
         this.context = context.getApplicationContext();
-        preferences = this.context.getSharedPreferences("face_templates_v1", Context.MODE_PRIVATE);
+        preferences = this.context.getSharedPreferences("face_templates_edgeface_v1", Context.MODE_PRIVATE);
         reloadLocal();
         galleryEnabled = preferences.getBoolean(GALLERY_ENABLED, true);
     }
@@ -83,7 +87,7 @@ final class IdentityStore {
         if (gallery != null) return gallery;
         List<Template> loaded = new ArrayList<>(GALLERY_COUNT);
         try (DataInputStream input = new DataInputStream(new BufferedInputStream(
-                context.getAssets().open("gallery/lfw-fp32.bin")))) {
+                context.getAssets().open("gallery/edgeface-fp32.bin")))) {
             if (input.readInt() != 0x46474c31 || input.readInt() != DIMENSIONS
                     || input.readInt() != GALLERY_COUNT || input.readInt() != 0) {
                 throw new IOException("内置 FP32 模板库格式错误");
@@ -141,7 +145,9 @@ final class IdentityStore {
                 }
             }
         }
-        return new Match(name, best, second, useGallery ? .52f : .45f, useGallery ? .06f : .04f);
+        return new Match(name, best, second,
+                useGallery ? GALLERY_ACCEPTANCE : ACCEPTANCE,
+                useGallery ? GALLERY_MINIMUM_GAP : MINIMUM_GAP);
     }
 
     synchronized String enroll(String name, float[] embedding, boolean int8) {

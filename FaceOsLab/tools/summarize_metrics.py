@@ -7,7 +7,7 @@ from pathlib import Path
 from statistics import mean
 
 
-CONFIG = ("process_mode", "ort_threads", "inflight_limit", "sface")
+CONFIG = ("process_mode", "ort_threads", "inflight_limit", "recognizer_precision")
 DURATIONS = ("detect_ns", "crop_ns", "pad_ns", "identity_ns")
 ENDPOINTS = {
     "callback_to_ui": ("callback_ns", "displayed_ns"),
@@ -48,6 +48,8 @@ def main():
         groups = defaultdict(list)
         with path.open(encoding="utf-8-sig", newline="") as stream:
             for row in csv.DictReader(stream):
+                if "recognizer_precision" not in row and "sface" in row:
+                    row["recognizer_precision"] = row["sface"]
                 groups[tuple(row[key] for key in CONFIG)].append(row)
         for config, rows in groups.items():
             print(path.name, " ".join(f"{name}={value}" for name, value in zip(CONFIG, config)))

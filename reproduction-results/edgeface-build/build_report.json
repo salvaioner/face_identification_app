@@ -1,0 +1,18 @@
+{
+  "method": "pretrained_feature_extraction",
+  "detector_sha256": "5e4447f50245bbd7966bd6c0fa52938c61474a04ec7def48753668a9d8b4ea3a",
+  "recognizer_sha256": "83254130de355bd57aff1407699bf659b9f2c994f21bdd81564037ea2339d1fa",
+  "gallery_sha256": "a0bb1268562e2ef0c8791144d8a677114f2809796ecbb67770e90199e4d77fdd",
+  "roster_sha256": "00db6998792b6c01f4e8377dfedd68088e641c6a493676f1064f66ae5b9fcb23",
+  "requested": 5749,
+  "enrolled": 5727,
+  "dimensions": 512,
+  "alternate": 14,
+  "failed": 0,
+  "python": "3.8.10",
+  "numpy": "1.24.2",
+  "onnxruntime": "1.19.2",
+  "threads": 2,
+  "recipe_sha256": "00db6998792b6c01f4e8377dfedd68088e641c6a493676f1064f66ae5b9fcb23",
+  "skipped_from_reference": 22
+}

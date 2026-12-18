@@ -37,7 +37,7 @@ final class Metrics {
         }
     }
 
-    static final String HEADER = "id,process_mode,ort_threads,inflight_limit,sface,outcome,main_pid,remote_pid,"
+    static final String HEADER = "id,process_mode,ort_threads,inflight_limit,recognizer_precision,outcome,main_pid,remote_pid,"
             + "camera_tid,ai_tid,remote_tid,sensor_ns,callback_ns,queued_ns,started_ns,detect_ns,crop_ns,"
             + "pad_ns,identity_ns,finished_ns,displayed_ns,ipc_send_ns,ipc_server_start_ns,"
             + "ipc_server_end_ns,ipc_reply_ns,det_score,p_live_raw,p_live_stable,cosine,face_count,"

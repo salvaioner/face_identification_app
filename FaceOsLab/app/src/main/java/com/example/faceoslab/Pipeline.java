@@ -176,7 +176,7 @@ final class Pipeline implements AutoCloseable {
                 modelRun = run;
                 resetScores();
             }
-            task = "YuNet 检测";
+            task = "SCRFD-500M-KPS 检测";
             long start = SystemClock.elapsedRealtimeNanos();
             Trace.beginSection("FaceLab.detect");
             try {
@@ -186,13 +186,16 @@ final class Pipeline implements AutoCloseable {
                 Trace.endSection();
             }
             row.faceCount = faces.size();
-            if (!faces.isEmpty()) row.score = faces.get(0).score();
-            if (faces.size() != 1) {
+            FaceModels.Face face = FaceModels.largestFace(faces);
+            if (face != null) {
+                row.score = face.score();
+                faces = FaceModels.prioritizeLargest(faces);
+            }
+            if (face == null || (captureRequested && row.faceCount > 1)) {
                 resetScores();
-                row.outcome = faces.isEmpty() ? "no_face" : "multiple_faces";
-                state = faces.isEmpty() ? "请将脸移入画面" : "检测到多张脸，请保留一人";
+                row.outcome = face == null ? "no_face" : "multiple_faces";
+                state = face == null ? "请将脸移入画面" : "检测到多张脸，请单人入镜完成注册";
             } else {
-                FaceModels.Face face = faces.get(0);
                 task = "MiniFASNetV2 活体";
                 start = SystemClock.elapsedRealtimeNanos();
                 byte[] crop = FaceModels.padCrop(image, face.box());
@@ -220,7 +223,7 @@ final class Pipeline implements AutoCloseable {
                     row.outcome = "attack";
                     state = "活体未通过";
                 } else {
-                    task = "SFace 识别";
+                    task = "EdgeFace-XXS 识别";
                     start = SystemClock.elapsedRealtimeNanos();
                     Trace.beginSection("FaceLab.identify");
                     try {
@@ -235,7 +238,7 @@ final class Pipeline implements AutoCloseable {
                         boolean accepted = match.accepted();
                         row.outcome = accepted ? "matched" : "unknown";
                         state = accepted ? "已识别 · " + match.name() : match.decision();
-                        if (captureRequested && run == active) {
+                        if (captureRequested && row.faceCount == 1 && run == active) {
                             snapshot = mirrorPreviewSnapshot(image);
                         }
                     } finally {

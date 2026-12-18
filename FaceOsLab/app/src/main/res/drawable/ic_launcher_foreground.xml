@@ -1,0 +1,126 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Star-trail orbital arcs framing the eye (天上星) -->
+    <path
+        android:strokeWidth="1.8"
+        android:strokeLineCap="round"
+        android:pathData="M31.5,39.5A26.5,26.5 0 0,1 75.5,37.5">
+        <aapt:attr name="android:strokeColor">
+            <gradient
+                android:type="linear"
+                android:startX="31"
+                android:startY="39"
+                android:endX="76"
+                android:endY="37">
+                <item android:offset="0.0" android:color="#338CC2FF" />
+                <item android:offset="0.5" android:color="#D9BCE0FF" />
+                <item android:offset="1.0" android:color="#44FFD6BA" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <path
+        android:strokeWidth="1.5"
+        android:strokeLineCap="round"
+        android:pathData="M77.5,67.5A26.8,26.8 0 0,1 32.5,69.5">
+        <aapt:attr name="android:strokeColor">
+            <gradient
+                android:type="linear"
+                android:startX="32"
+                android:startY="69"
+                android:endX="78"
+                android:endY="67">
+                <item android:offset="0.0" android:color="#448CC2FF" />
+                <item android:offset="0.5" android:color="#CCFFB89E" />
+                <item android:offset="1.0" android:color="#33FFE2B8" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Poetic Eye ("眸") inner chamber -->
+    <path android:pathData="M29,53Q54,34.5 79,53Q54,71.5 29,53Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="radial"
+                android:centerX="54"
+                android:centerY="53"
+                android:gradientRadius="24">
+                <item android:offset="0.0" android:color="#E61A2B54" />
+                <item android:offset="0.68" android:color="#CC141D3B" />
+                <item android:offset="1.0" android:color="#99291B30" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Luminous eye contour blending Sky-Star ice blue & Water-Moon warm rose-gold -->
+    <path
+        android:strokeWidth="2.4"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M29,53Q54,34.5 79,53Q54,71.5 29,53Z">
+        <aapt:attr name="android:strokeColor">
+            <gradient
+                android:type="linear"
+                android:startX="29"
+                android:startY="43"
+                android:endX="79"
+                android:endY="63">
+                <item android:offset="0.0" android:color="#FF8EC5FF" />
+                <item android:offset="0.5" android:color="#FFF0F6FF" />
+                <item android:offset="1.0" android:color="#FFFFB89E" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Iris subtle outer halo -->
+    <path
+        android:strokeColor="#55B8D8FF"
+        android:strokeWidth="1.2"
+        android:pathData="M54,53m-11.2,0a11.2,11.2 0 1,1 22.4,0a11.2,11.2 0 1,1 -22.4,0" />
+
+    <!-- Golden-rose Crescent Moon forming the luminous iris (水中月) -->
+    <path android:pathData="M57.6,43.8A9.6,9.6 0 1,0 62.8,57.2A7.6,7.6 0 1,1 57.6,43.8Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="linear"
+                android:startX="44"
+                android:startY="44"
+                android:endX="62"
+                android:endY="62">
+                <item android:offset="0.0" android:color="#FFFFF3D6" />
+                <item android:offset="0.55" android:color="#FFFFCB9A" />
+                <item android:offset="1.0" android:color="#FFF598A4" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Four-pointed Polaris Star spark at the pupil heart (天上星 · 智识之芒) -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M56.2,45.8L57.6,49.8L61.6,51.2L57.6,52.6L56.2,56.6L54.8,52.6L50.8,51.2L54.8,49.8Z" />
+
+    <!-- Delicate constellation sparkles -->
+    <path
+        android:fillColor="#D9BCE0FF"
+        android:pathData="M35.5,34.5m-1.3,0a1.3,1.3 0 1,1 2.6,0a1.3,1.3 0 1,1 -2.6,0" />
+    <path
+        android:fillColor="#D9FFD6BA"
+        android:pathData="M73.5,71.2m-1.2,0a1.2,1.2 0 1,1 2.4,0a1.2,1.2 0 1,1 -2.4,0" />
+
+    <!-- Gentle water-moon reflection ripples below the eye -->
+    <path
+        android:strokeColor="#88FFC8A8"
+        android:strokeWidth="1.4"
+        android:strokeLineCap="round"
+        android:pathData="M45,74.2Q54,76.4 63,74.2" />
+    <path
+        android:strokeColor="#55FFB39E"
+        android:strokeWidth="1.1"
+        android:strokeLineCap="round"
+        android:pathData="M49,78.0Q54,79.5 59,78.0" />
+</vector>

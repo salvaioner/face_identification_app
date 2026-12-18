@@ -1,4 +1,6 @@
 *.iml
+__pycache__/
+*.py[cod]
 .gradle/
 build/
 local.properties
@@ -11,3 +13,8 @@ FaceOsLab/app/build/
 FaceOsLab/local.properties
 FaceOsLab/.idea/
 datasets/
+enrollment_photos/
+registered/
+registered_test/
+unregistered/
+unregistered_test/

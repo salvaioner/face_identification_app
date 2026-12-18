@@ -1,0 +1,599 @@
+﻿partition,split,dataset,image,identity,faces,candidate,top1,gap
+calibration,registered,LFW funneled,registered/Suzanne Gaudet.jpg,Suzanne Gaudet,1,Suzanne Gaudet,0.7715819478034973,0.4478044807910919
+calibration,registered,LFW funneled,registered/Adrian Nastase.jpg,Adrian Nastase,1,Adrian Nastase,0.5501741766929626,0.22169578075408936
+calibration,registered,LFW funneled,registered/Kjell Magne Bondevik.jpg,Kjell Magne Bondevik,1,Kjell Magne Bondevik,0.6377055644989014,0.3182849884033203
+test,registered,LFW funneled,registered/Monique Garbrecht-Enfeldt.jpg,Monique Garbrecht-Enfeldt,1,Monique Garbrecht-Enfeldt,0.7055462598800659,0.3533875346183777
+calibration,registered,LFW funneled,registered/George W Bush.jpg,George W Bush,1,George W Bush,0.4567406177520752,0.12205368280410767
+test,registered,LFW funneled,registered/Maria Luisa Mendonca.jpg,Maria Luisa Mendonca,1,Maria Luisa Mendonca,0.7010493278503418,0.3417282700538635
+calibration,registered,LFW funneled,registered/Dexter Jackson.jpg,Dexter Jackson,1,Dexter Jackson,0.6057440042495728,0.2947441041469574
+calibration,registered,LFW funneled,registered/Alejandro Atchugarry.jpg,Alejandro Atchugarry,1,Alejandro Atchugarry,0.7566600441932678,0.45678776502609253
+calibration,registered,LFW funneled,registered/Fred Eckhard.jpg,Fred Eckhard,1,Fred Eckhard,0.9257736206054688,0.6001161336898804
+calibration,registered,LFW funneled,registered/Luis Gonzalez Macchi.jpg,Luis Gonzalez Macchi,1,Luis Gonzalez Macchi,0.7005261182785034,0.30203697085380554
+test,registered,LFW funneled,registered/Ron Howard.jpg,Ron Howard,2,Ron Howard,0.7552317380905151,0.4262877106666565
+test,registered,LFW funneled,registered/Tommy Haas.jpg,Tommy Haas,1,Tommy Haas,0.4473588466644287,0.07048985362052917
+test,registered,LFW funneled,registered/Lili Taylor.jpg,Lili Taylor,1,Lili Taylor,0.4961286783218384,0.19573163986206055
+test,registered,LFW funneled,registered/Colin Jackson.jpg,Colin Jackson,1,Colin Jackson,0.7572963237762451,0.4434965252876282
+calibration,registered,LFW funneled,registered/Lino Oviedo.jpg,Lino Oviedo,2,Lino Oviedo,0.8162992000579834,0.5313243865966797
+calibration,registered,LFW funneled,registered/Conchita Martinez.jpg,Conchita Martinez,1,Conchita Martinez,0.7235841751098633,0.3337659239768982
+test,registered,LFW funneled,registered/Frank Stallone.jpg,Frank Stallone,1,Frank Stallone,0.7526447772979736,0.38236159086227417
+calibration,registered,LFW funneled,registered/Erika Harold.jpg,Erika Harold,2,Erika Harold,0.653842568397522,0.324862539768219
+test,registered,LFW funneled,registered/Yossi Beilin.jpg,Yossi Beilin,1,Yossi Beilin,0.6765605211257935,0.29863065481185913
+test,registered,LFW funneled,registered/Oprah Winfrey.jpg,Oprah Winfrey,1,Oprah Winfrey,0.5462671518325806,0.24073797464370728
+test,registered,LFW funneled,registered/Maureen Fanning.jpg,Maureen Fanning,1,Maureen Fanning,0.6226761937141418,0.23878246545791626
+test,registered,LFW funneled,registered/George HW Bush.jpg,George HW Bush,1,George HW Bush,0.6018484830856323,0.22393196821212769
+calibration,registered,LFW funneled,registered/Billy Crystal.jpg,Billy Crystal,1,Billy Crystal,0.46720021963119507,0.10821983218193054
+calibration,registered,LFW funneled,registered/Alvaro Uribe.jpg,Alvaro Uribe,1,Alvaro Uribe,0.4301188886165619,0.12641695141792297
+test,registered,LFW funneled,registered/Glafcos Clerides.jpg,Glafcos Clerides,1,Glafcos Clerides,0.8383991718292236,0.5488351583480835
+test,registered,LFW funneled,registered/Robbie Fowler.jpg,Robbie Fowler,1,Robbie Fowler,0.8675000667572021,0.5439450144767761
+calibration,registered,LFW funneled,registered/Juanes.jpg,Juanes,1,Juanes,0.6960090398788452,0.36419224739074707
+calibration,registered,LFW funneled,registered/Carlos Manuel Pruneda.jpg,Carlos Manuel Pruneda,1,Carlos Manuel Pruneda,0.6804748773574829,0.3668055534362793
+calibration,registered,LFW funneled,registered/LeBron James.jpg,LeBron James,1,LeBron James,0.581439197063446,0.24638742208480835
+test,registered,LFW funneled,registered/Thomas OBrien.jpg,Thomas OBrien,1,Thomas OBrien,0.5843369960784912,0.2807152271270752
+calibration,registered,LFW funneled,registered/Jack Straw.jpg,Jack Straw,1,Jack Straw,0.8219298720359802,0.5210070610046387
+test,registered,LFW funneled,registered/Nicolas Cage.jpg,Nicolas Cage,1,Nicolas Cage,0.7609211206436157,0.48435264825820923
+calibration,registered,LFW funneled,registered/Ben Curtis.jpg,Ben Curtis,1,Ben Curtis,0.573738694190979,0.24919593334197998
+test,registered,LFW funneled,registered/Osama bin Laden.jpg,Osama bin Laden,1,Osama bin Laden,0.6820824146270752,0.38207942247390747
+test,registered,LFW funneled,registered/Paul Sarbanes.jpg,Paul Sarbanes,2,Paul Sarbanes,0.7230368852615356,0.421556293964386
+test,registered,LFW funneled,registered/Sam Mendes.jpg,Sam Mendes,1,Sam Mendes,0.769495964050293,0.45670703053474426
+test,registered,LFW funneled,registered/Martha Burk.jpg,Martha Burk,1,Martha Burk,0.6082473993301392,0.24469560384750366
+calibration,registered,LFW funneled,registered/Chuck Amato.jpg,Chuck Amato,1,Chuck Amato,0.8685319423675537,0.524791419506073
+test,registered,LFW funneled,registered/Joschka Fischer.jpg,Joschka Fischer,1,Joschka Fischer,0.7230076789855957,0.3824072778224945
+test,registered,LFW funneled,registered/Kathleen Kennedy Townsend.jpg,Kathleen Kennedy Townsend,1,Kathleen Kennedy Townsend,0.6362183094024658,0.2931246757507324
+calibration,registered,LFW funneled,registered/Junichiro Koizumi.jpg,Junichiro Koizumi,1,Junichiro Koizumi,0.7940448522567749,0.3697897791862488
+test,registered,LFW funneled,registered/Sally Ride.jpg,Sally Ride,1,Sally Ride,0.6771402359008789,0.3847883939743042
+test,registered,LFW funneled,registered/Lon Kruger.jpg,Lon Kruger,1,Lon Kruger,0.6992299556732178,0.4030381441116333
+calibration,registered,LFW funneled,registered/Jorge Arce.jpg,Jorge Arce,1,Jorge Arce,0.7849646210670471,0.4636560082435608
+test,registered,LFW funneled,registered/Paul ONeill.jpg,Paul ONeill,1,Paul ONeill,0.6226985454559326,0.2852293848991394
+calibration,registered,LFW funneled,registered/Annette Lu.jpg,Annette Lu,1,Annette Lu,0.5572121739387512,0.25746577978134155
+test,registered,LFW funneled,registered/Saburo Kawabuchi.jpg,Saburo Kawabuchi,1,Saburo Kawabuchi,0.7473138570785522,0.3929031491279602
+calibration,registered,LFW funneled,registered/Gian Marco.jpg,Gian Marco,1,Gian Marco,0.685599684715271,0.3105979859828949
+calibration,registered,LFW funneled,registered/Jong Wook Lee.jpg,Jong Wook Lee,1,Jong Wook Lee,0.8475262522697449,0.5357681512832642
+test,registered,LFW funneled,registered/John Brady.jpg,John Brady,1,John Brady,0.7066041231155396,0.3721817135810852
+calibration,registered,LFW funneled,registered/Edwin Edwards.jpg,Edwin Edwards,1,Edwin Edwards,0.5952818989753723,0.26615071296691895
+test,registered,LFW funneled,registered/Laurent Gbagbo.jpg,Laurent Gbagbo,2,Laurent Gbagbo,0.5879373550415039,0.30576592683792114
+calibration,registered,LFW funneled,registered/Donald Evans.jpg,Donald Evans,1,Donald Evans,0.7789013385772705,0.37640801072120667
+test,registered,LFW funneled,registered/Hannah Stockbauer.jpg,Hannah Stockbauer,1,Hannah Stockbauer,0.8475572466850281,0.5280928611755371
+calibration,registered,LFW funneled,registered/Princess Elisabeth.jpg,Princess Elisabeth,1,Princess Elisabeth,0.6477760672569275,0.3807274103164673
+test,registered,LFW funneled,registered/Ralph Lauren.jpg,Ralph Lauren,1,Ralph Lauren,0.7344766855239868,0.4178834557533264
+calibration,registered,LFW funneled,registered/Ishaq Shahryar.jpg,Ishaq Shahryar,1,Ishaq Shahryar,0.6427866816520691,0.28523412346839905
+test,registered,LFW funneled,registered/Ashton Kutcher.jpg,Ashton Kutcher,1,Ashton Kutcher,0.5510458946228027,0.22954314947128296
+calibration,registered,LFW funneled,registered/Vicente Fox.jpg,Vicente Fox,1,Vicente Fox,0.7101008892059326,0.39723193645477295
+calibration,registered,LFW funneled,registered/Bill McBride.jpg,Bill McBride,1,Bill McBride,0.6830154061317444,0.3228002190589905
+test,registered,LFW funneled,registered/Carlos Menem.jpg,Carlos Menem,1,Carlos Menem,0.6550410389900208,0.29191482067108154
+calibration,registered,LFW funneled,registered/Jean-Pierre Raffarin.jpg,Jean-Pierre Raffarin,1,Jean-Pierre Raffarin,0.45127278566360474,0.13780003786087036
+calibration,registered,LFW funneled,registered/Marc Grossman.jpg,Marc Grossman,1,Marc Grossman,0.7114537954330444,0.3906498849391937
+test,registered,LFW funneled,registered/Intisar Ajouri.jpg,Intisar Ajouri,1,Intisar Ajouri,0.827933132648468,0.5160551071166992
+calibration,registered,LFW funneled,registered/Rick Wagoner.jpg,Rick Wagoner,1,Rick Wagoner,0.6781831979751587,0.36304008960723877
+test,registered,LFW funneled,registered/Sylvester Stallone.jpg,Sylvester Stallone,3,Douglas Gansler,0.3149554133415222,0.006821006536483765
+calibration,registered,LFW funneled,registered/Heinz Feldmann.jpg,Heinz Feldmann,1,Heinz Feldmann,0.7514810562133789,0.3589746356010437
+calibration,registered,LFW funneled,registered/Kevin Spacey.jpg,Kevin Spacey,1,Kevin Spacey,0.7288978099822998,0.44075751304626465
+test,registered,LFW funneled,registered/Matthew Broderick.jpg,Matthew Broderick,1,Matthew Broderick,0.5142027139663696,0.16164922714233398
+calibration,registered,LFW funneled,registered/Mark Cuban.jpg,Mark Cuban,1,Mark Cuban,0.589060366153717,0.25600171089172363
+test,registered,LFW funneled,registered/Anders Fogh Rasmussen.jpg,Anders Fogh Rasmussen,1,Anders Fogh Rasmussen,0.6333439350128174,0.20056366920471191
+test,registered,LFW funneled,registered/Claire Hentzen.jpg,Claire Hentzen,1,Claire Hentzen,0.8735506534576416,0.1312759518623352
+test,registered,LFW funneled,registered/Cecilia Bolocco.jpg,Cecilia Bolocco,1,Cecilia Bolocco,0.594354510307312,0.22594135999679565
+calibration,registered,LFW funneled,registered/Gunter Pleuger.jpg,Gunter Pleuger,1,Gunter Pleuger,0.6549277901649475,0.3559492826461792
+test,registered,LFW funneled,registered/Owen Wilson.jpg,Owen Wilson,1,Owen Wilson,0.7311854362487793,0.42898231744766235
+test,registered,LFW funneled,registered/James Cameron.jpg,James Cameron,2,James Cameron,0.5703835487365723,0.24047908186912537
+calibration,registered,LFW funneled,registered/Alberto Ruiz Gallardon.jpg,Alberto Ruiz Gallardon,1,Alberto Ruiz Gallardon,0.5810573697090149,0.24138903617858887
+calibration,registered,LFW funneled,registered/Yao Ming.jpg,Yao Ming,1,Yao Ming,0.5711344480514526,0.28866010904312134
+test,registered,LFW funneled,registered/Matt Damon.jpg,Matt Damon,1,Matt Damon,0.5767136216163635,0.2321000099182129
+calibration,registered,LFW funneled,registered/Goh Kun.jpg,Goh Kun,1,Goh Kun,0.5887727737426758,0.24213582277297974
+calibration,registered,LFW funneled,registered/David Spade.jpg,David Spade,1,David Spade,0.4235011637210846,0.15355023741722107
+test,registered,LFW funneled,registered/Nicolas Escude.jpg,Nicolas Escude,1,Nicolas Escude,0.7491066455841064,0.4500802755355835
+calibration,registered,LFW funneled,registered/Rosemarie Stack.jpg,Rosemarie Stack,1,Rosemarie Stack,0.5912537574768066,0.27317923307418823
+calibration,registered,LFW funneled,registered/Pedro Almodovar.jpg,Pedro Almodovar,1,Pedro Almodovar,0.5320321321487427,0.15653234720230103
+test,registered,LFW funneled,registered/Herb Sendek.jpg,Herb Sendek,1,Herb Sendek,0.7416182160377502,0.39588749408721924
+calibration,registered,LFW funneled,registered/Bill Gates.jpg,Bill Gates,1,Bill Gates,0.6800410747528076,0.3742973208427429
+test,registered,LFW funneled,registered/Leander Paes.jpg,Leander Paes,1,Leander Paes,0.655067503452301,0.3552591800689697
+calibration,registered,LFW funneled,registered/Jeremy Greenstock.jpg,Jeremy Greenstock,1,Jeremy Greenstock,0.6751195192337036,0.3378174304962158
+calibration,registered,LFW funneled,registered/Asa Hutchinson.jpg,Asa Hutchinson,1,Asa Hutchinson,0.5309606790542603,0.20966246724128723
+calibration,registered,LFW funneled,registered/Ray Nagin.jpg,Ray Nagin,1,Ray Nagin,0.7562406063079834,0.4023630917072296
+test,registered,LFW funneled,registered/Rafael Ramirez.jpg,Rafael Ramirez,1,Rafael Ramirez,0.7869543433189392,0.41308724880218506
+calibration,registered,LFW funneled,registered/Gray Davis.jpg,Gray Davis,1,Gray Davis,0.554084062576294,0.20847922563552856
+test,registered,LFW funneled,registered/Vanessa Incontrada.jpg,Vanessa Incontrada,1,Vanessa Incontrada,0.8368853330612183,0.45401257276535034
+calibration,registered,LFW funneled,registered/Sean Astin.jpg,Sean Astin,1,Sean Astin,0.6597594022750854,0.3620816171169281
+test,registered,LFW funneled,registered/Anna Kournikova.jpg,Anna Kournikova,1,Paula Prentiss,0.331597238779068,0.04171988368034363
+calibration,registered,LFW funneled,registered/Manuel Poggiali.jpg,Manuel Poggiali,1,Manuel Poggiali,0.485869824886322,0.07636895775794983
+test,registered,LFW funneled,registered/Jesse Ventura.jpg,Jesse Ventura,1,Jesse Ventura,0.5283157825469971,0.1782320737838745
+calibration,registered,LFW funneled,registered/Rita Moreno.jpg,Rita Moreno,1,Rita Moreno,0.7698224782943726,0.4385361671447754
+calibration,registered,LFW funneled,registered/Fayssal Mekdad.jpg,Fayssal Mekdad,1,Fayssal Mekdad,0.7491335272789001,0.4146539568901062
+calibration,unregistered,Face Research Lab London Set v5,unregistered/London_001.jpg,London_001,1,Eileen Spina,0.3158043622970581,0.04074773192405701
+calibration,unregistered,Face Research Lab London Set v5,unregistered/London_002.jpg,London_002,1,Connie Freydell,0.3188958466053009,0.0034143924713134766
+calibration,unregistered,Face Research Lab London Set v5,unregistered/London_003.jpg,London_003,1,Dorothy Loudon,0.29766514897346497,0.011824369430541992
+calibration,unregistered,Face Research Lab London Set v5,unregistered/London_004.jpg,London_004,1,Jake Gyllenhaal,0.309583842754364,0.025010883808135986
+test,unregistered,Face Research Lab London Set v5,unregistered/London_005.jpg,London_005,1,Timothy Coughlin,0.29972904920578003,0.03443104028701782
+test,unregistered,Face Research Lab London Set v5,unregistered/London_006.jpg,London_006,1,Ray Lewis,0.301653653383255,0.04548260569572449
+test,unregistered,Face Research Lab London Set v5,unregistered/London_007.jpg,London_007,1,Isabel Orellana,0.3257853090763092,0.042522281408309937
+test,unregistered,Face Research Lab London Set v5,unregistered/London_008.jpg,London_008,1,Albert Pujols,0.3925461173057556,0.06347674131393433
+test,unregistered,Face Research Lab London Set v5,unregistered/London_009.jpg,London_009,1,Amy Redford,0.27993106842041016,0.009101152420043945
+calibration,unregistered,Face Research Lab London Set v5,unregistered/London_010.jpg,London_010,1,Gong Ruina,0.3467330038547516,0.009804099798202515
+test,unregistered,Face Research Lab London Set v5,unregistered/London_011.jpg,London_011,1,Evie Lazarou,0.332091748714447,0.03352883458137512
+calibration,unregistered,Face Research Lab London Set v5,unregistered/London_012.jpg,London_012,1,Jason Jennings,0.3312181830406189,0.008522838354110718
+calibration,unregistered,Face Research Lab London Set v5,unregistered/London_014.jpg,London_014,1,Jeannette Biedermann,0.3507104516029358,0.015530049800872803
+test,unregistered,Face Research Lab London Set v5,unregistered/London_016.jpg,London_016,1,Zelma Novelo,0.329281210899353,0.051256537437438965
+calibration,unregistered,Face Research Lab London Set v5,unregistered/London_017.jpg,London_017,1,David Bell,0.3328166604042053,0.005252867937088013
+test,unregistered,Face Research Lab London Set v5,unregistered/London_018.jpg,London_018,1,Bob Colvin,0.26835376024246216,0.008199095726013184
+test,unregistered,Face Research Lab London Set v5,unregistered/London_019.jpg,London_019,1,Anette Hosoi,0.3030368685722351,0.008113265037536621
+calibration,unregistered,Face Research Lab London Set v5,unregistered/London_020.jpg,London_020,1,Laurie Hobbs,0.29962870478630066,0.005613207817077637
+calibration,unregistered,Face Research Lab London Set v5,unregistered/London_021.jpg,London_021,1,Joshua Perper,0.33157482743263245,0.026410281658172607
+test,unregistered,Face Research Lab London Set v5,unregistered/London_022.jpg,London_022,1,Scott Fawell,0.30546969175338745,0.017006099224090576
+test,unregistered,Face Research Lab London Set v5,unregistered/London_024.jpg,London_024,1,Jean-Marc Olive,0.30789387226104736,0.016011089086532593
+calibration,unregistered,Face Research Lab London Set v5,unregistered/London_025.jpg,London_025,1,Herman Moore,0.33689549565315247,0.03443768620491028
+calibration,unregistered,Face Research Lab London Set v5,unregistered/London_026.jpg,London_026,1,Ted Maher,0.34489306807518005,0.07274794578552246
+test,unregistered,Face Research Lab London Set v5,unregistered/London_027.jpg,London_027,1,Mary Catherine Correll,0.3583223223686218,0.07840853929519653
+test,unregistered,Face Research Lab London Set v5,unregistered/London_029.jpg,London_029,1,Jacques Rogge,0.294580340385437,0.03480222821235657
+test,unregistered,Face Research Lab London Set v5,unregistered/London_030.jpg,London_030,1,Mariana Ohata,0.32119208574295044,0.03921505808830261
+test,unregistered,Face Research Lab London Set v5,unregistered/London_031.jpg,London_031,1,Marcelo Salas,0.3544362187385559,0.05801984667778015
+test,unregistered,Face Research Lab London Set v5,unregistered/London_032.jpg,London_032,1,Natalie Imbruglia,0.34524884819984436,0.04245367646217346
+calibration,unregistered,Face Research Lab London Set v5,unregistered/London_033.jpg,London_033,1,Claudio Lopez,0.3815345764160156,0.0638837218284607
+test,unregistered,Face Research Lab London Set v5,unregistered/London_034.jpg,London_034,1,Judd Davies,0.2881431579589844,0.021604597568511963
+test,unregistered,Face Research Lab London Set v5,unregistered/London_036.jpg,London_036,1,Federico Castelan Sayre,0.29722142219543457,0.006471157073974609
+test,unregistered,Face Research Lab London Set v5,unregistered/London_037.jpg,London_037,1,Susie Castillo,0.2890380024909973,0.00389784574508667
+calibration,unregistered,Face Research Lab London Set v5,unregistered/London_038.jpg,London_038,1,Janet Thorpe,0.3987600803375244,0.05783119797706604
+test,unregistered,Face Research Lab London Set v5,unregistered/London_039.jpg,London_039,1,Sonya Walger,0.30605578422546387,0.04912436008453369
+calibration,unregistered,Face Research Lab London Set v5,unregistered/London_041.jpg,London_041,1,Timothy McVeigh,0.3053257465362549,0.004499554634094238
+calibration,unregistered,Face Research Lab London Set v5,unregistered/London_042.jpg,London_042,1,Brad Banks,0.34235745668411255,0.0790381133556366
+test,unregistered,Face Research Lab London Set v5,unregistered/London_043.jpg,London_043,1,Katharine Hepburn,0.2872224450111389,0.00903370976448059
+test,unregistered,Face Research Lab London Set v5,unregistered/London_044.jpg,London_044,1,Jude Law,0.26285117864608765,0.0029225945472717285
+calibration,unregistered,Face Research Lab London Set v5,unregistered/London_045.jpg,London_045,1,Paul Brandt,0.3498244285583496,0.06146925687789917
+test,unregistered,Face Research Lab London Set v5,unregistered/London_061.jpg,London_061,1,Patrick Ewing,0.31661200523376465,0.020845532417297363
+test,unregistered,Face Research Lab London Set v5,unregistered/London_062.jpg,London_062,1,Nikki Teasley,0.33815261721611023,0.05326354503631592
+test,unregistered,Face Research Lab London Set v5,unregistered/London_063.jpg,London_063,1,Rick Santorum,0.3307386040687561,0.012375563383102417
+test,unregistered,Face Research Lab London Set v5,unregistered/London_064.jpg,London_064,1,Cecilia Cheung,0.30453139543533325,0.035269975662231445
+calibration,unregistered,Face Research Lab London Set v5,unregistered/London_066.jpg,London_066,1,Aishwarya Rai,0.2706994414329529,0.0044935643672943115
+calibration,unregistered,Face Research Lab London Set v5,unregistered/London_067.jpg,London_067,1,Duncan Fletcher,0.3025728166103363,0.03578200936317444
+test,unregistered,Face Research Lab London Set v5,unregistered/London_068.jpg,London_068,1,Dan Quayle,0.34629979729652405,0.03334403038024902
+calibration,unregistered,Face Research Lab London Set v5,unregistered/London_069.jpg,London_069,1,Andrew Fastow,0.29470551013946533,0.013029277324676514
+calibration,unregistered,Face Research Lab London Set v5,unregistered/London_070.jpg,London_070,1,Vincent Brooks,0.30646997690200806,0.03192821145057678
+calibration,unregistered,Face Research Lab London Set v5,unregistered/London_081.jpg,London_081,1,Nicolas Eyzaguirre,0.31244462728500366,0.028604120016098022
+test,unregistered,Face Research Lab London Set v5,unregistered/London_082.jpg,London_082,1,Herb Dhaliwal,0.307483434677124,0.036697715520858765
+test,unregistered,Face Research Lab London Set v5,unregistered/London_083.jpg,London_083,1,Reese Witherspoon,0.25797075033187866,7.322430610656738e-05
+test,unregistered,Face Research Lab London Set v5,unregistered/London_086.jpg,London_086,1,Michelle Rodriguez,0.2983432114124298,0.04853928089141846
+test,unregistered,Face Research Lab London Set v5,unregistered/London_087.jpg,London_087,1,Desiree McKenzie,0.30921670794487,0.06254878640174866
+calibration,unregistered,Face Research Lab London Set v5,unregistered/London_090.jpg,London_090,1,Danielle Spencer,0.3272387385368347,0.026214152574539185
+test,unregistered,Face Research Lab London Set v5,unregistered/London_091.jpg,London_091,1,Carin Koch,0.3026002049446106,0.03511101007461548
+test,unregistered,Face Research Lab London Set v5,unregistered/London_092.jpg,London_092,1,Matt LeBlanc,0.29354149103164673,0.03397071361541748
+calibration,unregistered,Face Research Lab London Set v5,unregistered/London_094.jpg,London_094,1,Marisol Breton,0.3248823881149292,0.02860364317893982
+calibration,unregistered,Face Research Lab London Set v5,unregistered/London_096.jpg,London_096,1,Wayne Brady,0.36211270093917847,0.08544275164604187
+test,unregistered,Face Research Lab London Set v5,unregistered/London_097.jpg,London_097,1,Jessica Lynch,0.3128570318222046,0.010296940803527832
+test,unregistered,Face Research Lab London Set v5,unregistered/London_099.jpg,London_099,1,Stephanie Zimbalist,0.262166827917099,0.005988746881484985
+calibration,unregistered,Face Research Lab London Set v5,unregistered/London_100.jpg,London_100,1,Esther Macklin,0.27151626348495483,0.002309173345565796
+test,unregistered,Face Research Lab London Set v5,unregistered/London_101.jpg,London_101,1,James McMahon,0.3032952547073364,0.01286548376083374
+test,unregistered,Face Research Lab London Set v5,unregistered/London_102.jpg,London_102,1,Gennifer Flowers,0.29393550753593445,0.017307251691818237
+test,unregistered,Face Research Lab London Set v5,unregistered/London_103.jpg,London_103,1,Shamai Leibowitz,0.3058798015117645,0.015894383192062378
+test,unregistered,Face Research Lab London Set v5,unregistered/London_104.jpg,London_104,1,Orlando Bloom,0.31226465106010437,0.009659558534622192
+test,unregistered,Face Research Lab London Set v5,unregistered/London_105.jpg,London_105,1,Jeremy Shockey,0.26803815364837646,0.0007141530513763428
+calibration,unregistered,Face Research Lab London Set v5,unregistered/London_107.jpg,London_107,1,Nicola Wells,0.35983240604400635,0.00436052680015564
+test,unregistered,Face Research Lab London Set v5,unregistered/London_108.jpg,London_108,1,Alimzhan Tokhtakhounov,0.25582635402679443,0.00561600923538208
+test,unregistered,Face Research Lab London Set v5,unregistered/London_112.jpg,London_112,1,Clara Harris,0.3243146538734436,0.0018937885761260986
+test,unregistered,Face Research Lab London Set v5,unregistered/London_113.jpg,London_113,1,Eliza Manningham-Buller,0.33770155906677246,0.04331132769584656
+calibration,unregistered,Face Research Lab London Set v5,unregistered/London_114.jpg,London_114,1,Paul Pierce,0.32314959168434143,0.0066832005977630615
+test,unregistered,Face Research Lab London Set v5,unregistered/London_115.jpg,London_115,1,Marco Antonio Barrera,0.29217126965522766,0.004575461149215698
+test,unregistered,Face Research Lab London Set v5,unregistered/London_117.jpg,London_117,1,Troy Polamalu,0.308448851108551,0.0044373273849487305
+calibration,unregistered,Face Research Lab London Set v5,unregistered/London_118.jpg,London_118,1,Madeleine Webber,0.3478916883468628,0.05695834755897522
+test,unregistered,Face Research Lab London Set v5,unregistered/London_119.jpg,London_119,1,Mauro Viza,0.37321555614471436,0.06964024901390076
+calibration,unregistered,Face Research Lab London Set v5,unregistered/London_120.jpg,London_120,1,Pilar Montenegro,0.3774792551994324,0.05086514353752136
+calibration,unregistered,Face Research Lab London Set v5,unregistered/London_121.jpg,London_121,1,Recep Tayyip Erdogan,0.3421810269355774,0.007141709327697754
+calibration,unregistered,Face Research Lab London Set v5,unregistered/London_122.jpg,London_122,1,James Dingemans,0.28875041007995605,0.0003517270088195801
+test,unregistered,Face Research Lab London Set v5,unregistered/London_123.jpg,London_123,1,Andres Pastrana,0.3284633159637451,0.035834550857543945
+calibration,unregistered,Face Research Lab London Set v5,unregistered/London_124.jpg,London_124,1,Emmanuelle Jagodsinski,0.34499919414520264,0.06579232215881348
+test,unregistered,Face Research Lab London Set v5,unregistered/London_125.jpg,London_125,1,Hans-Christian Schmid,0.34613120555877686,0.042153239250183105
+calibration,unregistered,Face Research Lab London Set v5,unregistered/London_126.jpg,London_126,1,Amanda Bynes,0.2792634963989258,0.021520763635635376
+test,unregistered,Face Research Lab London Set v5,unregistered/London_127.jpg,London_127,1,Dawn Staley,0.37331128120422363,0.0757082998752594
+test,unregistered,Face Research Lab London Set v5,unregistered/London_128.jpg,London_128,1,Juan Carlos Ferrero,0.2952258586883545,0.005277693271636963
+test,unregistered,Face Research Lab London Set v5,unregistered/London_129.jpg,London_129,1,Dinora Rosales,0.2935970425605774,0.015057027339935303
+test,unregistered,Face Research Lab London Set v5,unregistered/London_130.jpg,London_130,1,Carlos Paternina,0.3013879060745239,0.008245408535003662
+calibration,unregistered,Face Research Lab London Set v5,unregistered/London_131.jpg,London_131,1,Aleksander Kwasniewski,0.3581201434135437,0.01658228039741516
+test,unregistered,Face Research Lab London Set v5,unregistered/London_132.jpg,London_132,1,John Nash,0.28922539949417114,0.004288613796234131
+calibration,unregistered,Face Research Lab London Set v5,unregistered/London_134.jpg,London_134,1,Martha Bowen,0.301133394241333,0.0008905231952667236
+test,unregistered,Face Research Lab London Set v5,unregistered/London_135.jpg,London_135,1,Gael Garcia Bermal,0.31082093715667725,0.025983452796936035
+calibration,unregistered,Face Research Lab London Set v5,unregistered/London_136.jpg,London_136,1,Dora Bakoyianni,0.33031976222991943,0.035296469926834106
+test,unregistered,Face Research Lab London Set v5,unregistered/London_137.jpg,London_137,1,Darren Campel,0.38635748624801636,0.04456591606140137
+calibration,unregistered,Face Research Lab London Set v5,unregistered/London_138.jpg,London_138,1,Jason Jennings,0.31878265738487244,0.03643098473548889
+test,unregistered,Face Research Lab London Set v5,unregistered/London_140.jpg,London_140,1,Jackie Chan,0.3300636112689972,0.052919209003448486
+test,unregistered,Face Research Lab London Set v5,unregistered/London_141.jpg,London_141,1,Rick Rickert,0.30025437474250793,0.01326674222946167
+test,unregistered,Face Research Lab London Set v5,unregistered/London_142.jpg,London_142,1,Narayan Singh Pun,0.30396145582199097,0.0020615458488464355
+test,unregistered,Face Research Lab London Set v5,unregistered/London_143.jpg,London_143,1,Ahmed Ibrahim Bilal,0.3092568516731262,0.007347822189331055
+calibration,unregistered,Face Research Lab London Set v5,unregistered/London_144.jpg,London_144,1,Jessica Simpson,0.34295886754989624,0.028376102447509766
+test,unregistered,Face Research Lab London Set v5,unregistered/London_172.jpg,London_172,1,David Wells,0.3041920065879822,0.01233142614364624
+calibration,unregistered,Face Research Lab London Set v5,unregistered/London_173.jpg,London_173,1,William Ford Jr,0.30705565214157104,0.011675894260406494
+test,registered,LFW funneled,registered/Carson Palmer.jpg,Carson Palmer,1,Carson Palmer,0.44399306178092957,0.13748440146446228
+test,registered,LFW funneled,registered/Laura Bush.jpg,Laura Bush,2,Laura Bush,0.5886319279670715,0.27552223205566406
+test,registered,LFW funneled,registered/Bertrand Bonello.jpg,Bertrand Bonello,3,Bertrand Bonello,0.7363860607147217,0.4442662000656128
+calibration,registered,LFW funneled,registered/Aicha El Ouafi.jpg,Aicha El Ouafi,1,Aicha El Ouafi,0.6664398312568665,0.3771056830883026
+test,registered,LFW funneled,registered/Lloyd Ward.jpg,Lloyd Ward,1,Lloyd Ward,0.7108771204948425,0.31306660175323486
+test,registered,LFW funneled,registered/Ahmet Necdet Sezer.jpg,Ahmet Necdet Sezer,1,Ahmet Necdet Sezer,0.6835224032402039,0.3321632742881775
+calibration,registered,LFW funneled,registered/Jean-Sebastien Giguere.jpg,Jean-Sebastien Giguere,1,Jean-Sebastien Giguere,0.5066643953323364,0.1133263111114502
+calibration,registered,LFW funneled,registered/Padraig Harrington.jpg,Padraig Harrington,1,Padraig Harrington,0.45322084426879883,0.13514328002929688
+calibration,registered,LFW funneled,registered/Maria Soledad Alvear Valenzuela.jpg,Maria Soledad Alvear Valenzuela,1,Maria Soledad Alvear Valenzuela,0.5079696178436279,0.2062067985534668
+calibration,registered,LFW funneled,registered/Brian Griese.jpg,Brian Griese,1,Brian Griese,0.79892897605896,0.45020461082458496
+test,registered,LFW funneled,registered/Rod Stewart.jpg,Rod Stewart,1,Rod Stewart,0.629281759262085,0.2710612714290619
+test,registered,LFW funneled,registered/Duane Lee Chapman.jpg,Duane Lee Chapman,1,Duane Lee Chapman,0.6750624775886536,0.3918013274669647
+calibration,registered,LFW funneled,registered/Guillermo Canas.jpg,Guillermo Canas,1,Guillermo Canas,0.6646414995193481,0.32207345962524414
+calibration,registered,LFW funneled,registered/Joe Nichols.jpg,Joe Nichols,1,Joe Nichols,0.6493929624557495,0.3340998888015747
+calibration,registered,LFW funneled,registered/Ludivine Sagnier.jpg,Ludivine Sagnier,1,Ludivine Sagnier,0.6489543914794922,0.37009766697883606
+calibration,registered,LFW funneled,registered/Daniela Hantuchova.jpg,Daniela Hantuchova,1,Daniela Hantuchova,0.7356023192405701,0.4324711263179779
+test,registered,LFW funneled,registered/Terje Roed-Larsen.jpg,Terje Roed-Larsen,1,Terje Roed-Larsen,0.6970540881156921,0.3820854425430298
+test,registered,LFW funneled,registered/Azra Akin.jpg,Azra Akin,1,Azra Akin,0.8615875244140625,0.5287681221961975
+test,registered,LFW funneled,registered/Rebecca Romijn-Stamos.jpg,Rebecca Romijn-Stamos,1,Rebecca Romijn-Stamos,0.40872955322265625,0.0889270007610321
+test,registered,LFW funneled,registered/Richard Virenque.jpg,Richard Virenque,1,Richard Virenque,0.421776682138443,0.02346360683441162
+test,registered,LFW funneled,registered/Dennis Kozlowski.jpg,Dennis Kozlowski,1,Dennis Kozlowski,0.617538571357727,0.21585124731063843
+test,registered,LFW funneled,registered/Abdullatif Sener.jpg,Abdullatif Sener,2,Abdullatif Sener,0.6264806985855103,0.20443737506866455
+calibration,registered,LFW funneled,registered/Jack Grubman.jpg,Jack Grubman,1,Jack Grubman,0.8296947479248047,0.48580414056777954
+test,registered,LFW funneled,registered/James Morris.jpg,James Morris,1,James Morris,0.6438741683959961,0.26762932538986206
+test,registered,LFW funneled,registered/William Donaldson.jpg,William Donaldson,1,William Donaldson,0.6645505428314209,0.32929614186286926
+test,registered,LFW funneled,registered/Rolandas Paksas.jpg,Rolandas Paksas,1,Rolandas Paksas,0.43375450372695923,0.029872387647628784
+test,registered,LFW funneled,registered/Bernardo Segura.jpg,Bernardo Segura,1,Bernardo Segura,0.5784959197044373,0.248959481716156
+test,registered,LFW funneled,registered/Isabella Rossellini.jpg,Isabella Rossellini,1,Isabella Rossellini,0.6086558103561401,0.32205042243003845
+test,registered,LFW funneled,registered/Patrick Roy.jpg,Patrick Roy,1,Patrick Roy,0.43587028980255127,0.08036831021308899
+test,registered,LFW funneled,registered/Jose Maria Aznar.jpg,Jose Maria Aznar,1,Jose Maria Aznar,0.7801774740219116,0.4437483549118042
+test,registered,LFW funneled,registered/Joan Claybrook.jpg,Joan Claybrook,1,Joan Claybrook,0.5507910847663879,0.12404921650886536
+test,registered,LFW funneled,registered/Sally Kirkland.jpg,Sally Kirkland,1,Sally Kirkland,0.5615020394325256,0.26353609561920166
+calibration,registered,LFW funneled,registered/Pierce Brosnan.jpg,Pierce Brosnan,1,Pierce Brosnan,0.7218837738037109,0.38630884885787964
+calibration,registered,LFW funneled,registered/Charles Taylor.jpg,Charles Taylor,2,Charles Taylor,0.5883051753044128,0.26209327578544617
+calibration,registered,LFW funneled,registered/Prince Charles.jpg,Prince Charles,1,Prince Charles,0.6537883281707764,0.3377838134765625
+test,registered,LFW funneled,registered/Heidi Klum.jpg,Heidi Klum,1,Heidi Klum,0.6841754913330078,0.3180278539657593
+test,registered,LFW funneled,registered/Robert Horan.jpg,Robert Horan,1,Robert Horan,0.7013878226280212,0.41845595836639404
+calibration,registered,LFW funneled,registered/Serena Williams.jpg,Serena Williams,1,Serena Williams,0.5809192657470703,0.20914942026138306
+calibration,registered,LFW funneled,registered/Sharon Osbourne.jpg,Sharon Osbourne,1,Sharon Osbourne,0.581108808517456,0.24979227781295776
+test,registered,LFW funneled,registered/Naji Sabri.jpg,Naji Sabri,3,Naji Sabri,0.8024845719337463,0.5119425058364868
+test,registered,LFW funneled,registered/Vicki Zhao Wei.jpg,Vicki Zhao Wei,1,Vicki Zhao Wei,0.7051706910133362,0.4380050003528595
+test,registered,LFW funneled,registered/Michael Jackson.jpg,Michael Jackson,1,Michael Jackson,0.4424498677253723,0.1124686598777771
+test,registered,LFW funneled,registered/Mike Babcock.jpg,Mike Babcock,1,Mike Babcock,0.6649788618087769,0.2765522599220276
+test,registered,LFW funneled,registered/Shaul Mofaz.jpg,Shaul Mofaz,1,Shaul Mofaz,0.5547997951507568,0.22759488224983215
+calibration,registered,LFW funneled,registered/David Leahy.jpg,David Leahy,1,David Leahy,0.6440111398696899,0.3145459294319153
+test,registered,LFW funneled,registered/Mick Jagger.jpg,Mick Jagger,1,Mick Jagger,0.53022301197052,0.241735577583313
+calibration,registered,LFW funneled,registered/Gianna Angelopoulos-Daskalaki.jpg,Gianna Angelopoulos-Daskalaki,1,Gianna Angelopoulos-Daskalaki,0.6375031471252441,0.2664254307746887
+calibration,registered,LFW funneled,registered/Alexandra Vodjanikova.jpg,Alexandra Vodjanikova,1,Alexandra Vodjanikova,0.5754667520523071,0.27636146545410156
+test,registered,LFW funneled,registered/Ed Smart.jpg,Ed Smart,2,Ed Smart,0.6120162606239319,0.30720463395118713
+calibration,registered,LFW funneled,registered/Hideki Matsui.jpg,Hideki Matsui,1,Hideki Matsui,0.4813474416732788,0.09306931495666504
+test,registered,LFW funneled,registered/Carlos Bianchi.jpg,Carlos Bianchi,1,Carlos Bianchi,0.5291600227355957,0.1561567783355713
+calibration,registered,LFW funneled,registered/Juan Carlos Ferrero.jpg,Juan Carlos Ferrero,1,Juan Carlos Ferrero,0.5738797783851624,0.19628354907035828
+test,registered,LFW funneled,registered/Jay Rasulo.jpg,Jay Rasulo,1,Jay Rasulo,0.6564210653305054,0.36105966567993164
+test,registered,LFW funneled,registered/Cindy Margolis.jpg,Cindy Margolis,1,Cindy Margolis,0.5278403759002686,0.20700019598007202
+test,registered,LFW funneled,registered/Jesse James Leija.jpg,Jesse James Leija,1,Jesse James Leija,0.5697166323661804,0.2694149911403656
+test,registered,LFW funneled,registered/Patti Labelle.jpg,Patti Labelle,2,Patti Labelle,0.5895017981529236,0.23441052436828613
+calibration,registered,LFW funneled,registered/Michelle Branch.jpg,Michelle Branch,1,Michelle Branch,0.6281386613845825,0.3457247316837311
+test,registered,LFW funneled,registered/Gary Locke.jpg,Gary Locke,1,Gary Locke,0.6934782266616821,0.3299344480037689
+calibration,registered,LFW funneled,registered/Bridgette Wilson-Sampras.jpg,Bridgette Wilson-Sampras,2,Bridgette Wilson-Sampras,0.5407516360282898,0.2196791172027588
+test,registered,LFW funneled,registered/Kofi Annan.jpg,Kofi Annan,0,,,
+calibration,registered,LFW funneled,registered/Jim Edmonds.jpg,Jim Edmonds,1,Jim Edmonds,0.42464956641197205,0.11833807826042175
+test,registered,LFW funneled,registered/Kelli White.jpg,Kelli White,1,Kelli White,0.7671786546707153,0.44976896047592163
+calibration,registered,LFW funneled,registered/Marieta Chrousala.jpg,Marieta Chrousala,1,Marieta Chrousala,0.7226027250289917,0.4359509348869324
+test,registered,LFW funneled,registered/Vicente Fernandez.jpg,Vicente Fernandez,1,Vicente Fernandez,0.5707389116287231,0.2014015018939972
+test,registered,LFW funneled,registered/Megan Mullally.jpg,Megan Mullally,2,Megan Mullally,0.40072089433670044,0.0497666597366333
+test,registered,LFW funneled,registered/Russell Coutts.jpg,Russell Coutts,1,Russell Coutts,0.6344795227050781,0.29486536979675293
+test,registered,LFW funneled,registered/Bertie Ahern.jpg,Bertie Ahern,1,Bertie Ahern,0.5716986656188965,0.16559240221977234
+test,registered,LFW funneled,registered/Tom Reilly.jpg,Tom Reilly,1,Tom Reilly,0.6636399030685425,0.3309054970741272
+test,registered,LFW funneled,registered/Alvaro Noboa.jpg,Alvaro Noboa,1,Alvaro Noboa,0.6016769409179688,0.2594512104988098
+test,registered,LFW funneled,registered/Kemal Dervis.jpg,Kemal Dervis,1,Kemal Dervis,0.8738682270050049,0.5271874666213989
+test,registered,LFW funneled,registered/John Rosa.jpg,John Rosa,1,John Rosa,0.6381444931030273,0.25003984570503235
+test,registered,LFW funneled,registered/Andy Roddick.jpg,Andy Roddick,1,Michael Broad,0.3182186484336853,0.04162505269050598
+calibration,registered,LFW funneled,registered/Lance Bass.jpg,Lance Bass,2,Lance Bass,0.7417284250259399,0.4530290961265564
+calibration,registered,LFW funneled,registered/Donald Pettit.jpg,Donald Pettit,1,Donald Pettit,0.6258927583694458,0.32326024770736694
+test,registered,LFW funneled,registered/Eduard Shevardnadze.jpg,Eduard Shevardnadze,1,Eduard Shevardnadze,0.7446019053459167,0.40729856491088867
+test,registered,LFW funneled,registered/Dai Bachtiar.jpg,Dai Bachtiar,2,Dai Bachtiar,0.7540279030799866,0.44942325353622437
+test,registered,LFW funneled,registered/Jose Serra.jpg,Jose Serra,1,Jose Serra,0.7189040184020996,0.3224194049835205
+test,registered,LFW funneled,registered/Cruz Bustamante.jpg,Cruz Bustamante,1,Cruz Bustamante,0.7020337581634521,0.37073782086372375
+test,registered,LFW funneled,registered/Russell Crowe.jpg,Russell Crowe,1,Russell Crowe,0.7720240354537964,0.4484710395336151
+test,registered,LFW funneled,registered/Karin Stoiber.jpg,Karin Stoiber,1,Karin Stoiber,0.6721694469451904,0.36070945858955383
+test,registered,LFW funneled,registered/Julie Gerberding.jpg,Julie Gerberding,1,Julie Gerberding,0.7079164981842041,0.3941906988620758
+calibration,registered,LFW funneled,registered/Emanuel Ginobili.jpg,Emanuel Ginobili,1,Emanuel Ginobili,0.5898966789245605,0.29156550765037537
+calibration,registered,LFW funneled,registered/James Blake.jpg,James Blake,1,James Blake,0.5026278495788574,0.15083470940589905
+calibration,registered,LFW funneled,registered/Lionel Richie.jpg,Lionel Richie,1,Lionel Richie,0.6140450835227966,0.3414421081542969
+calibration,registered,LFW funneled,registered/JJ Redick.jpg,JJ Redick,2,JJ Redick,0.5334104895591736,0.22683185338974
+test,registered,LFW funneled,registered/Annette Bening.jpg,Annette Bening,1,Annette Bening,0.816881537437439,0.5143038034439087
+calibration,registered,LFW funneled,registered/Robert Blake.jpg,Robert Blake,1,Robert Blake,0.4775972068309784,0.1125270426273346
+test,registered,LFW funneled,registered/Prince Willem-Alexander.jpg,Prince Willem-Alexander,1,Prince Willem-Alexander,0.5542117357254028,0.26577329635620117
+test,registered,LFW funneled,registered/Rebekah Chantay Revels.jpg,Rebekah Chantay Revels,1,Rebekah Chantay Revels,0.7940470576286316,0.4699111878871918
+test,registered,LFW funneled,registered/Michael Jordan.jpg,Michael Jordan,1,Michael Jordan,0.44169288873672485,0.0659976601600647
+test,registered,LFW funneled,registered/Gil de Ferran.jpg,Gil de Ferran,0,,,
+calibration,registered,LFW funneled,registered/Blythe Hartley.jpg,Blythe Hartley,1,Blythe Hartley,0.6575312614440918,0.35789310932159424
+test,registered,LFW funneled,registered/Elton John.jpg,Elton John,1,Elton John,0.6098057627677917,0.28547531366348267
+calibration,registered,LFW funneled,registered/Muammar Gaddafi.jpg,Muammar Gaddafi,1,Muammar Gaddafi,0.5266246199607849,0.20432794094085693
+calibration,registered,LFW funneled,registered/Richard Armitage.jpg,Richard Armitage,2,Richard Armitage,0.575766921043396,0.25884243845939636
+test,registered,LFW funneled,registered/Sarah Hughes.jpg,Sarah Hughes,1,Sarah Hughes,0.37102919816970825,0.06616020202636719
+calibration,registered,LFW funneled,registered/Mariana Pollack.jpg,Mariana Pollack,3,Mariana Pollack,0.6508806943893433,0.28726130723953247
+test,registered,LFW funneled,registered/Jean Charest.jpg,Jean Charest,2,Jean Charest,0.5602094531059265,0.2308099865913391
+test,registered,LFW funneled,registered/Dominique de Villepin.jpg,Dominique de Villepin,1,Dominique de Villepin,0.6453523635864258,0.297390341758728
+test,registered,LFW funneled,registered/Ben Affleck.jpg,Ben Affleck,1,Ben Affleck,0.5409163236618042,0.13649851083755493
+test,unregistered,MUCT camera A,unregistered/MUCT_001.jpg,MUCT_001,1,Thabo Mbeki,0.342909038066864,0.038029611110687256
+test,unregistered,MUCT camera A,unregistered/MUCT_004.jpg,MUCT_004,1,Pedro Pauleta,0.34603625535964966,0.022534668445587158
+test,unregistered,MUCT camera A,unregistered/MUCT_009.jpg,MUCT_009,1,Albaro Recoba,0.2851998507976532,9.277462959289551e-05
+calibration,unregistered,MUCT camera A,unregistered/MUCT_012.jpg,MUCT_012,1,Jorge Alberto Galindo,0.3516443967819214,0.08671611547470093
+test,unregistered,MUCT camera A,unregistered/MUCT_016.jpg,MUCT_016,1,Alex Gonzalez,0.27260828018188477,0.013910084962844849
+calibration,unregistered,MUCT camera A,unregistered/MUCT_018.jpg,MUCT_018,1,Cuba Gooding Jr,0.33196330070495605,0.025914132595062256
+test,unregistered,MUCT camera A,unregistered/MUCT_019.jpg,MUCT_019,1,Michael Boyce,0.31259503960609436,0.014779269695281982
+test,unregistered,MUCT camera A,unregistered/MUCT_020.jpg,MUCT_020,1,Dionne Warwick,0.3027961552143097,0.04283928871154785
+test,unregistered,MUCT camera A,unregistered/MUCT_024.jpg,MUCT_024,1,Kifah Ajouri,0.2822715938091278,0.014049351215362549
+calibration,unregistered,MUCT camera A,unregistered/MUCT_030.jpg,MUCT_030,1,Jenny Romero,0.3613325357437134,0.013823390007019043
+test,unregistered,MUCT camera A,unregistered/MUCT_035.jpg,MUCT_035,1,Owen Nolan,0.3238626718521118,0.03245753049850464
+test,unregistered,MUCT camera A,unregistered/MUCT_038.jpg,MUCT_038,1,Christian Malcolm,0.2755579352378845,0.0266152024269104
+test,unregistered,MUCT camera A,unregistered/MUCT_039.jpg,MUCT_039,1,Lidija Djukanovic,0.31250324845314026,0.032092154026031494
+test,unregistered,MUCT camera A,unregistered/MUCT_040.jpg,MUCT_040,1,Kaisser Bazan,0.29951778054237366,0.009913653135299683
+calibration,unregistered,MUCT camera A,unregistered/MUCT_043.jpg,MUCT_043,1,Abdullah Ahmad Badawi,0.2880900502204895,0.002096831798553467
+test,unregistered,MUCT camera A,unregistered/MUCT_047.jpg,MUCT_047,1,Amporn Falise,0.323798805475235,0.04006081819534302
+test,unregistered,MUCT camera A,unregistered/MUCT_048.jpg,MUCT_048,1,Clint Lamebear,0.2872764468193054,0.002218902111053467
+test,unregistered,MUCT camera A,unregistered/MUCT_050.jpg,MUCT_050,1,John Taylor,0.3193296790122986,0.04286283254623413
+calibration,unregistered,MUCT camera A,unregistered/MUCT_051.jpg,MUCT_051,1,Eve Ensler,0.3035354018211365,0.007785975933074951
+test,unregistered,MUCT camera A,unregistered/MUCT_054.jpg,MUCT_054,1,Ibrahim Rugova,0.29654890298843384,0.016110122203826904
+test,unregistered,MUCT camera A,unregistered/MUCT_055.jpg,MUCT_055,1,Darryl McDaniels,0.31835684180259705,0.013500124216079712
+test,unregistered,MUCT camera A,unregistered/MUCT_058.jpg,MUCT_058,1,Janusz Kaminski,0.30460941791534424,0.003956228494644165
+calibration,unregistered,MUCT camera A,unregistered/MUCT_059.jpg,MUCT_059,1,Mike Fisher,0.3486213684082031,0.004305839538574219
+test,unregistered,MUCT camera A,unregistered/MUCT_062.jpg,MUCT_062,1,Darlene Garrettson,0.3386831283569336,0.02647283673286438
+test,unregistered,MUCT camera A,unregistered/MUCT_072.jpg,MUCT_072,1,Fatma Kusibeh,0.3454990088939667,0.04830256104469299
+calibration,unregistered,MUCT camera A,unregistered/MUCT_073.jpg,MUCT_073,1,Paul Patton,0.297566294670105,0.01568436622619629
+test,unregistered,MUCT camera A,unregistered/MUCT_074.jpg,MUCT_074,1,Sarah Canale,0.3308767080307007,0.04961436986923218
+calibration,unregistered,MUCT camera A,unregistered/MUCT_075.jpg,MUCT_075,1,Carolina Barco,0.30042678117752075,0.010674595832824707
+test,unregistered,MUCT camera A,unregistered/MUCT_081.jpg,MUCT_081,1,Larry Johnson,0.36015549302101135,0.09879153966903687
+test,unregistered,MUCT camera A,unregistered/MUCT_082.jpg,MUCT_082,1,Pharrell Williams,0.26675957441329956,0.016313016414642334
+calibration,unregistered,MUCT camera A,unregistered/MUCT_083.jpg,MUCT_083,1,Brian Jordan,0.32728254795074463,0.027524679899215698
+calibration,unregistered,MUCT camera A,unregistered/MUCT_088.jpg,MUCT_088,1,Carlton Baugh,0.35902684926986694,0.06801003217697144
+test,unregistered,MUCT camera A,unregistered/MUCT_089.jpg,MUCT_089,1,Cesar Maia,0.2968113422393799,0.00634428858757019
+test,unregistered,MUCT camera A,unregistered/MUCT_090.jpg,MUCT_090,1,Kenneth Carlsen,0.2960807979106903,0.019472122192382812
+test,unregistered,MUCT camera A,unregistered/MUCT_201.jpg,MUCT_201,1,William Burns,0.291707843542099,0.010460704565048218
+calibration,unregistered,MUCT camera A,unregistered/MUCT_207.jpg,MUCT_207,1,Lee Hoi-chang,0.26250025629997253,0.004991263151168823
+calibration,unregistered,MUCT camera A,unregistered/MUCT_210.jpg,MUCT_210,1,Ben Kingsley,0.29100412130355835,0.0018634200096130371
+test,unregistered,MUCT camera A,unregistered/MUCT_211.jpg,MUCT_211,1,Mae Jemison,0.3213307857513428,0.04767036437988281
+test,unregistered,MUCT camera A,unregistered/MUCT_212.jpg,MUCT_212,1,Tamika Catchings,0.3062191605567932,0.061856284737586975
+test,unregistered,MUCT camera A,unregistered/MUCT_217.jpg,MUCT_217,1,Raghad Saddam Hussein,0.3069237470626831,0.004225671291351318
+test,unregistered,MUCT camera A,unregistered/MUCT_218.jpg,MUCT_218,1,Coretta Scott King,0.27849042415618896,0.010626554489135742
+calibration,unregistered,MUCT camera A,unregistered/MUCT_226.jpg,MUCT_226,1,Lori Berenson,0.29639875888824463,0.020618021488189697
+test,unregistered,MUCT camera A,unregistered/MUCT_227.jpg,MUCT_227,1,Juan Roman Carrasco,0.3092515468597412,0.0026316046714782715
+test,unregistered,MUCT camera A,unregistered/MUCT_229.jpg,MUCT_229,1,Jim Furyk,0.3502897024154663,0.033485233783721924
+calibration,unregistered,MUCT camera A,unregistered/MUCT_231.jpg,MUCT_231,1,Tom Moss,0.2942487299442291,0.011124283075332642
+test,unregistered,MUCT camera A,unregistered/MUCT_234.jpg,MUCT_234,1,Melissa Manchester,0.26607346534729004,0.0007732510566711426
+test,unregistered,MUCT camera A,unregistered/MUCT_240.jpg,MUCT_240,1,Matt LeBlanc,0.33085817098617554,0.010017812252044678
+test,unregistered,MUCT camera A,unregistered/MUCT_241.jpg,MUCT_241,1,Pat Riley,0.31603872776031494,0.02950894832611084
+test,unregistered,MUCT camera A,unregistered/MUCT_249.jpg,MUCT_249,1,Mae Jemison,0.3575096130371094,0.05043262243270874
+calibration,unregistered,MUCT camera A,unregistered/MUCT_252.jpg,MUCT_252,1,Cheryl Little,0.33208584785461426,0.06313911080360413
+test,unregistered,MUCT camera A,unregistered/MUCT_254.jpg,MUCT_254,1,Otto Schily,0.3050837814807892,0.0229550302028656
+test,unregistered,MUCT camera A,unregistered/MUCT_255.jpg,MUCT_255,1,Lincoln Chafee,0.3047062158584595,0.032621800899505615
+test,unregistered,MUCT camera A,unregistered/MUCT_259.jpg,MUCT_259,1,Daryl Parks,0.2987111210823059,0.03942093253135681
+test,unregistered,MUCT camera A,unregistered/MUCT_260.jpg,MUCT_260,1,Kwame Kilpatrick,0.2986474633216858,0.01810675859451294
+test,unregistered,MUCT camera A,unregistered/MUCT_262.jpg,MUCT_262,1,Joanne Woodward,0.29669785499572754,0.020595848560333252
+calibration,unregistered,MUCT camera A,unregistered/MUCT_273.jpg,MUCT_273,1,Yuri Malenchenko,0.2964939475059509,0.01745721697807312
+test,unregistered,MUCT camera A,unregistered/MUCT_277.jpg,MUCT_277,1,Ulrich Kueperkoch,0.3363819122314453,0.012213945388793945
+calibration,unregistered,MUCT camera A,unregistered/MUCT_278.jpg,MUCT_278,1,Richard Sambrook,0.32724180817604065,0.003576040267944336
+calibration,unregistered,MUCT camera A,unregistered/MUCT_284.jpg,MUCT_284,1,Brian Wells,0.28482192754745483,0.003967493772506714
+calibration,unregistered,MUCT camera A,unregistered/MUCT_285.jpg,MUCT_285,1,Sim Yong,0.4448162615299225,0.13742229342460632
+test,unregistered,MUCT camera A,unregistered/MUCT_286.jpg,MUCT_286,1,Talisa Bratt,0.2635631859302521,0.0100383460521698
+test,unregistered,MUCT camera A,unregistered/MUCT_288.jpg,MUCT_288,1,Shaun Pollock,0.31812024116516113,0.018450230360031128
+test,unregistered,MUCT camera A,unregistered/MUCT_291.jpg,MUCT_291,1,Kelly Santos,0.28330889344215393,0.0038735270500183105
+calibration,unregistered,MUCT camera A,unregistered/MUCT_293.jpg,MUCT_293,1,Juan Fernandez,0.3035622537136078,0.021141380071640015
+calibration,unregistered,MUCT camera A,unregistered/MUCT_294.jpg,MUCT_294,1,Abdullah Ahmad Badawi,0.35651516914367676,0.040640294551849365
+test,unregistered,MUCT camera A,unregistered/MUCT_300.jpg,MUCT_300,1,Nathalie Dechy,0.3128622770309448,0.004939079284667969
+test,unregistered,MUCT camera A,unregistered/MUCT_302.jpg,MUCT_302,1,Sheldon Silver,0.27649855613708496,0.0049019455909729
+calibration,unregistered,MUCT camera A,unregistered/MUCT_303.jpg,MUCT_303,1,Austin Kearns,0.32266664505004883,0.05418848991394043
+test,unregistered,MUCT camera A,unregistered/MUCT_304.jpg,MUCT_304,1,Robin Wright Penn,0.3172774910926819,0.0034366250038146973
+test,unregistered,MUCT camera A,unregistered/MUCT_307.jpg,MUCT_307,1,Larry Tanenbaum,0.2998136579990387,0.02727353572845459
+test,unregistered,MUCT camera A,unregistered/MUCT_401.jpg,MUCT_401,1,Erika Reyes,0.28865233063697815,0.02642795443534851
+calibration,unregistered,MUCT camera A,unregistered/MUCT_404.jpg,MUCT_404,1,Jason Petty,0.28581100702285767,0.014788627624511719
+test,unregistered,MUCT camera A,unregistered/MUCT_411.jpg,MUCT_411,1,Isabel Orellana,0.3014674186706543,0.02547428011894226
+calibration,unregistered,MUCT camera A,unregistered/MUCT_415.jpg,MUCT_415,1,Reina Hayes,0.29541242122650146,0.011516213417053223
+calibration,unregistered,MUCT camera A,unregistered/MUCT_416.jpg,MUCT_416,1,Ataollah Mohajerani,0.34876739978790283,0.014993399381637573
+calibration,unregistered,MUCT camera A,unregistered/MUCT_417.jpg,MUCT_417,1,Vince Carter,0.3574398458003998,0.057584792375564575
+calibration,unregistered,MUCT camera A,unregistered/MUCT_422.jpg,MUCT_422,1,Stephen Push,0.36711567640304565,0.05857524275779724
+test,unregistered,MUCT camera A,unregistered/MUCT_423.jpg,MUCT_423,1,Zico,0.30352914333343506,0.01482418179512024
+test,unregistered,MUCT camera A,unregistered/MUCT_426.jpg,MUCT_426,1,Patricia Phillips,0.33493688702583313,0.030650824308395386
+test,unregistered,MUCT camera A,unregistered/MUCT_428.jpg,MUCT_428,1,Carol Williams,0.32827574014663696,0.043040573596954346
+test,unregistered,MUCT camera A,unregistered/MUCT_429.jpg,MUCT_429,1,Carlton Baugh,0.3545960485935211,0.08675000071525574
+calibration,unregistered,MUCT camera A,unregistered/MUCT_433.jpg,MUCT_433,1,Cristina Torrens Valero,0.342711478471756,0.08029958605766296
+calibration,unregistered,MUCT camera A,unregistered/MUCT_437.jpg,MUCT_437,1,Tracy Wyle,0.36953914165496826,0.056653738021850586
+test,unregistered,MUCT camera A,unregistered/MUCT_446.jpg,MUCT_446,1,Mariana Gonzalez,0.3231083154678345,0.019647985696792603
+calibration,unregistered,MUCT camera A,unregistered/MUCT_450.jpg,MUCT_450,1,Pat Rochester,0.266806960105896,0.013390213251113892
+test,unregistered,MUCT camera A,unregistered/MUCT_451.jpg,MUCT_451,1,Fruit Chan,0.29450568556785583,0.0036496222019195557
+test,unregistered,MUCT camera A,unregistered/MUCT_602.jpg,MUCT_602,1,Carlton Baugh,0.3113228380680084,0.017003506422042847
+test,unregistered,MUCT camera A,unregistered/MUCT_603.jpg,MUCT_603,1,Artieas Shanks,0.3034074306488037,0.010221421718597412
+test,unregistered,MUCT camera A,unregistered/MUCT_604.jpg,MUCT_604,1,Atiabet Ijan Amabel,0.377218633890152,0.01556435227394104
+test,unregistered,MUCT camera A,unregistered/MUCT_605.jpg,MUCT_605,1,Rudolph Giuliani,0.31246447563171387,0.040692925453186035
+test,unregistered,MUCT camera A,unregistered/MUCT_610.jpg,MUCT_610,1,Oprah Winfrey,0.366616427898407,0.07181710004806519
+test,unregistered,MUCT camera A,unregistered/MUCT_611.jpg,MUCT_611,1,Princess Masako,0.2668161988258362,0.0019400715827941895
+test,unregistered,MUCT camera A,unregistered/MUCT_612.jpg,MUCT_612,1,John Kerr,0.32393598556518555,0.003877103328704834
+calibration,unregistered,MUCT camera A,unregistered/MUCT_613.jpg,MUCT_613,1,Choi Sung-hong,0.3131309151649475,0.04154503345489502
+calibration,unregistered,MUCT camera A,unregistered/MUCT_614.jpg,MUCT_614,1,Naomi Hayashi,0.2724671959877014,0.0012196004390716553
+calibration,unregistered,MUCT camera A,unregistered/MUCT_615.jpg,MUCT_615,1,Magui Serna,0.3835136294364929,0.051661789417266846
+test,unregistered,MUCT camera A,unregistered/MUCT_616.jpg,MUCT_616,1,Betty Williams,0.2740148603916168,0.015913784503936768
+calibration,unregistered,MUCT camera A,unregistered/MUCT_618.jpg,MUCT_618,1,John Engler,0.24461689591407776,0.0011137574911117554
+test,unregistered,MUCT camera A,unregistered/MUCT_619.jpg,MUCT_619,1,Kristen Breitweiser,0.30284029245376587,0.017969787120819092
+calibration,unregistered,MUCT camera A,unregistered/MUCT_624.jpg,MUCT_624,1,Samuel Waksal,0.2652590870857239,0.001222848892211914
+calibration,registered,LFW funneled,registered/William Martin.jpg,William Martin,1,William Martin,0.669547438621521,0.3053877353668213
+test,registered,LFW funneled,registered/Cesar Gaviria.jpg,Cesar Gaviria,1,Cesar Gaviria,0.656235933303833,0.2897724509239197
+test,registered,LFW funneled,registered/Nanni Moretti.jpg,Nanni Moretti,1,Nanni Moretti,0.469686359167099,0.1373046338558197
+test,registered,LFW funneled,registered/Jiri Novak.jpg,Jiri Novak,1,Jiri Novak,0.5920103788375854,0.24767035245895386
+calibration,registered,LFW funneled,registered/Michael Leavitt.jpg,Michael Leavitt,1,Michael Leavitt,0.6111226677894592,0.28269124031066895
+test,registered,LFW funneled,registered/Jim OBrien.jpg,Jim OBrien,1,Harvey Wachsman,0.3362143039703369,0.028592944145202637
+test,registered,LFW funneled,registered/Gerardo Gambala.jpg,Gerardo Gambala,1,Gerardo Gambala,0.6624544858932495,0.3320813775062561
+test,registered,LFW funneled,registered/David Hyde Pierce.jpg,David Hyde Pierce,2,David Hyde Pierce,0.5713897347450256,0.2597690522670746
+calibration,registered,LFW funneled,registered/Silvio Fernandez.jpg,Silvio Fernandez,1,Silvio Fernandez,0.592348575592041,0.2700197696685791
+test,registered,LFW funneled,registered/Kamal Kharrazi.jpg,Kamal Kharrazi,1,Kamal Kharrazi,0.639339029788971,0.2582225203514099
+calibration,registered,LFW funneled,registered/Bashar Assad.jpg,Bashar Assad,2,Bashar Assad,0.7211956977844238,0.41135692596435547
+test,registered,LFW funneled,registered/Harry Kalas.jpg,Harry Kalas,1,Harry Kalas,0.5670678019523621,0.22518956661224365
+calibration,registered,LFW funneled,registered/John Reilly.jpg,John Reilly,1,John Reilly,0.75008624792099,0.3706493079662323
+calibration,registered,LFW funneled,registered/Emma Thompson.jpg,Emma Thompson,1,Emma Thompson,0.4510042667388916,0.13182333111763
+test,registered,LFW funneled,registered/Sergio Garcia.jpg,Sergio Garcia,1,Sergio Garcia,0.6922287940979004,0.3175739049911499
+test,registered,LFW funneled,registered/Joan Laporta.jpg,Joan Laporta,1,Joan Laporta,0.6634771823883057,0.29724371433258057
+calibration,registered,LFW funneled,registered/Yoko Ono.jpg,Yoko Ono,1,Yoko Ono,0.7343752980232239,0.4365731477737427
+test,registered,LFW funneled,registered/Kevin Costner.jpg,Kevin Costner,1,Kevin Costner,0.4450831711292267,0.11770907044410706
+calibration,registered,LFW funneled,registered/Tung Chee-hwa.jpg,Tung Chee-hwa,1,Tung Chee-hwa,0.8188913464546204,0.4826352596282959
+test,registered,LFW funneled,registered/Martin Cauchon.jpg,Martin Cauchon,1,Martin Cauchon,0.8369109630584717,0.5278690457344055
+calibration,registered,LFW funneled,registered/Priscilla Owen.jpg,Priscilla Owen,1,Priscilla Owen,0.5509257316589355,0.2726151645183563
+test,registered,LFW funneled,registered/Trent Lott.jpg,Trent Lott,2,Trent Lott,0.6425350904464722,0.3358243703842163
+calibration,registered,LFW funneled,registered/Sharon Stone.jpg,Sharon Stone,1,Sharon Stone,0.4344032108783722,0.1399514079093933
+test,registered,LFW funneled,registered/Russell Simmons.jpg,Russell Simmons,1,Russell Simmons,0.8268307447433472,0.5043513774871826
+calibration,registered,LFW funneled,registered/Edward Norton.jpg,Edward Norton,1,Edward Norton,0.564293384552002,0.2647584080696106
+calibration,registered,LFW funneled,registered/Bijan Darvish.jpg,Bijan Darvish,1,Bijan Darvish,0.5226083993911743,0.20591038465499878
+calibration,registered,LFW funneled,registered/Renee Zellweger.jpg,Renee Zellweger,1,Renee Zellweger,0.5596582293510437,0.25466978549957275
+test,registered,LFW funneled,registered/Adrien Brody.jpg,Adrien Brody,1,Adrien Brody,0.6300381422042847,0.3686538636684418
+calibration,registered,LFW funneled,registered/Saeb Erekat.jpg,Saeb Erekat,1,Saeb Erekat,0.5162966847419739,0.17121055722236633
+calibration,registered,LFW funneled,registered/Rio Ferdinand.jpg,Rio Ferdinand,1,Rio Ferdinand,0.4720413386821747,0.10579496622085571
+test,registered,LFW funneled,registered/Celine Dion.jpg,Celine Dion,1,Celine Dion,0.5330079197883606,0.19952285289764404
+calibration,registered,LFW funneled,registered/Mike Weir.jpg,Mike Weir,1,Mike Weir,0.41240137815475464,0.031832993030548096
+test,registered,LFW funneled,registered/Byron Scott.jpg,Byron Scott,1,Byron Scott,0.6184679865837097,0.3087466061115265
+test,registered,LFW funneled,registered/Christopher Reeve.jpg,Christopher Reeve,1,Christopher Reeve,0.8151783347129822,0.4772546887397766
+test,registered,LFW funneled,registered/Anna Nicole Smith.jpg,Anna Nicole Smith,1,Anna Nicole Smith,0.5264315009117126,0.18090811371803284
+calibration,registered,LFW funneled,registered/Amanda Coetzer.jpg,Amanda Coetzer,1,Amanda Coetzer,0.6691422462463379,0.34946489334106445
+test,registered,LFW funneled,registered/Felipe Perez Roque.jpg,Felipe Perez Roque,1,Felipe Perez Roque,0.7106567025184631,0.33998286724090576
+test,registered,LFW funneled,registered/Heather Mills.jpg,Heather Mills,1,Heather Mills,0.6893801689147949,0.31283116340637207
+test,registered,LFW funneled,registered/Geoff Hoon.jpg,Geoff Hoon,1,Geoff Hoon,0.5761522054672241,0.21458226442337036
+test,registered,LFW funneled,registered/David Heyman.jpg,David Heyman,1,David Heyman,0.7998043298721313,0.4102941155433655
+calibration,registered,LFW funneled,registered/Tony Curtis.jpg,Tony Curtis,1,Tony Curtis,0.6620851755142212,0.30247819423675537
+test,registered,LFW funneled,registered/Matt Dillon.jpg,Matt Dillon,1,Matt Dillon,0.6277205944061279,0.2672351002693176
+test,registered,LFW funneled,registered/Madonna.jpg,Madonna,1,Madonna,0.5697576999664307,0.11162310838699341
+test,registered,LFW funneled,registered/Javier Solana.jpg,Javier Solana,1,Javier Solana,0.8260196447372437,0.493205726146698
+test,registered,LFW funneled,registered/Carlos Ghosn.jpg,Carlos Ghosn,1,Carlos Ghosn,0.840038537979126,0.43216633796691895
+test,registered,LFW funneled,registered/Gerhard Schroeder.jpg,Gerhard Schroeder,1,Gerhard Schroeder,0.5932824611663818,0.3049009144306183
+test,registered,LFW funneled,registered/Jean-Claude Juncker.jpg,Jean-Claude Juncker,1,Jean-Claude Juncker,0.6426407098770142,0.2983565330505371
+calibration,registered,LFW funneled,registered/Peter Greenaway.jpg,Peter Greenaway,1,Peter Greenaway,0.7651056051254272,0.456503689289093
+test,registered,LFW funneled,registered/John Timoney.jpg,John Timoney,1,John Timoney,0.7867916226387024,0.3859715461730957
+calibration,registered,LFW funneled,registered/Tony Bennett.jpg,Tony Bennett,1,Tony Bennett,0.751081109046936,0.43275973200798035
+test,registered,LFW funneled,registered/Rogerio Romero.jpg,Rogerio Romero,1,Rogerio Romero,0.7448267936706543,0.42173632979393005
+test,registered,LFW funneled,registered/Leon LaPorte.jpg,Leon LaPorte,1,Leon LaPorte,0.7054173350334167,0.3625469207763672
+calibration,registered,LFW funneled,registered/Zhu Rongji.jpg,Zhu Rongji,2,Zhu Rongji,0.7259597778320312,0.3627815842628479
+test,registered,LFW funneled,registered/Robert Kocharian.jpg,Robert Kocharian,1,Robert Kocharian,0.7962387800216675,0.45844268798828125
+test,registered,LFW funneled,registered/Milo Djukanovic.jpg,Milo Djukanovic,1,Milo Djukanovic,0.5802281498908997,0.293111115694046
+test,registered,LFW funneled,registered/Anwar Ibrahim.jpg,Anwar Ibrahim,1,Anwar Ibrahim,0.6014249324798584,0.22282156348228455
+test,registered,LFW funneled,registered/Emile Lahoud.jpg,Emile Lahoud,0,,,
+calibration,registered,LFW funneled,registered/Jose Canseco.jpg,Jose Canseco,1,Jose Canseco,0.6300076246261597,0.2612314820289612
+test,registered,LFW funneled,registered/Wayne Gretzky.jpg,Wayne Gretzky,1,Wayne Gretzky,0.7058491706848145,0.3963025212287903
+test,registered,LFW funneled,registered/Scott Wolf.jpg,Scott Wolf,1,Scott Wolf,0.8029531240463257,0.4784814715385437
+calibration,registered,LFW funneled,registered/Tom Glavine.jpg,Tom Glavine,2,Tom Glavine,0.5197858214378357,0.19845137000083923
+test,registered,LFW funneled,registered/Elizabeth Smart.jpg,Elizabeth Smart,1,Elizabeth Smart,0.8484104871749878,0.4669366478919983
+test,registered,LFW funneled,registered/Angela Lansbury.jpg,Angela Lansbury,1,Angela Lansbury,0.49941733479499817,0.21983763575553894
+calibration,registered,LFW funneled,registered/Daryl Hannah.jpg,Daryl Hannah,1,Daryl Hannah,0.5694603323936462,0.28662341833114624
+test,registered,LFW funneled,registered/Holly Hunter.jpg,Holly Hunter,1,Holly Hunter,0.5913320779800415,0.22483709454536438
+test,registered,LFW funneled,registered/Charlotte Rampling.jpg,Charlotte Rampling,2,Charlotte Rampling,0.5047696828842163,0.15505516529083252
+test,registered,LFW funneled,registered/Toshihiko Fukui.jpg,Toshihiko Fukui,1,Toshihiko Fukui,0.80180823802948,0.46578848361968994
+test,registered,LFW funneled,registered/Iain Duncan Smith.jpg,Iain Duncan Smith,1,Iain Duncan Smith,0.6890119314193726,0.3606299161911011
+test,registered,LFW funneled,registered/Kim Ryong-sung.jpg,Kim Ryong-sung,1,Kim Ryong-sung,0.7988603115081787,0.4303606152534485
+test,registered,LFW funneled,registered/Natalie Cole.jpg,Natalie Cole,1,Natalie Cole,0.6274814605712891,0.2462458312511444
+test,registered,LFW funneled,registered/Demi Moore.jpg,Demi Moore,3,Demi Moore,0.5145160555839539,0.14534783363342285
+calibration,registered,LFW funneled,registered/Felix Mantilla.jpg,Felix Mantilla,1,Felix Mantilla,0.4731735587120056,0.18235713243484497
+test,registered,LFW funneled,registered/Rainer Schuettler.jpg,Rainer Schuettler,1,Rainer Schuettler,0.5937674045562744,0.28257614374160767
+calibration,registered,LFW funneled,registered/Ralph Firman.jpg,Ralph Firman,1,Ralph Firman,0.6500900983810425,0.28436464071273804
+test,registered,LFW funneled,registered/Elena Bovina.jpg,Elena Bovina,1,Elena Bovina,0.6492376327514648,0.279350608587265
+test,registered,LFW funneled,registered/David Kelley.jpg,David Kelley,1,David Kelley,0.6734590530395508,0.3314563035964966
+test,registered,LFW funneled,registered/George Roy Hill.jpg,George Roy Hill,1,George Roy Hill,0.7968736886978149,0.45531877875328064
+test,registered,LFW funneled,registered/Harry Schmidt.jpg,Harry Schmidt,1,Harry Schmidt,0.817534327507019,0.5199534296989441
+test,registered,LFW funneled,registered/Ana Guevara.jpg,Ana Guevara,1,Ana Guevara,0.7300505638122559,0.4325542449951172
+test,registered,LFW funneled,registered/Dennis Erickson.jpg,Dennis Erickson,1,Dennis Erickson,0.7411596179008484,0.4074598252773285
+calibration,registered,LFW funneled,registered/Richard Crenna.jpg,Richard Crenna,1,Richard Crenna,0.7368291020393372,0.4092867076396942
+test,registered,LFW funneled,registered/Boris Berezovsky.jpg,Boris Berezovsky,2,Boris Berezovsky,0.7393844127655029,0.4253285229206085
+test,registered,LFW funneled,registered/Amram Mitzna.jpg,Amram Mitzna,2,Amram Mitzna,0.8258340358734131,0.4982087016105652
+test,registered,LFW funneled,registered/Jennifer Rodriguez.jpg,Jennifer Rodriguez,1,Jennifer Rodriguez,0.4155568480491638,0.1069217324256897
+test,registered,LFW funneled,registered/Rubens Barrichello.jpg,Rubens Barrichello,1,Rubens Barrichello,0.37507420778274536,0.10493892431259155
+test,registered,LFW funneled,registered/Constance Marie.jpg,Constance Marie,1,Constance Marie,0.4335119128227234,0.07209506630897522
+calibration,registered,LFW funneled,registered/Richard Shelby.jpg,Richard Shelby,1,Richard Shelby,0.630812406539917,0.2742108404636383
+test,registered,LFW funneled,registered/Tony Stewart.jpg,Tony Stewart,1,Tony Stewart,0.614244818687439,0.29554682970046997
+calibration,registered,LFW funneled,registered/Frank Griswold.jpg,Frank Griswold,1,Frank Griswold,0.6762107014656067,0.37068867683410645
+calibration,registered,LFW funneled,registered/John Taylor.jpg,John Taylor,2,John Taylor,0.6534020900726318,0.3034013509750366
+test,registered,LFW funneled,registered/Damon van Dam.jpg,Damon van Dam,1,Damon van Dam,0.7004494071006775,0.37095311284065247
+test,registered,LFW funneled,registered/Ruben Studdard.jpg,Ruben Studdard,1,Ruben Studdard,0.7594314217567444,0.4494505226612091
+calibration,registered,LFW funneled,registered/Silvia Farina Elia.jpg,Silvia Farina Elia,1,Silvia Farina Elia,0.5292102098464966,0.15609562397003174
+test,registered,LFW funneled,registered/Bode Miller.jpg,Bode Miller,1,Bode Miller,0.5771725177764893,0.2836841344833374
+test,registered,LFW funneled,registered/Shia LaBeouf.jpg,Shia LaBeouf,2,Shia LaBeouf,0.6727226376533508,0.30676767230033875
+test,registered,LFW funneled,registered/Jeremy Shockey.jpg,Jeremy Shockey,1,Jeremy Shockey,0.813334047794342,0.49928051233291626
+test,registered,LFW funneled,registered/Nastassia Kinski.jpg,Nastassia Kinski,1,Nastassia Kinski,0.8236967325210571,0.5195989012718201
+calibration,registered,LFW funneled,registered/Guillermo Ortiz.jpg,Guillermo Ortiz,1,Guillermo Ortiz,0.7822067737579346,0.41911375522613525
+test,registered,LFW funneled,registered/Jim Hahn.jpg,Jim Hahn,1,Jim Hahn,0.7233792543411255,0.37417513132095337
+calibration,unregistered,MUCT camera A,unregistered/MUCT_002.jpg,MUCT_002,1,Queen Elizabeth II,0.28889673948287964,0.004392504692077637
+test,unregistered,MUCT camera A,unregistered/MUCT_003.jpg,MUCT_003,1,Michelle Lecky,0.2902144193649292,0.039967894554138184
+test,unregistered,MUCT camera A,unregistered/MUCT_005.jpg,MUCT_005,1,Penelope Cruz,0.31589049100875854,0.005597531795501709
+test,unregistered,MUCT camera A,unregistered/MUCT_010.jpg,MUCT_010,1,Charles Ingram,0.3426351249217987,0.05406782031059265
+test,unregistered,MUCT camera A,unregistered/MUCT_013.jpg,MUCT_013,1,Johnny Unitas,0.3102855682373047,0.019386887550354004
+test,unregistered,MUCT camera A,unregistered/MUCT_015.jpg,MUCT_015,1,Thomas Scavone,0.3267967104911804,0.059152960777282715
+test,unregistered,MUCT camera A,unregistered/MUCT_017.jpg,MUCT_017,1,Sean Patrick OMalley,0.33560001850128174,0.013998359441757202
+calibration,unregistered,MUCT camera A,unregistered/MUCT_021.jpg,MUCT_021,1,Earl Fritts,0.3074914813041687,0.022393643856048584
+calibration,unregistered,MUCT camera A,unregistered/MUCT_022.jpg,MUCT_022,1,Jennifer Lopez,0.3395959138870239,0.0006279945373535156
+calibration,unregistered,MUCT camera A,unregistered/MUCT_026.jpg,MUCT_026,1,Heather Willson,0.2687525749206543,0.019959628582000732
+test,unregistered,MUCT camera A,unregistered/MUCT_028.jpg,MUCT_028,1,Choi Sung-hong,0.35121285915374756,0.016534119844436646
+calibration,unregistered,MUCT camera A,unregistered/MUCT_032.jpg,MUCT_032,1,Melissa Stark,0.29480215907096863,0.016018599271774292
+test,unregistered,MUCT camera A,unregistered/MUCT_034.jpg,MUCT_034,1,Cecile de France,0.2653597295284271,0.008231133222579956
+test,unregistered,MUCT camera A,unregistered/MUCT_037.jpg,MUCT_037,1,Garry McCoy,0.28915685415267944,0.017239272594451904
+test,unregistered,MUCT camera A,unregistered/MUCT_041.jpg,MUCT_041,1,Sarah Michelle Gellar,0.26510676741600037,0.00018924474716186523
+calibration,unregistered,MUCT camera A,unregistered/MUCT_042.jpg,MUCT_042,1,Calvin Joseph Coleman,0.28873211145401,0.001525580883026123
+calibration,unregistered,MUCT camera A,unregistered/MUCT_044.jpg,MUCT_044,1,William Harrison,0.2865353524684906,0.008311599493026733
+calibration,unregistered,MUCT camera A,unregistered/MUCT_049.jpg,MUCT_049,1,Din Samsudin,0.30031540989875793,0.004981875419616699
+test,unregistered,MUCT camera A,unregistered/MUCT_052.jpg,MUCT_052,1,Andrew Cuomo,0.3452679514884949,0.009224951267242432
+test,unregistered,MUCT camera A,unregistered/MUCT_053.jpg,MUCT_053,1,Clare Short,0.35404670238494873,0.09750247001647949
+test,unregistered,MUCT camera A,unregistered/MUCT_056.jpg,MUCT_056,1,Stephen Arigbabu,0.28472891449928284,0.01035541296005249
+test,unregistered,MUCT camera A,unregistered/MUCT_060.jpg,MUCT_060,1,Dennis Johnson,0.3048861026763916,0.0029053986072540283
+test,unregistered,MUCT camera A,unregistered/MUCT_061.jpg,MUCT_061,1,Nila Ferran,0.4009321331977844,0.14469516277313232
+calibration,unregistered,MUCT camera A,unregistered/MUCT_064.jpg,MUCT_064,1,Mitchell Swartz,0.3065243363380432,0.037110745906829834
+calibration,unregistered,MUCT camera A,unregistered/MUCT_066.jpg,MUCT_066,1,Frank Abagnale Jr,0.3078491687774658,0.02602696418762207
+test,unregistered,MUCT camera A,unregistered/MUCT_069.jpg,MUCT_069,1,Edwina Currie,0.3460976481437683,0.022219061851501465
+calibration,unregistered,MUCT camera A,unregistered/MUCT_071.jpg,MUCT_071,1,Shigeru Ishiba,0.3175968825817108,0.011370062828063965
+test,unregistered,MUCT camera A,unregistered/MUCT_076.jpg,MUCT_076,1,Evo Morales,0.29631826281547546,0.04895317554473877
+test,unregistered,MUCT camera A,unregistered/MUCT_080.jpg,MUCT_080,1,Maura Tierney,0.3355325162410736,0.022780567407608032
+test,unregistered,MUCT camera A,unregistered/MUCT_084.jpg,MUCT_084,1,Terence Newman,0.2979278564453125,0.02774590253829956
+calibration,unregistered,MUCT camera A,unregistered/MUCT_086.jpg,MUCT_086,1,Steve Spurrier,0.2804977297782898,0.007036149501800537
+test,unregistered,MUCT camera A,unregistered/MUCT_202.jpg,MUCT_202,1,Lemuel Montulo,0.35468053817749023,0.0712076723575592
+test,unregistered,MUCT camera A,unregistered/MUCT_203.jpg,MUCT_203,1,Pete Carroll,0.28174781799316406,0.012431681156158447
+test,unregistered,MUCT camera A,unregistered/MUCT_206.jpg,MUCT_206,1,Arthur Johnson,0.31272000074386597,0.021822094917297363
+test,unregistered,MUCT camera A,unregistered/MUCT_208.jpg,MUCT_208,1,James Brown,0.2917172908782959,0.0072356462478637695
+test,unregistered,MUCT camera A,unregistered/MUCT_209.jpg,MUCT_209,1,Akhmed Zakayev,0.28214019536972046,0.001867741346359253
+calibration,unregistered,MUCT camera A,unregistered/MUCT_214.jpg,MUCT_214,1,Artieas Shanks,0.2830733060836792,0.023028314113616943
+test,unregistered,MUCT camera A,unregistered/MUCT_215.jpg,MUCT_215,1,Jorge Alberto Galindo,0.29725778102874756,0.014842301607131958
+test,unregistered,MUCT camera A,unregistered/MUCT_216.jpg,MUCT_216,1,Werner Schlager,0.2655114531517029,0.0021424293518066406
+calibration,unregistered,MUCT camera A,unregistered/MUCT_219.jpg,MUCT_219,1,Daniel Day-Lewis,0.32868486642837524,0.05976212024688721
+calibration,unregistered,MUCT camera A,unregistered/MUCT_222.jpg,MUCT_222,1,Uma Thurman,0.2892909646034241,0.01306682825088501
+test,unregistered,MUCT camera A,unregistered/MUCT_224.jpg,MUCT_224,1,Erik Morales,0.2672651410102844,0.006407231092453003
+test,unregistered,MUCT camera A,unregistered/MUCT_230.jpg,MUCT_230,1,John Hartson,0.28181910514831543,0.003007829189300537
+calibration,unregistered,MUCT camera A,unregistered/MUCT_233.jpg,MUCT_233,1,Talisa Soto,0.28953394293785095,0.011803597211837769
+test,unregistered,MUCT camera A,unregistered/MUCT_236.jpg,MUCT_236,1,Mohammad Hasanein,0.301794171333313,0.04816770553588867
+test,unregistered,MUCT camera A,unregistered/MUCT_237.jpg,MUCT_237,1,Lemuel Montulo,0.35633084177970886,0.03575405478477478
+calibration,unregistered,MUCT camera A,unregistered/MUCT_239.jpg,MUCT_239,1,Paul Walker,0.3157702684402466,0.007968276739120483
+calibration,unregistered,MUCT camera A,unregistered/MUCT_242.jpg,MUCT_242,1,William Cocksedge,0.282112717628479,0.0014284253120422363
+calibration,unregistered,MUCT camera A,unregistered/MUCT_243.jpg,MUCT_243,1,Lewis Booth,0.2741900682449341,0.0017226934432983398
+test,unregistered,MUCT camera A,unregistered/MUCT_245.jpg,MUCT_245,1,John Connolly,0.3047717213630676,0.008599430322647095
+test,unregistered,MUCT camera A,unregistered/MUCT_247.jpg,MUCT_247,1,Mariana Gonzalez,0.26725807785987854,0.006294280290603638
+calibration,unregistered,MUCT camera A,unregistered/MUCT_248.jpg,MUCT_248,1,James Carville,0.27063581347465515,0.014170020818710327
+calibration,unregistered,MUCT camera A,unregistered/MUCT_250.jpg,MUCT_250,1,Carlton Baugh,0.3052693009376526,0.00600472092628479
+test,unregistered,MUCT camera A,unregistered/MUCT_251.jpg,MUCT_251,1,Mikhail Shvydkoi,0.27441513538360596,0.01725292205810547
+calibration,unregistered,MUCT camera A,unregistered/MUCT_256.jpg,MUCT_256,1,Michel Kratochvil,0.3414576053619385,0.01973181962966919
+test,unregistered,MUCT camera A,unregistered/MUCT_257.jpg,MUCT_257,1,Chris Matthews,0.3505566716194153,0.03791019320487976
+test,unregistered,MUCT camera A,unregistered/MUCT_258.jpg,MUCT_258,1,Aretha Franklin,0.29783201217651367,0.038195669651031494
+calibration,unregistered,MUCT camera A,unregistered/MUCT_261.jpg,MUCT_261,1,Rodney Rempt,0.2874089181423187,0.018279969692230225
+test,unregistered,MUCT camera A,unregistered/MUCT_263.jpg,MUCT_263,1,Patricia Phillips,0.2637198567390442,0.003450721502304077
+test,unregistered,MUCT camera A,unregistered/MUCT_265.jpg,MUCT_265,1,Sandy Wise,0.3529842793941498,0.04765993356704712
+calibration,unregistered,MUCT camera A,unregistered/MUCT_267.jpg,MUCT_267,1,Maria Sanchez Lorenzo,0.28246888518333435,0.028915375471115112
+test,unregistered,MUCT camera A,unregistered/MUCT_268.jpg,MUCT_268,1,Vincent Brooks,0.28646841645240784,0.024006634950637817
+test,unregistered,MUCT camera A,unregistered/MUCT_269.jpg,MUCT_269,1,Rey Sanchez,0.3151578903198242,0.02128809690475464
+calibration,unregistered,MUCT camera A,unregistered/MUCT_274.jpg,MUCT_274,1,Jack LaLanne,0.2631428837776184,0.0068482160568237305
+test,unregistered,MUCT camera A,unregistered/MUCT_276.jpg,MUCT_276,1,Akhmed Zakayev,0.28991401195526123,0.006238490343093872
+test,unregistered,MUCT camera A,unregistered/MUCT_279.jpg,MUCT_279,1,Robert Lange,0.3123012185096741,0.018428802490234375
+calibration,unregistered,MUCT camera A,unregistered/MUCT_280.jpg,MUCT_280,1,Richard Branson,0.35982370376586914,0.047928810119628906
+test,unregistered,MUCT camera A,unregistered/MUCT_281.jpg,MUCT_281,1,Audrey Sauret,0.3196733593940735,0.010810911655426025
+test,unregistered,MUCT camera A,unregistered/MUCT_282.jpg,MUCT_282,1,Cheryl Little,0.2965066432952881,0.003340780735015869
+calibration,unregistered,MUCT camera A,unregistered/MUCT_295.jpg,MUCT_295,1,Paula Abdul,0.3157157003879547,0.046983957290649414
+calibration,unregistered,MUCT camera A,unregistered/MUCT_296.jpg,MUCT_296,1,GL Peiris,0.26717090606689453,0.00821620225906372
+calibration,unregistered,MUCT camera A,unregistered/MUCT_297.jpg,MUCT_297,1,Dwain Kyles,0.3064754009246826,0.02690058946609497
+test,unregistered,MUCT camera A,unregistered/MUCT_298.jpg,MUCT_298,1,Donna Brazile,0.29229143261909485,0.011271893978118896
+calibration,unregistered,MUCT camera A,unregistered/MUCT_305.jpg,MUCT_305,1,Noer Moeis,0.2884870171546936,0.0038573741912841797
+test,unregistered,MUCT camera A,unregistered/MUCT_402.jpg,MUCT_402,1,Lionel Richie,0.3044164478778839,0.027063101530075073
+test,unregistered,MUCT camera A,unregistered/MUCT_405.jpg,MUCT_405,1,Lela Rochon,0.2982664704322815,0.030951857566833496
+test,unregistered,MUCT camera A,unregistered/MUCT_406.jpg,MUCT_406,1,Khader Rashid Rahim,0.30674073100090027,0.014913290739059448
+test,unregistered,MUCT camera A,unregistered/MUCT_407.jpg,MUCT_407,1,Esad Landzo,0.2966059744358063,0.033716827630996704
+test,unregistered,MUCT camera A,unregistered/MUCT_408.jpg,MUCT_408,1,Guangdong Ou Guangyuan,0.3225753903388977,0.04000478982925415
+test,unregistered,MUCT camera A,unregistered/MUCT_410.jpg,MUCT_410,1,Galen Rowell,0.30150771141052246,0.046035706996917725
+calibration,unregistered,MUCT camera A,unregistered/MUCT_413.jpg,MUCT_413,1,Nora Bendijo,0.35035550594329834,0.01482495665550232
+calibration,unregistered,MUCT camera A,unregistered/MUCT_420.jpg,MUCT_420,1,Devin Harris,0.2976628541946411,0.020776331424713135
+test,unregistered,MUCT camera A,unregistered/MUCT_421.jpg,MUCT_421,1,Liu Ye,0.29714781045913696,0.02598649263381958
+calibration,unregistered,MUCT camera A,unregistered/MUCT_424.jpg,MUCT_424,1,Lily Safra,0.324592649936676,0.038910120725631714
+test,unregistered,MUCT camera A,unregistered/MUCT_425.jpg,MUCT_425,1,Luis Guzman,0.4431236684322357,0.14520812034606934
+test,unregistered,MUCT camera A,unregistered/MUCT_430.jpg,MUCT_430,1,Shireen Amir Begum,0.3154924511909485,0.04026597738265991
+test,unregistered,MUCT camera A,unregistered/MUCT_431.jpg,MUCT_431,1,Eva Dimas,0.29352349042892456,0.005333065986633301
+calibration,unregistered,MUCT camera A,unregistered/MUCT_432.jpg,MUCT_432,1,Thomas Haeggstroem,0.30366194248199463,0.014968276023864746
+calibration,unregistered,MUCT camera A,unregistered/MUCT_434.jpg,MUCT_434,1,Brad Miller,0.2381959706544876,0.008326694369316101
+calibration,unregistered,MUCT camera A,unregistered/MUCT_435.jpg,MUCT_435,1,Erik Morales,0.3292485475540161,0.04512447118759155
+test,unregistered,MUCT camera A,unregistered/MUCT_439.jpg,MUCT_439,1,German Khan,0.2950390577316284,0.014657437801361084
+calibration,unregistered,MUCT camera A,unregistered/MUCT_442.jpg,MUCT_442,1,Larry Johnson,0.3322939872741699,0.03290042281150818
+calibration,unregistered,MUCT camera A,unregistered/MUCT_444.jpg,MUCT_444,1,Jean Carnahan,0.2896491289138794,0.016263514757156372
+calibration,unregistered,MUCT camera A,unregistered/MUCT_447.jpg,MUCT_447,1,Barbara Bodine,0.31256818771362305,0.03660017251968384
+calibration,unregistered,MUCT camera A,unregistered/MUCT_449.jpg,MUCT_449,1,Svetislav Pesic,0.26399004459381104,0.005901634693145752
+calibration,unregistered,MUCT camera A,unregistered/MUCT_601.jpg,MUCT_601,1,Lemuel Montulo,0.2974250316619873,0.01788991689682007
+calibration,unregistered,MUCT camera A,unregistered/MUCT_606.jpg,MUCT_606,1,Mary Zorn,0.3707663118839264,0.08954039216041565
+calibration,unregistered,MUCT camera A,unregistered/MUCT_607.jpg,MUCT_607,1,Miroljub,0.25580793619155884,0.0073236823081970215
+calibration,unregistered,MUCT camera A,unregistered/MUCT_620.jpg,MUCT_620,1,Patricia Wartusch,0.3054167330265045,0.04005846381187439
+calibration,unregistered,MUCT camera A,unregistered/MUCT_621.jpg,MUCT_621,1,Michelle Yeoh,0.319784551858902,0.013275831937789917

@@ -1,0 +1,42 @@
+{
+  "chosen_rule": "threshold_only",
+  "threshold": 0.412,
+  "gap": 0.0,
+  "objective": "product",
+  "calibration_fpir_limit": null,
+  "calibration": {
+    "registered": 119,
+    "unregistered": 120,
+    "correct": 119,
+    "wrong_identity": 0,
+    "rejected_registered": 0,
+    "false_accepts": 1,
+    "FPIR": 0.008333333333333333,
+    "FNIR": 0.0,
+    "registered_no_detection": 0,
+    "unregistered_no_detection": 0
+  },
+  "test": {
+    "registered": 179,
+    "unregistered": 180,
+    "correct": 168,
+    "wrong_identity": 0,
+    "rejected_registered": 11,
+    "false_accepts": 1,
+    "FPIR": 0.005555555555555556,
+    "FNIR": 0.061452513966480445,
+    "registered_no_detection": 3,
+    "unregistered_no_detection": 0
+  },
+  "threshold_step": 0.001,
+  "gap_step": 0.01,
+  "seed": 42,
+  "calibration_fraction": 0.4,
+  "manifest_sha256": "f1aedf403a5630d2c7522ae738a199861f862cd3b99795d0301217bc21f87568",
+  "gallery_sha256": "a0bb1268562e2ef0c8791144d8a677114f2809796ecbb67770e90199e4d77fdd",
+  "excluded_enrollment_duplicates": [
+    "registered/Juergen Peters.jpg",
+    "registered/Richard Butler.jpg"
+  ],
+  "scores_sha256": "f5ebecd1a40c922a097c729d8f07d774e4d0b619cba4e403c0e3517c50e40e07"
+}

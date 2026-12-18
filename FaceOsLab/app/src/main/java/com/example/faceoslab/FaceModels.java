@@ -84,37 +84,35 @@ final class FaceModels implements AutoCloseable {
     }
 
     List<Face> detect(Bitmap image) throws Exception {
-        if (detector == null) detector = open("yunet.onnx");
+        if (detector == null) detector = open("scrfd-500m-kps.onnx");
         float scale = (float) DET_SIZE / Math.max(image.getWidth(), image.getHeight());
         Bitmap square = Bitmap.createBitmap(DET_SIZE, DET_SIZE, Bitmap.Config.ARGB_8888);
         float[] input;
         try {
             new Canvas(square).drawBitmap(image, null,
                     new RectF(0, 0, image.getWidth() * scale, image.getHeight() * scale), FILTER);
-            input = tensor(square, false);
+            input = tensor(square, true);
+            for (int i = 0; i < input.length; i++) input[i] = (input[i] - 127.5f) / 128f;
         } finally {
             square.recycle();
         }
         List<Face> candidates = new ArrayList<>();
         try (OrtSession.Result output = run(detector, input, DET_SIZE)) {
-            for (int stride : new int[]{8, 16, 32}) {
+            for (int level = 0; level < 3; level++) {
+                int stride = 8 << level;
                 int grid = DET_SIZE / stride;
-                float[][] cls = output(output, "cls_" + stride);
-                float[][] obj = output(output, "obj_" + stride);
-                float[][] bbox = output(output, "bbox_" + stride);
-                float[][] kps = output(output, "kps_" + stride);
-                for (int i = 0; i < cls.length; i++) {
-                    float score = (float) Math.sqrt(unit(cls[i][0]) * unit(obj[i][0]));
+                float[][] scores = (float[][]) output.get(level).getValue();
+                float[][] bbox = (float[][]) output.get(level + 3).getValue();
+                float[][] kps = (float[][]) output.get(level + 6).getValue();
+                for (int i = 0; i < scores.length; i++) {
+                    float score = scores[i][0];
                     if (!(score >= .65f)) continue;
-                    int x = i % grid;
-                    int y = i / grid;
-                    float cx = (x + bbox[i][0]) * stride / scale;
-                    float cy = (y + bbox[i][1]) * stride / scale;
-                    if (cx < 0 || cx >= image.getWidth() || cy < 0 || cy >= image.getHeight()) continue;
-                    float hw = (float) Math.exp(bbox[i][2]) * stride / scale / 2;
-                    float hh = (float) Math.exp(bbox[i][3]) * stride / scale / 2;
-                    RectF box = new RectF(Math.max(0, cx - hw), Math.max(0, cy - hh),
-                            Math.min(image.getWidth(), cx + hw), Math.min(image.getHeight(), cy + hh));
+                    int x = (i / 2) % grid;
+                    int y = (i / 2) / grid;
+                    RectF box = new RectF(Math.max(0, (x - bbox[i][0]) * stride / scale),
+                            Math.max(0, (y - bbox[i][1]) * stride / scale),
+                            Math.min(image.getWidth(), (x + bbox[i][2]) * stride / scale),
+                            Math.min(image.getHeight(), (y + bbox[i][3]) * stride / scale));
                     if (box.width() < 12 || box.height() < 12) continue;
                     float[] points = new float[10];
                     for (int k = 0; k < 5; k++) {
@@ -136,11 +134,21 @@ final class FaceModels implements AutoCloseable {
         return selected;
     }
 
-    private static float[][] output(OrtSession.Result result, String name) throws Exception {
-        return ((float[][][]) result.get(name).get().getValue())[0];
+    static Face largestFace(List<Face> faces) {
+        return faces.isEmpty() ? null : Collections.max(faces,
+                Comparator.comparingDouble(face -> face.box().width() * face.box().height()));
     }
 
-    private static float unit(float v) { return Math.max(0, Math.min(1, v)); }
+    static List<Face> prioritizeLargest(List<Face> faces) {
+        if (faces == null || faces.size() <= 1) return faces == null ? Collections.emptyList() : faces;
+        Face primary = largestFace(faces);
+        List<Face> ordered = new ArrayList<>(faces.size());
+        ordered.add(primary);
+        for (Face f : faces) {
+            if (f != primary) ordered.add(f);
+        }
+        return ordered;
+    }
 
     static float iou(RectF a, RectF b) {
         float w = Math.max(0, Math.min(a.right, b.right) - Math.max(a.left, b.left));
@@ -188,12 +196,13 @@ final class FaceModels implements AutoCloseable {
     }
 
     float[] embedding(Bitmap image, float[] points) throws Exception {
-        if (recognizer == null) recognizer = open(int8 ? "sface-int8.onnx" : "sface-fp32.onnx");
+        if (recognizer == null) recognizer = open(int8 ? "edgeface-int8.onnx" : "edgeface-fp32.onnx");
         Bitmap aligned = Bitmap.createBitmap(ID_SIZE, ID_SIZE, Bitmap.Config.ARGB_8888);
         float[] input;
         try {
             new Canvas(aligned).drawBitmap(image, similarity(points), FILTER);
             input = tensor(aligned, true);
+            for (int i = 0; i < input.length; i++) input[i] = input[i] / 127.5f - 1f;
         } finally {
             aligned.recycle();
         }

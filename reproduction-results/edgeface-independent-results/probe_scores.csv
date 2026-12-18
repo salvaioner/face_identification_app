@@ -1,0 +1,601 @@
+﻿partition,split,dataset,image,identity,faces,candidate,top1,gap
+independent_test,registered,LFW funneled,registered_test/Mike Montgomery.jpg,Mike Montgomery,1,Mike Montgomery,0.6088193655014038,0.20863324403762817
+independent_test,registered,LFW funneled,registered_test/Herta Daeubler-Gmelin.jpg,Herta Daeubler-Gmelin,1,Herta Daeubler-Gmelin,0.770456075668335,0.5110535621643066
+independent_test,registered,LFW funneled,registered_test/Jennifer Connelly.jpg,Jennifer Connelly,1,Jennifer Connelly,0.6259791254997253,0.3414745330810547
+independent_test,registered,LFW funneled,registered_test/Michel Therrien.jpg,Michel Therrien,1,Michel Therrien,0.5529552698135376,0.19755220413208008
+independent_test,registered,LFW funneled,registered_test/Don Siegelman.jpg,Don Siegelman,1,Don Siegelman,0.6808302402496338,0.3201431632041931
+independent_test,registered,LFW funneled,registered_test/John Negroponte.jpg,John Negroponte,1,John Negroponte,0.7916346788406372,0.45096489787101746
+independent_test,registered,LFW funneled,registered_test/Robert Redford.jpg,Robert Redford,1,Robert Redford,0.5406559705734253,0.22303104400634766
+independent_test,registered,LFW funneled,registered_test/King Abdullah II.jpg,King Abdullah II,1,King Abdullah II,0.7211964130401611,0.40495723485946655
+independent_test,registered,LFW funneled,registered_test/Lesley McCulloch.jpg,Lesley McCulloch,1,Lesley McCulloch,0.5856469869613647,0.2576192021369934
+independent_test,registered,LFW funneled,registered_test/Hilmi Ozkok.jpg,Hilmi Ozkok,1,Hilmi Ozkok,0.821077823638916,0.4851617217063904
+independent_test,registered,LFW funneled,registered_test/Gregory Hines.jpg,Gregory Hines,1,Gregory Hines,0.6770062446594238,0.3719862401485443
+independent_test,registered,LFW funneled,registered_test/Catherine Deneuve.jpg,Catherine Deneuve,1,Catherine Deneuve,0.6662696599960327,0.31600314378738403
+independent_test,registered,LFW funneled,registered_test/Jeffrey Scott Postell.jpg,Jeffrey Scott Postell,1,Jeffrey Scott Postell,0.8872784376144409,0.5684031248092651
+independent_test,registered,LFW funneled,registered_test/Jan-Michael Gambill.jpg,Jan-Michael Gambill,1,Jan-Michael Gambill,0.5934716463088989,0.2997390329837799
+independent_test,registered,LFW funneled,registered_test/Amelie Mauresmo.jpg,Amelie Mauresmo,1,Amelie Mauresmo,0.5366641283035278,0.2505679428577423
+independent_test,registered,LFW funneled,registered_test/Shaukat Aziz.jpg,Shaukat Aziz,2,Shaukat Aziz,0.7035016417503357,0.4101569652557373
+independent_test,registered,LFW funneled,registered_test/Mike Krzyzewski.jpg,Mike Krzyzewski,1,Mike Krzyzewski,0.6499029397964478,0.3494061827659607
+independent_test,registered,LFW funneled,registered_test/Brendan Hansen.jpg,Brendan Hansen,1,Brendan Hansen,0.6055233478546143,0.2747001349925995
+independent_test,registered,LFW funneled,registered_test/Miguel Estrada.jpg,Miguel Estrada,1,Miguel Estrada,0.6582569479942322,0.3051588237285614
+independent_test,registered,LFW funneled,registered_test/Aung San Suu Kyi.jpg,Aung San Suu Kyi,1,Aung San Suu Kyi,0.5027981400489807,0.19252914190292358
+independent_test,registered,LFW funneled,registered_test/Larry Lindsey.jpg,Larry Lindsey,1,Larry Lindsey,0.5420286655426025,0.2016671895980835
+independent_test,registered,LFW funneled,registered_test/Roy Williams.jpg,Roy Williams,1,Roy Williams,0.5073224902153015,0.22263938188552856
+independent_test,registered,LFW funneled,registered_test/Charles Schumer.jpg,Charles Schumer,2,Thomas Van Essen,0.9286714792251587,0.5900571942329407
+independent_test,registered,LFW funneled,registered_test/Heidi Fleiss.jpg,Heidi Fleiss,1,Heidi Fleiss,0.4820748269557953,0.12509790062904358
+independent_test,registered,LFW funneled,registered_test/Derek Jeter.jpg,Derek Jeter,1,Derek Jeter,0.6147836446762085,0.2927585542201996
+independent_test,registered,LFW funneled,registered_test/Mike Miller.jpg,Mike Miller,1,Robert Gordon Card,0.3418390452861786,0.015513509511947632
+independent_test,registered,LFW funneled,registered_test/Phan Van Khai.jpg,Phan Van Khai,1,Phan Van Khai,0.8180985450744629,0.4478566646575928
+independent_test,registered,LFW funneled,registered_test/Queen Rania.jpg,Queen Rania,1,Queen Rania,0.41425713896751404,0.11026883125305176
+independent_test,registered,LFW funneled,registered_test/Kevin Stallings.jpg,Kevin Stallings,1,Kevin Stallings,0.5976063013076782,0.24687746167182922
+independent_test,registered,LFW funneled,registered_test/Princess Caroline.jpg,Princess Caroline,2,Princess Caroline,0.5512298345565796,0.2737090587615967
+independent_test,registered,LFW funneled,registered_test/Phil Mickelson.jpg,Phil Mickelson,1,Phil Mickelson,0.6304657459259033,0.26940518617630005
+independent_test,registered,LFW funneled,registered_test/Paul William Hurley.jpg,Paul William Hurley,1,Paul William Hurley,0.7670143842697144,0.4289863705635071
+independent_test,registered,LFW funneled,registered_test/Prince Edward.jpg,Prince Edward,1,Prince Edward,0.5496557950973511,0.18784013390541077
+independent_test,registered,LFW funneled,registered_test/Lauren Hutton.jpg,Lauren Hutton,1,Lauren Hutton,0.6737275719642639,0.2220631241798401
+independent_test,registered,LFW funneled,registered_test/Paris Hilton.jpg,Paris Hilton,1,Paris Hilton,0.88288414478302,0.5858961343765259
+independent_test,registered,LFW funneled,registered_test/Bill Callahan.jpg,Bill Callahan,1,Bill Callahan,0.7552990913391113,0.4228206276893616
+independent_test,registered,LFW funneled,registered_test/Denise Johnson.jpg,Denise Johnson,2,Denise Johnson,0.3309277892112732,0.02870240807533264
+independent_test,registered,LFW funneled,registered_test/Petro Symonenko.jpg,Petro Symonenko,2,Petro Symonenko,0.6967014074325562,0.34322357177734375
+independent_test,registered,LFW funneled,registered_test/Marlene Weingartner.jpg,Marlene Weingartner,1,Marlene Weingartner,0.3914238214492798,0.09913989901542664
+independent_test,registered,LFW funneled,registered_test/Ismail Merchant.jpg,Ismail Merchant,1,Ismail Merchant,0.6534443497657776,0.32041269540786743
+independent_test,registered,LFW funneled,registered_test/Diana Krall.jpg,Diana Krall,1,Diana Krall,0.5751825571060181,0.1900348663330078
+independent_test,registered,LFW funneled,registered_test/Paul-Henri Mathieu.jpg,Paul-Henri Mathieu,1,Paul-Henri Mathieu,0.6704439520835876,0.33533138036727905
+independent_test,registered,LFW funneled,registered_test/Fabiola Zuluaga.jpg,Fabiola Zuluaga,1,Fabiola Zuluaga,0.6620118021965027,0.3434898853302002
+independent_test,registered,LFW funneled,registered_test/Isabelle Huppert.jpg,Isabelle Huppert,1,Isabelle Huppert,0.6046919822692871,0.2780597507953644
+independent_test,registered,LFW funneled,registered_test/Kurt Warner.jpg,Kurt Warner,1,Kurt Warner,0.47738489508628845,0.19675904512405396
+independent_test,registered,LFW funneled,registered_test/Anneli Jaatteenmaki.jpg,Anneli Jaatteenmaki,1,Anneli Jaatteenmaki,0.4516845941543579,0.10271978378295898
+independent_test,registered,LFW funneled,registered_test/Daniel Radcliffe.jpg,Daniel Radcliffe,1,Daniel Radcliffe,0.5843482613563538,0.2749019265174866
+independent_test,registered,LFW funneled,registered_test/Bob Dole.jpg,Bob Dole,1,Bob Dole,0.6054778695106506,0.22316426038742065
+independent_test,registered,LFW funneled,registered_test/Sam Bith.jpg,Sam Bith,3,Sam Bith,0.6253138184547424,0.28436994552612305
+independent_test,registered,LFW funneled,registered_test/John Travolta.jpg,John Travolta,1,John Travolta,0.5632059574127197,0.25343459844589233
+independent_test,registered,LFW funneled,registered_test/Rolf Eckrodt.jpg,Rolf Eckrodt,1,Rolf Eckrodt,0.8027713298797607,0.4289376735687256
+independent_test,registered,LFW funneled,registered_test/Barry Zito.jpg,Barry Zito,1,Barry Zito,0.3948514461517334,0.03540349006652832
+independent_test,registered,LFW funneled,registered_test/Phil Vassar.jpg,Phil Vassar,1,Phil Vassar,0.6442127227783203,0.2520191967487335
+independent_test,registered,LFW funneled,registered_test/Johnny Unitas.jpg,Johnny Unitas,1,Johnny Unitas,0.6749473810195923,0.37233269214630127
+independent_test,registered,LFW funneled,registered_test/Ricardo Maduro.jpg,Ricardo Maduro,2,Ricardo Maduro,0.6289692521095276,0.301940381526947
+independent_test,registered,LFW funneled,registered_test/Gregory Geoffroy.jpg,Gregory Geoffroy,1,Gregory Geoffroy,0.8003743886947632,0.4763420522212982
+independent_test,registered,LFW funneled,registered_test/Ali Naimi.jpg,Ali Naimi,1,Ali Naimi,0.7900293469429016,0.4545917510986328
+independent_test,registered,LFW funneled,registered_test/Roger Federer.jpg,Roger Federer,1,Roger Federer,0.4370121955871582,0.15393498539924622
+independent_test,registered,LFW funneled,registered_test/Amer al-Saadi.jpg,Amer al-Saadi,1,Amer al-Saadi,0.865807056427002,0.5582485198974609
+independent_test,registered,LFW funneled,registered_test/Robert Evans.jpg,Robert Evans,1,Robert Evans,0.791480302810669,0.4732293486595154
+independent_test,registered,LFW funneled,registered_test/Angela Merkel.jpg,Angela Merkel,1,Angela Merkel,0.5371100902557373,0.1583418846130371
+independent_test,registered,LFW funneled,registered_test/Boris Yeltsin.jpg,Boris Yeltsin,1,Boris Yeltsin,0.6745213866233826,0.35796040296554565
+independent_test,registered,LFW funneled,registered_test/Gary Williams.jpg,Gary Williams,1,Gary Williams,0.6624445915222168,0.32639575004577637
+independent_test,registered,LFW funneled,registered_test/Juan Ignacio Chela.jpg,Juan Ignacio Chela,1,Juan Ignacio Chela,0.6029530763626099,0.28565868735313416
+independent_test,registered,LFW funneled,registered_test/Aaron Peirsol.jpg,Aaron Peirsol,1,Aaron Peirsol,0.7236223220825195,0.3898698091506958
+independent_test,registered,LFW funneled,registered_test/Andrew Bunner.jpg,Andrew Bunner,1,Andrew Bunner,0.7008168697357178,0.3946235775947571
+independent_test,registered,LFW funneled,registered_test/Justin Guarini.jpg,Justin Guarini,1,Justin Guarini,0.7273397445678711,0.4365840554237366
+independent_test,registered,LFW funneled,registered_test/Bill Frist.jpg,Bill Frist,0,,,
+independent_test,registered,LFW funneled,registered_test/Thaksin Shinawatra.jpg,Thaksin Shinawatra,3,Thaksin Shinawatra,0.5730438232421875,0.20536869764328003
+independent_test,registered,LFW funneled,registered_test/Igor Ivanov.jpg,Igor Ivanov,1,Igor Ivanov,0.7415090799331665,0.44352224469184875
+independent_test,registered,LFW funneled,registered_test/Dennis Kucinich.jpg,Dennis Kucinich,1,Dennis Kucinich,0.6205484867095947,0.2827235460281372
+independent_test,registered,LFW funneled,registered_test/Gordon Campbell.jpg,Gordon Campbell,1,Gordon Campbell,0.6660345792770386,0.2664082646369934
+independent_test,registered,LFW funneled,registered_test/Michael Moore.jpg,Michael Moore,1,Michael Moore,0.7440831065177917,0.3908819556236267
+independent_test,registered,LFW funneled,registered_test/Susilo Bambang Yudhoyono.jpg,Susilo Bambang Yudhoyono,1,Susilo Bambang Yudhoyono,0.6943905353546143,0.3888285160064697
+independent_test,registered,LFW funneled,registered_test/Cate Blanchett.jpg,Cate Blanchett,1,Cate Blanchett,0.5833142995834351,0.2364320158958435
+independent_test,registered,LFW funneled,registered_test/Brooke Shields.jpg,Brooke Shields,1,Brooke Shields,0.6103748083114624,0.2643333077430725
+independent_test,registered,LFW funneled,registered_test/Sheila Wellstone.jpg,Sheila Wellstone,1,Sheila Wellstone,0.6538125276565552,0.2780414819717407
+independent_test,registered,LFW funneled,registered_test/George Papandreou.jpg,George Papandreou,1,George Papandreou,0.6695948839187622,0.24574437737464905
+independent_test,registered,LFW funneled,registered_test/Federico Trillo.jpg,Federico Trillo,1,Federico Trillo,0.5014843940734863,0.1594391167163849
+independent_test,registered,LFW funneled,registered_test/Jay Leno.jpg,Jay Leno,1,Jay Leno,0.5370458364486694,0.2300758957862854
+independent_test,registered,LFW funneled,registered_test/Dwayne Johnson.jpg,Dwayne Johnson,1,Dwayne Johnson,0.8912210464477539,0.4746531844139099
+independent_test,registered,LFW funneled,registered_test/Bernard Law.jpg,Bernard Law,1,Bernard Law,0.7426689863204956,0.421930193901062
+independent_test,registered,LFW funneled,registered_test/Jessica Lynch.jpg,Jessica Lynch,1,Jessica Lynch,0.5153782367706299,0.19876188039779663
+independent_test,registered,LFW funneled,registered_test/James Traficant.jpg,James Traficant,1,James Traficant,0.4570160508155823,0.10529941320419312
+independent_test,registered,LFW funneled,registered_test/Woody Allen.jpg,Woody Allen,2,Woody Allen,0.5764074921607971,0.1721513271331787
+independent_test,registered,LFW funneled,registered_test/Denzel Washington.jpg,Denzel Washington,1,Denzel Washington,0.6348669528961182,0.2857944965362549
+independent_test,registered,LFW funneled,registered_test/Mike Myers.jpg,Mike Myers,1,Mike Myers,0.6670013666152954,0.3425520360469818
+independent_test,registered,LFW funneled,registered_test/Nancy Reagan.jpg,Nancy Reagan,1,Nancy Reagan,0.4966554641723633,0.14622598886489868
+independent_test,registered,LFW funneled,registered_test/David Caraway.jpg,David Caraway,1,David Caraway,0.7191302180290222,0.4063006043434143
+independent_test,registered,LFW funneled,registered_test/Theodore Tweed Roosevelt.jpg,Theodore Tweed Roosevelt,1,Theodore Tweed Roosevelt,0.7365942597389221,0.4162730574607849
+independent_test,registered,LFW funneled,registered_test/Lawrence MacAulay.jpg,Lawrence MacAulay,1,Lawrence MacAulay,0.6953014135360718,0.3703942894935608
+independent_test,registered,LFW funneled,registered_test/Dianne Feinstein.jpg,Dianne Feinstein,1,Dianne Feinstein,0.7548352479934692,0.48074012994766235
+independent_test,registered,LFW funneled,registered_test/Lana Clarkson.jpg,Lana Clarkson,1,Lana Clarkson,0.5498788356781006,0.15450069308280945
+independent_test,registered,LFW funneled,registered_test/Gene Robinson.jpg,Gene Robinson,1,Gene Robinson,0.5700294375419617,0.22435656189918518
+independent_test,registered,LFW funneled,registered_test/Steve Spurrier.jpg,Steve Spurrier,1,Steve Spurrier,0.5046951770782471,0.15715885162353516
+independent_test,registered,LFW funneled,registered_test/Nicole Kidman.jpg,Nicole Kidman,1,Nicole Kidman,0.540057361125946,0.22415626049041748
+independent_test,registered,LFW funneled,registered_test/Tim Floyd.jpg,Tim Floyd,1,Tim Floyd,0.8316746354103088,0.4765174984931946
+independent_test,registered,LFW funneled,registered_test/Joe Torre.jpg,Joe Torre,1,Joe Torre,0.803879976272583,0.5194469690322876
+independent_test,registered,LFW funneled,registered_test/Hosni Mubarak.jpg,Hosni Mubarak,1,Hosni Mubarak,0.580223560333252,0.2251097857952118
+independent_test,registered,LFW funneled,registered_test/Juan Valencia Osorio.jpg,Juan Valencia Osorio,1,Juan Valencia Osorio,0.41832786798477173,0.09661662578582764
+independent_test,registered,LFW funneled,registered_test/Chok Tong Goh.jpg,Chok Tong Goh,2,Chok Tong Goh,0.612061619758606,0.2617841064929962
+independent_test,registered,LFW funneled,registered_test/Tammy Lynn Michaels.jpg,Tammy Lynn Michaels,2,Tammy Lynn Michaels,0.6634281873703003,0.35005617141723633
+independent_test,registered,LFW funneled,registered_test/Monica Bellucci.jpg,Monica Bellucci,2,Monica Bellucci,0.6346331238746643,0.26804283261299133
+independent_test,registered,LFW funneled,registered_test/Patrick McEnroe.jpg,Patrick McEnroe,1,Patrick McEnroe,0.43101733922958374,0.12277203798294067
+independent_test,registered,LFW funneled,registered_test/Darrell Porter.jpg,Darrell Porter,1,Darrell Porter,0.4695574641227722,0.14209473133087158
+independent_test,registered,LFW funneled,registered_test/Ernesto Zedillo.jpg,Ernesto Zedillo,1,Ernesto Zedillo,0.6609940528869629,0.3366989493370056
+independent_test,registered,LFW funneled,registered_test/Susan Collins.jpg,Susan Collins,1,Susan Collins,0.5940045118331909,0.3118359446525574
+independent_test,registered,LFW funneled,registered_test/Makhdoom Amin Fahim.jpg,Makhdoom Amin Fahim,1,Makhdoom Amin Fahim,0.7964797019958496,0.49100252985954285
+independent_test,registered,LFW funneled,registered_test/Robert Stack.jpg,Robert Stack,1,Robert Stack,0.7742619514465332,0.4907267093658447
+independent_test,registered,LFW funneled,registered_test/Richard Branson.jpg,Richard Branson,1,Richard Branson,0.5668766498565674,0.23619991540908813
+independent_test,registered,LFW funneled,registered_test/Ron Dittemore.jpg,Ron Dittemore,1,Ron Dittemore,0.6129430532455444,0.1957685947418213
+independent_test,registered,LFW funneled,registered_test/Hans Blix.jpg,Hans Blix,1,Hans Blix,0.46781399846076965,0.14690691232681274
+independent_test,registered,LFW funneled,registered_test/Eduardo Duhalde.jpg,Eduardo Duhalde,1,Eduardo Duhalde,0.7180235385894775,0.018024682998657227
+independent_test,registered,LFW funneled,registered_test/Nan Wang.jpg,Nan Wang,1,Nan Wang,0.7438808679580688,0.13409990072250366
+independent_test,registered,LFW funneled,registered_test/Terrell Suggs.jpg,Terrell Suggs,1,Terrell Suggs,0.7296139001846313,0.4495566785335541
+independent_test,registered,LFW funneled,registered_test/Yuri Fedotov.jpg,Yuri Fedotov,1,Yuri Fedotov,0.6978421211242676,0.37444406747817993
+independent_test,registered,LFW funneled,registered_test/Mahathir Mohamad.jpg,Mahathir Mohamad,1,Mahathir Mohamad,0.6274003982543945,0.32351869344711304
+independent_test,registered,LFW funneled,registered_test/Jessica Alba.jpg,Jessica Alba,1,Jessica Alba,0.6942288279533386,0.41058632731437683
+independent_test,registered,LFW funneled,registered_test/Elijah Wood.jpg,Elijah Wood,1,Elijah Wood,0.6709964275360107,0.3493260145187378
+independent_test,registered,LFW funneled,registered_test/Steve Park.jpg,Steve Park,1,Steve Park,0.6559528112411499,0.3184877038002014
+independent_test,registered,LFW funneled,registered_test/Norm Coleman.jpg,Norm Coleman,1,Norm Coleman,0.730665922164917,0.3478168547153473
+independent_test,registered,LFW funneled,registered_test/Win Aung.jpg,Win Aung,1,Win Aung,0.7071629166603088,0.4183100461959839
+independent_test,registered,LFW funneled,registered_test/Paul Patton.jpg,Paul Patton,1,Paul Patton,0.6904102563858032,0.3639202117919922
+independent_test,registered,LFW funneled,registered_test/Georgi Parvanov.jpg,Georgi Parvanov,1,Georgi Parvanov,0.5709407329559326,0.21294456720352173
+independent_test,registered,LFW funneled,registered_test/Emily Robison.jpg,Emily Robison,1,Emily Robison,0.539795994758606,0.22376111149787903
+independent_test,registered,LFW funneled,registered_test/Joe Calzaghe.jpg,Joe Calzaghe,1,Joe Calzaghe,0.7433403134346008,0.4182972311973572
+independent_test,registered,LFW funneled,registered_test/Nursultan Nazarbayev.jpg,Nursultan Nazarbayev,1,Nursultan Nazarbayev,0.475433886051178,0.1536872684955597
+independent_test,registered,LFW funneled,registered_test/Reggie Miller.jpg,Reggie Miller,1,Reggie Miller,0.7075904607772827,0.3772936761379242
+independent_test,registered,LFW funneled,registered_test/Shane Warne.jpg,Shane Warne,1,Shane Warne,0.487092524766922,0.1699545681476593
+independent_test,registered,LFW funneled,registered_test/Nathalie Baye.jpg,Nathalie Baye,1,Nathalie Baye,0.5058447122573853,0.1779567003250122
+independent_test,registered,LFW funneled,registered_test/Ricardo Lopez Murphy.jpg,Ricardo Lopez Murphy,1,Ricardo Lopez Murphy,0.7678172588348389,0.42861008644104004
+independent_test,registered,LFW funneled,registered_test/Tom Jones.jpg,Tom Jones,1,Tom Jones,0.6318376660346985,0.22847384214401245
+independent_test,registered,LFW funneled,registered_test/Hayley Tullett.jpg,Hayley Tullett,1,Hayley Tullett,0.5748986005783081,0.26326048374176025
+independent_test,registered,LFW funneled,registered_test/Carlos Ortega.jpg,Carlos Ortega,1,Carlos Ortega,0.7498584985733032,0.43438825011253357
+independent_test,registered,LFW funneled,registered_test/Rita Wilson.jpg,Rita Wilson,1,Rita Wilson,0.6428395509719849,0.2726767957210541
+independent_test,registered,LFW funneled,registered_test/Clint Eastwood.jpg,Clint Eastwood,1,Clint Eastwood,0.6226991415023804,0.28951871395111084
+independent_test,registered,LFW funneled,registered_test/Oleksandr Moroz.jpg,Oleksandr Moroz,1,Oleksandr Moroz,0.6983299255371094,0.319454550743103
+independent_test,registered,LFW funneled,registered_test/Yevgeny Kafelnikov.jpg,Yevgeny Kafelnikov,1,Yevgeny Kafelnikov,0.5460214018821716,0.2160097062587738
+independent_test,registered,LFW funneled,registered_test/Al Gore.jpg,Al Gore,1,Al Gore,0.5675584673881531,0.24921244382858276
+independent_test,registered,LFW funneled,registered_test/Mitchell Daniels.jpg,Mitchell Daniels,1,Mitchell Daniels,0.7374410629272461,0.4157646894454956
+independent_test,registered,LFW funneled,registered_test/Bill Clinton.jpg,Bill Clinton,1,Bill Clinton,0.6200053691864014,0.2728448212146759
+independent_test,registered,LFW funneled,registered_test/Paul Gascoigne.jpg,Paul Gascoigne,1,Paul Gascoigne,0.5538153052330017,0.2041626274585724
+independent_test,registered,LFW funneled,registered_test/Fernando Vargas.jpg,Fernando Vargas,1,Fabian Vargas,0.40805867314338684,0.06770581007003784
+independent_test,registered,LFW funneled,registered_test/Akbar Hashemi Rafsanjani.jpg,Akbar Hashemi Rafsanjani,1,Akbar Hashemi Rafsanjani,0.741675853729248,0.33069679141044617
+independent_test,registered,LFW funneled,registered_test/Michael Schumacher.jpg,Michael Schumacher,1,Michael Schumacher,0.613463282585144,0.27465739846229553
+independent_test,registered,LFW funneled,registered_test/Ruth Harlow.jpg,Ruth Harlow,2,Ruth Harlow,0.6559315919876099,0.3260310888290405
+independent_test,registered,LFW funneled,registered_test/Francisco Flores.jpg,Francisco Flores,1,Francisco Flores,0.8326046466827393,0.5276937484741211
+independent_test,registered,LFW funneled,registered_test/Harbhajan Singh.jpg,Harbhajan Singh,1,Harbhajan Singh,0.6975212097167969,0.33718258142471313
+independent_test,registered,LFW funneled,registered_test/Tony Blair.jpg,Tony Blair,1,Tony Blair,0.6175268292427063,0.32651644945144653
+independent_test,registered,LFW funneled,registered_test/Larry Lucchino.jpg,Larry Lucchino,1,Larry Lucchino,0.6778444051742554,0.38451647758483887
+independent_test,registered,LFW funneled,registered_test/Lenny Wilkens.jpg,Lenny Wilkens,1,Lenny Wilkens,0.6011519432067871,0.23338043689727783
+independent_test,registered,LFW funneled,registered_test/Martin Scorsese.jpg,Martin Scorsese,1,Martin Scorsese,0.7718611359596252,0.4582515358924866
+independent_test,registered,LFW funneled,registered_test/Brian Wells.jpg,Brian Wells,1,Brian Wells,0.5614680051803589,0.21738263964653015
+independent_test,registered,LFW funneled,registered_test/Larry Johnson.jpg,Larry Johnson,2,Larry Johnson,0.7835707664489746,0.4933496415615082
+independent_test,registered,LFW funneled,registered_test/Jeff Van Gundy.jpg,Jeff Van Gundy,1,Jeff Van Gundy,0.6221829652786255,0.28126341104507446
+independent_test,registered,LFW funneled,registered_test/Garry Trudeau.jpg,Garry Trudeau,1,Garry Trudeau,0.6898750066757202,0.3644593060016632
+independent_test,registered,LFW funneled,registered_test/Heath Ledger.jpg,Heath Ledger,1,Heath Ledger,0.7268255949020386,0.4399510622024536
+independent_test,registered,LFW funneled,registered_test/Diane Green.jpg,Diane Green,2,Diane Green,0.6640031933784485,0.370593786239624
+independent_test,registered,LFW funneled,registered_test/Ricardo Lagos.jpg,Ricardo Lagos,1,Ricardo Lagos,0.812859296798706,0.4357422888278961
+independent_test,registered,LFW funneled,registered_test/Chita Rivera.jpg,Chita Rivera,1,Chita Rivera,0.7589534521102905,0.44906336069107056
+independent_test,registered,LFW funneled,registered_test/Leslie Ann Woodward.jpg,Leslie Ann Woodward,1,Leslie Ann Woodward,0.9559008479118347,0.651453971862793
+independent_test,registered,LFW funneled,registered_test/Kieran Prendergast.jpg,Kieran Prendergast,1,Kieran Prendergast,0.9212508201599121,0.56305992603302
+independent_test,registered,LFW funneled,registered_test/Biljana Plavsic.jpg,Biljana Plavsic,1,Biljana Plavsic,0.7683563828468323,0.4554358422756195
+independent_test,registered,LFW funneled,registered_test/James Kelly.jpg,James Kelly,1,James Kelly,0.6119731664657593,0.28058162331581116
+independent_test,registered,LFW funneled,registered_test/Daniel Day-Lewis.jpg,Daniel Day-Lewis,1,Daniel Day-Lewis,0.5822563171386719,0.2795626223087311
+independent_test,registered,LFW funneled,registered_test/Jan Ullrich.jpg,Jan Ullrich,1,Jan Ullrich,0.4356687068939209,0.1802964210510254
+independent_test,registered,LFW funneled,registered_test/Art Howe.jpg,Art Howe,1,Art Howe,0.7619920372962952,0.4428108036518097
+independent_test,registered,LFW funneled,registered_test/Joe Dumars.jpg,Joe Dumars,1,Joe Dumars,0.7108715772628784,0.3266259729862213
+independent_test,registered,LFW funneled,registered_test/Claudia Pechstein.jpg,Claudia Pechstein,1,Claudia Pechstein,0.391631543636322,0.09012871980667114
+independent_test,registered,LFW funneled,registered_test/Nelson Mandela.jpg,Nelson Mandela,1,Nelson Mandela,0.7357019782066345,0.3850548267364502
+independent_test,registered,LFW funneled,registered_test/Pamela Anderson.jpg,Pamela Anderson,1,Pamela Anderson,0.5239927768707275,0.19468963146209717
+independent_test,registered,LFW funneled,registered_test/Yukiko Okudo.jpg,Yukiko Okudo,1,Princess Hisako,0.3304602801799774,0.0032914578914642334
+independent_test,registered,LFW funneled,registered_test/Natasha McElhone.jpg,Natasha McElhone,1,Natasha McElhone,0.8739538192749023,0.4905661642551422
+independent_test,registered,LFW funneled,registered_test/Robert Ehrlich.jpg,Robert Ehrlich,1,Robert Ehrlich,0.5431294441223145,0.1740185022354126
+independent_test,registered,LFW funneled,registered_test/Doris Roberts.jpg,Doris Roberts,1,Doris Roberts,0.7137349843978882,0.38347873091697693
+independent_test,registered,LFW funneled,registered_test/Eunice Barber.jpg,Eunice Barber,1,Eunice Barber,0.4451584815979004,0.1316027045249939
+independent_test,registered,LFW funneled,registered_test/Paula Radcliffe.jpg,Paula Radcliffe,1,Paula Radcliffe,0.37991076707839966,0.029090821743011475
+independent_test,registered,LFW funneled,registered_test/Michael Winterbottom.jpg,Michael Winterbottom,1,Michael Winterbottom,0.7485713958740234,0.44442135095596313
+independent_test,registered,LFW funneled,registered_test/Bruce Weber.jpg,Bruce Weber,1,Bruce Weber,0.6493085622787476,0.3286236524581909
+independent_test,registered,LFW funneled,registered_test/Carlos Vives.jpg,Carlos Vives,1,Carlos Vives,0.766045093536377,0.4548094868659973
+independent_test,registered,LFW funneled,registered_test/Jerry Regier.jpg,Jerry Regier,2,Jerry Regier,0.7244787216186523,0.4337620735168457
+independent_test,registered,LFW funneled,registered_test/Len Jenoff.jpg,Len Jenoff,1,Len Jenoff,0.8183725476264954,0.4403432607650757
+independent_test,registered,LFW funneled,registered_test/Vaclav Havel.jpg,Vaclav Havel,1,Vaclav Havel,0.5576620101928711,0.25542429089546204
+independent_test,registered,LFW funneled,registered_test/Wang Yi.jpg,Wang Yi,1,Wang Yi,0.825737476348877,0.427010178565979
+independent_test,registered,LFW funneled,registered_test/Hugo Chavez.jpg,Hugo Chavez,1,Hugo Chavez,0.7269272208213806,0.39832067489624023
+independent_test,registered,LFW funneled,registered_test/John Stockton.jpg,John Stockton,1,John Stockton,0.6486560106277466,0.25428301095962524
+independent_test,registered,LFW funneled,registered_test/Wayne Ferreira.jpg,Wayne Ferreira,1,Wayne Ferreira,0.6884427070617676,0.32643699645996094
+independent_test,registered,LFW funneled,registered_test/Desiree Lemosi.jpg,Desiree Lemosi,1,Desiree Lemosi,0.5002301335334778,0.16325044631958008
+independent_test,registered,LFW funneled,registered_test/Toni Braxton.jpg,Toni Braxton,2,Toni Braxton,0.7451997995376587,0.4251208007335663
+independent_test,registered,LFW funneled,registered_test/Jimmy Kimmel.jpg,Jimmy Kimmel,1,Jimmy Kimmel,0.6772539615631104,0.3709442913532257
+independent_test,registered,LFW funneled,registered_test/Mikhail Kasyanov.jpg,Mikhail Kasyanov,1,Mikhail Kasyanov,0.8714836239814758,0.5346264839172363
+independent_test,registered,LFW funneled,registered_test/Donald Rumsfeld.jpg,Donald Rumsfeld,1,Donald Rumsfeld,0.7700861692428589,0.4513058364391327
+independent_test,registered,LFW funneled,registered_test/Queen Beatrix.jpg,Queen Beatrix,1,Queen Beatrix,0.6365331411361694,0.35323023796081543
+independent_test,registered,LFW funneled,registered_test/Magdalena Maleeva.jpg,Magdalena Maleeva,1,Magdalena Maleeva,0.7707122564315796,0.4633692502975464
+independent_test,registered,LFW funneled,registered_test/JK Rowling.jpg,JK Rowling,1,JK Rowling,0.6665145754814148,0.37831440567970276
+independent_test,registered,LFW funneled,registered_test/David Beckham.jpg,David Beckham,1,David Beckham,0.5972614288330078,0.2908940017223358
+independent_test,registered,LFW funneled,registered_test/Victoria Beckham.jpg,Victoria Beckham,1,Saied Hadi al Mudarissi,0.2945844531059265,0.017416536808013916
+independent_test,registered,LFW funneled,registered_test/Bob Stoops.jpg,Bob Stoops,1,Bob Stoops,0.7076278328895569,0.34361374378204346
+independent_test,registered,LFW funneled,registered_test/Flor Montulo.jpg,Flor Montulo,1,Flor Montulo,0.39484667778015137,0.061300575733184814
+independent_test,registered,LFW funneled,registered_test/Cameron Diaz.jpg,Cameron Diaz,1,Cameron Diaz,0.47361263632774353,0.19516801834106445
+independent_test,registered,LFW funneled,registered_test/Marie-Reine Le Gougne.jpg,Marie-Reine Le Gougne,1,Marie-Reine Le Gougne,0.4710465967655182,0.16823258996009827
+independent_test,registered,LFW funneled,registered_test/Michael Sullivan.jpg,Michael Sullivan,1,Michael Sullivan,0.7185302972793579,0.3821444511413574
+independent_test,registered,LFW funneled,registered_test/Jerry Falwell.jpg,Jerry Falwell,1,Jerry Falwell,0.39421147108078003,0.10244491696357727
+independent_test,registered,LFW funneled,registered_test/Meghann Shaughnessy.jpg,Meghann Shaughnessy,1,Meghann Shaughnessy,0.5039157867431641,0.16720539331436157
+independent_test,registered,LFW funneled,registered_test/Kathleen Glynn.jpg,Kathleen Glynn,1,Kathleen Glynn,0.7499484419822693,0.4122830927371979
+independent_test,registered,LFW funneled,registered_test/Steven Spielberg.jpg,Steven Spielberg,1,Steven Spielberg,0.4031254053115845,0.05753219127655029
+independent_test,registered,LFW funneled,registered_test/George Pataki.jpg,George Pataki,1,George Pataki,0.6771786212921143,0.31356048583984375
+independent_test,registered,LFW funneled,registered_test/Warren Beatty.jpg,Warren Beatty,1,Warren Beatty,0.6311178207397461,0.24491974711418152
+independent_test,registered,LFW funneled,registered_test/Mark Heller.jpg,Mark Heller,2,Mark Heller,0.5756637454032898,0.2347179353237152
+independent_test,registered,LFW funneled,registered_test/Iban Mayo.jpg,Iban Mayo,1,Iban Mayo,0.5020431280136108,0.18777865171432495
+independent_test,registered,LFW funneled,registered_test/Tyra Banks.jpg,Tyra Banks,2,Tyra Banks,0.7372435331344604,0.424350380897522
+independent_test,registered,LFW funneled,registered_test/LK Advani.jpg,LK Advani,2,LK Advani,0.5759189128875732,0.2550138235092163
+independent_test,registered,LFW funneled,registered_test/Johnny Depp.jpg,Johnny Depp,1,Johnny Depp,0.33648520708084106,0.06337845325469971
+independent_test,registered,LFW funneled,registered_test/Kelvin Sampson.jpg,Kelvin Sampson,1,Kelvin Sampson,0.7009559869766235,0.40820014476776123
+independent_test,registered,LFW funneled,registered_test/Sean Patrick OMalley.jpg,Sean Patrick OMalley,1,Sean Patrick OMalley,0.8102205991744995,0.46597281098365784
+independent_test,registered,LFW funneled,registered_test/Dolma Tsering.jpg,Dolma Tsering,1,Dolma Tsering,0.8308572769165039,0.47942832112312317
+independent_test,registered,LFW funneled,registered_test/Lou Piniella.jpg,Lou Piniella,1,Lou Piniella,0.5306193232536316,0.14641863107681274
+independent_test,registered,LFW funneled,registered_test/Karen Mok.jpg,Karen Mok,1,Karen Mok,0.7543101906776428,0.38504645228385925
+independent_test,registered,LFW funneled,registered_test/Chris Cooper.jpg,Chris Cooper,1,Chris Cooper,0.7334349155426025,0.4413164258003235
+independent_test,registered,LFW funneled,registered_test/Eric Clapton.jpg,Eric Clapton,1,Eric Clapton,0.5737444758415222,0.25641196966171265
+independent_test,registered,LFW funneled,registered_test/Angelina Jolie.jpg,Angelina Jolie,1,Angelina Jolie,0.6311779022216797,0.23673534393310547
+independent_test,registered,LFW funneled,registered_test/Mary-Kate Olsen.jpg,Mary-Kate Olsen,1,Mary-Kate Olsen,0.6795568466186523,0.1906263828277588
+independent_test,registered,LFW funneled,registered_test/Oscar Elias Biscet.jpg,Oscar Elias Biscet,1,Oscar Elias Biscet,0.7868176698684692,0.45351362228393555
+independent_test,registered,LFW funneled,registered_test/Ian Thorpe.jpg,Ian Thorpe,1,Ian Thorpe,0.668614387512207,0.36482614278793335
+independent_test,registered,LFW funneled,registered_test/Tamara Brooks.jpg,Tamara Brooks,1,Tamara Brooks,0.6244611740112305,0.3394659161567688
+independent_test,registered,LFW funneled,registered_test/Roberto Marinho.jpg,Roberto Marinho,1,Roberto Marinho,0.5117965936660767,0.2009446918964386
+independent_test,registered,LFW funneled,registered_test/Marcelo Rios.jpg,Marcelo Rios,1,Marcelo Rios,0.7513091564178467,0.4723269045352936
+independent_test,registered,LFW funneled,registered_test/Catherine Zeta-Jones.jpg,Catherine Zeta-Jones,1,Catherine Zeta-Jones,0.43561628460884094,0.11519458889961243
+independent_test,registered,LFW funneled,registered_test/Elisabeth Schumacher.jpg,Elisabeth Schumacher,1,Jamie Lee Curtis,0.30697548389434814,0.01071515679359436
+independent_test,registered,LFW funneled,registered_test/Jamie Villafane.jpg,Jamie Villafane,1,Jamie Villafane,0.7543443441390991,0.4084148108959198
+independent_test,registered,LFW funneled,registered_test/Noah Wyle.jpg,Noah Wyle,1,Noah Wyle,0.7139931917190552,0.39813315868377686
+independent_test,registered,LFW funneled,registered_test/David Nalbandian.jpg,David Nalbandian,1,David Nalbandian,0.4659465551376343,0.17895451188087463
+independent_test,registered,LFW funneled,registered_test/Nasser al-Kidwa.jpg,Nasser al-Kidwa,1,Nasser al-Kidwa,0.6537998914718628,0.29573389887809753
+independent_test,registered,LFW funneled,registered_test/Paul Kagame.jpg,Paul Kagame,1,Paul Kagame,0.6197417974472046,0.3161470890045166
+independent_test,registered,LFW funneled,registered_test/Stellan Skarsgard.jpg,Stellan Skarsgard,2,Stellan Skarsgard,0.7535529732704163,0.4124463200569153
+independent_test,registered,LFW funneled,registered_test/Paul Shanley.jpg,Paul Shanley,2,Paul Shanley,0.7055978775024414,0.3438854515552521
+independent_test,registered,LFW funneled,registered_test/Marcus Gronholm.jpg,Marcus Gronholm,1,Marcus Gronholm,0.47963738441467285,0.14465850591659546
+independent_test,registered,LFW funneled,registered_test/Paul Coppin.jpg,Paul Coppin,1,Paul Coppin,0.6246559619903564,0.29290771484375
+independent_test,registered,LFW funneled,registered_test/Gwendal Peizerat.jpg,Gwendal Peizerat,1,Gwendal Peizerat,0.47266271710395813,0.13889911770820618
+independent_test,registered,LFW funneled,registered_test/Tommy Robredo.jpg,Tommy Robredo,1,Tommy Robredo,0.4991486072540283,0.21914070844650269
+independent_test,registered,LFW funneled,registered_test/Scott McNealy.jpg,Scott McNealy,1,Scott McNealy,0.6479836702346802,0.32737088203430176
+independent_test,registered,LFW funneled,registered_test/Marat Safin.jpg,Marat Safin,1,Marat Safin,0.5266851186752319,0.20093205571174622
+independent_test,registered,LFW funneled,registered_test/Lisa Gottsegen.jpg,Lisa Gottsegen,1,Lisa Gottsegen,0.765189528465271,0.4814409613609314
+independent_test,registered,LFW funneled,registered_test/William Hochul.jpg,William Hochul,1,William Hochul,0.6420016884803772,0.3380526900291443
+independent_test,registered,LFW funneled,registered_test/Steve Ballmer.jpg,Steve Ballmer,1,Steve Ballmer,0.5969221591949463,0.24802923202514648
+independent_test,registered,LFW funneled,registered_test/Jean Carnahan.jpg,Jean Carnahan,1,Jean Carnahan,0.5103611946105957,0.1897066831588745
+independent_test,registered,LFW funneled,registered_test/James Caan.jpg,James Caan,1,James Caan,0.7688486576080322,0.4170452952384949
+independent_test,registered,LFW funneled,registered_test/Romano Prodi.jpg,Romano Prodi,1,Alfredo Pena,0.4499676823616028,0.032486528158187866
+independent_test,registered,LFW funneled,registered_test/Magui Serna.jpg,Magui Serna,1,Magui Serna,0.7834700345993042,0.33808887004852295
+independent_test,registered,LFW funneled,registered_test/Hisao Oguchi.jpg,Hisao Oguchi,1,Hisao Oguchi,0.6859026551246643,0.39613091945648193
+independent_test,registered,LFW funneled,registered_test/Guillaume Soro.jpg,Guillaume Soro,1,Guillaume Soro,0.7438861727714539,0.4452556371688843
+independent_test,registered,LFW funneled,registered_test/Amber Tamblyn.jpg,Amber Tamblyn,1,Amber Tamblyn,0.7331017255783081,0.33975809812545776
+independent_test,registered,LFW funneled,registered_test/Tracee Ellis Ross.jpg,Tracee Ellis Ross,1,Tracee Ellis Ross,0.7421994805335999,0.39794135093688965
+independent_test,registered,LFW funneled,registered_test/Begum Khaleda Zia.jpg,Begum Khaleda Zia,1,Begum Khaleda Zia,0.47467517852783203,0.08899703621864319
+independent_test,registered,LFW funneled,registered_test/Chick Hearn.jpg,Chick Hearn,1,Chick Hearn,0.7545827627182007,0.428745299577713
+independent_test,registered,LFW funneled,registered_test/Steffi Graf.jpg,Steffi Graf,1,Steffi Graf,0.7719821929931641,0.494350790977478
+independent_test,registered,LFW funneled,registered_test/Kalpana Chawla.jpg,Kalpana Chawla,1,Kalpana Chawla,0.8766303062438965,0.5589759349822998
+independent_test,registered,LFW funneled,registered_test/Pervez Musharraf.jpg,Pervez Musharraf,1,Pervez Musharraf,0.732223629951477,0.3582429885864258
+independent_test,registered,LFW funneled,registered_test/Thomas Fargo.jpg,Thomas Fargo,1,Thomas Fargo,0.7405123710632324,0.3980795741081238
+independent_test,registered,LFW funneled,registered_test/Art Hoffmann.jpg,Art Hoffmann,1,Art Hoffmann,0.8682476282119751,0.5806629657745361
+independent_test,registered,LFW funneled,registered_test/Joe Mantello.jpg,Joe Mantello,1,Joe Mantello,0.740796685218811,0.42776063084602356
+independent_test,registered,LFW funneled,registered_test/Norah Jones.jpg,Norah Jones,1,Norah Jones,0.5026658773422241,0.18040063977241516
+independent_test,registered,LFW funneled,registered_test/John Wolf.jpg,John Wolf,1,John Wolf,0.8034444451332092,0.46902987360954285
+independent_test,registered,LFW funneled,registered_test/Edmund Stoiber.jpg,Edmund Stoiber,1,Edmund Stoiber,0.5988966226577759,0.16901016235351562
+independent_test,registered,LFW funneled,registered_test/Sonia Gandhi.jpg,Sonia Gandhi,1,Sonia Gandhi,0.6603809595108032,0.28739380836486816
+independent_test,registered,LFW funneled,registered_test/Kobe Bryant.jpg,Kobe Bryant,1,Kobe Bryant,0.33555302023887634,0.019764184951782227
+independent_test,registered,LFW funneled,registered_test/Nora Bendijo.jpg,Nora Bendijo,1,Flor Montulo,0.42589297890663147,0.0647670328617096
+independent_test,registered,LFW funneled,registered_test/Pascal Quignard.jpg,Pascal Quignard,1,Pascal Quignard,0.7053388357162476,0.361049085855484
+independent_test,registered,LFW funneled,registered_test/Billy Graham.jpg,Billy Graham,1,Billy Graham,0.6374343633651733,0.33321431279182434
+independent_test,registered,LFW funneled,registered_test/Princess Masako.jpg,Princess Masako,1,Princess Masako,0.6913090944290161,0.3843693137168884
+independent_test,registered,LFW funneled,registered_test/Larry Coker.jpg,Larry Coker,2,Larry Coker,0.6723008751869202,0.3417515158653259
+independent_test,registered,LFW funneled,registered_test/Jodie Foster.jpg,Jodie Foster,1,Jodie Foster,0.5187851190567017,0.2045765519142151
+independent_test,registered,LFW funneled,registered_test/Ali Abbas.jpg,Ali Abbas,2,Ali Abbas,0.6669248342514038,0.3556815981864929
+independent_test,registered,LFW funneled,registered_test/Jada Pinkett Smith.jpg,Jada Pinkett Smith,1,Jada Pinkett Smith,0.6462202072143555,0.3349926471710205
+independent_test,registered,LFW funneled,registered_test/James Smith.jpg,James Smith,1,James Smith,0.8015722036361694,0.4658988118171692
+independent_test,registered,LFW funneled,registered_test/Adolfo Rodriguez Saa.jpg,Adolfo Rodriguez Saa,1,Adolfo Rodriguez Saa,0.5707274675369263,0.15191242098808289
+independent_test,registered,LFW funneled,registered_test/Jeffrey Jones.jpg,Jeffrey Jones,1,Jeffrey Jones,0.7351858019828796,0.3762432634830475
+independent_test,registered,LFW funneled,registered_test/Ozzy Osbourne.jpg,Ozzy Osbourne,1,Jane Menelaus,0.3185794949531555,0.0035586953163146973
+independent_test,registered,LFW funneled,registered_test/Vince Gill.jpg,Vince Gill,1,Vince Gill,0.6362887620925903,0.3166290521621704
+independent_test,registered,LFW funneled,registered_test/Betsy Smith.jpg,Betsy Smith,1,Betsy Smith,0.6974591016769409,0.38665252923965454
+independent_test,registered,LFW funneled,registered_test/Markus Naslund.jpg,Markus Naslund,1,Markus Naslund,0.8027080297470093,0.4809601306915283
+independent_test,registered,LFW funneled,registered_test/Ken Macha.jpg,Ken Macha,1,Ken Macha,0.40793153643608093,0.037358254194259644
+independent_test,registered,LFW funneled,registered_test/Wen Jiabao.jpg,Wen Jiabao,1,Wen Jiabao,0.7539834976196289,0.42489510774612427
+independent_test,registered,LFW funneled,registered_test/Lech Walesa.jpg,Lech Walesa,4,Lech Walesa,0.6292924880981445,0.312123566865921
+independent_test,registered,LFW funneled,registered_test/Pascal Lamy.jpg,Pascal Lamy,1,Pascal Lamy,0.693100094795227,0.3545478880405426
+independent_test,registered,LFW funneled,registered_test/Sharon Davis.jpg,Sharon Davis,2,Sharon Davis,0.7041484117507935,0.36460039019584656
+independent_test,registered,LFW funneled,registered_test/Liu Mingkang.jpg,Liu Mingkang,1,Liu Mingkang,0.7314502000808716,0.3902527093887329
+independent_test,registered,LFW funneled,registered_test/Ari Fleischer.jpg,Ari Fleischer,1,Ari Fleischer,0.6291812658309937,0.32929494976997375
+independent_test,registered,LFW funneled,registered_test/Reese Witherspoon.jpg,Reese Witherspoon,1,Reese Witherspoon,0.6088122129440308,0.30359187722206116
+independent_test,registered,LFW funneled,registered_test/William Ford Jr.jpg,William Ford Jr,1,William Ford Jr,0.7105492353439331,0.37232324481010437
+independent_test,registered,LFW funneled,registered_test/Mark Warner.jpg,Mark Warner,1,Mark Warner,0.7668371200561523,0.4330804646015167
+independent_test,registered,LFW funneled,registered_test/Antonio Banderas.jpg,Antonio Banderas,1,Antonio Banderas,0.42425867915153503,0.08902010321617126
+independent_test,registered,LFW funneled,registered_test/Sepp Blatter.jpg,Sepp Blatter,1,Joseph Blatter,0.7161590456962585,0.07887858152389526
+independent_test,registered,LFW funneled,registered_test/Jean-Claude Trichet.jpg,Jean-Claude Trichet,2,Jean-Claude Trichet,0.6197015643119812,0.2054658830165863
+independent_test,registered,LFW funneled,registered_test/Sebastien Grosjean.jpg,Sebastien Grosjean,1,Sebastien Grosjean,0.6431096792221069,0.3281766176223755
+independent_test,registered,LFW funneled,registered_test/Vanessa Redgrave.jpg,Vanessa Redgrave,1,Vanessa Redgrave,0.7697522044181824,0.38833069801330566
+independent_test,registered,LFW funneled,registered_test/Guy Ritchie.jpg,Guy Ritchie,1,Guy Ritchie,0.5121718049049377,0.1626048982143402
+independent_test,registered,LFW funneled,registered_test/Howard Smith.jpg,Howard Smith,1,Howard Smith,0.310222864151001,0.015430092811584473
+independent_test,registered,LFW funneled,registered_test/Prince Naruhito.jpg,Prince Naruhito,1,Prince Naruhito,0.6541954278945923,0.34246110916137695
+independent_test,registered,LFW funneled,registered_test/Billy Sollie.jpg,Billy Sollie,1,Billy Sollie,0.7662618160247803,0.4288579225540161
+independent_test,unregistered,United States Congress official portraits,unregistered_test/W000814.jpg,"Randy K. Weber, Sr.",1,Michael DeMinico,0.3625723123550415,0.072939932346344
+independent_test,unregistered,United States Congress official portraits,unregistered_test/H001058.jpg,Bill Huizenga,1,Ron Zook,0.35071295499801636,0.06902870535850525
+independent_test,unregistered,United States Congress official portraits,unregistered_test/H001081.jpg,Jahana Hayes,1,Naomi Campbell,0.3201780915260315,0.010913193225860596
+independent_test,unregistered,United States Congress official portraits,unregistered_test/O000019.jpg,Jay Obernolte,1,Alex Penelas,0.3977946937084198,0.05626985430717468
+independent_test,unregistered,United States Congress official portraits,unregistered_test/S001135.jpg,Michelle Steel,1,Yoko Ono,0.32286250591278076,0.03757363557815552
+independent_test,unregistered,United States Congress official portraits,unregistered_test/W000815.jpg,Brad R. Wenstrup,1,Oscar De La Hoya,0.3536052107810974,0.03933265805244446
+independent_test,unregistered,United States Congress official portraits,unregistered_test/M001213.jpg,Blake D. Moore,1,Thomas Day,0.31104183197021484,0.010404586791992188
+independent_test,unregistered,United States Congress official portraits,unregistered_test/H001050.jpg,Colleen Hanabusa,1,Hitoshi Tanaka,0.3152801990509033,0.021096527576446533
+independent_test,unregistered,United States Congress official portraits,unregistered_test/E000291.jpg,Renee L. Ellmers,1,Tab Turner,0.3109525442123413,0.010368108749389648
+independent_test,unregistered,United States Congress official portraits,unregistered_test/T000468.jpg,Dina Titus,1,Linda Franklin,0.40083375573158264,0.07568737864494324
+independent_test,unregistered,United States Congress official portraits,unregistered_test/J000292.jpg,Bill Johnson,1,Dan Boyle,0.30668312311172485,0.000543057918548584
+independent_test,unregistered,United States Congress official portraits,unregistered_test/O000172.jpg,Alexandria Ocasio-Cortez,1,Fernando Velardez,0.300099641084671,0.02024272084236145
+independent_test,unregistered,United States Congress official portraits,unregistered_test/C001076.jpg,Jason Chaffetz,1,Mario Dumont,0.3033226728439331,0.005388736724853516
+independent_test,unregistered,United States Congress official portraits,unregistered_test/S001218.jpg,Melanie A. Stansbury,1,Sue Slavec,0.32680267095565796,0.033236801624298096
+independent_test,unregistered,United States Congress official portraits,unregistered_test/S001224.jpg,Keith Self,1,David Donohue,0.2979400157928467,0.0018765926361083984
+independent_test,unregistered,United States Congress official portraits,unregistered_test/G000601.jpg,Craig A. Goldman,1,Cindy Margolis,0.2912227511405945,0.005638331174850464
+independent_test,unregistered,United States Congress official portraits,unregistered_test/P000613.jpg,Jimmy Panetta,1,Laura Marlow,0.26482295989990234,0.009314358234405518
+independent_test,unregistered,United States Congress official portraits,unregistered_test/B001287.jpg,Ami Bera,1,Steven Van Zandt,0.2897341549396515,0.020306795835494995
+independent_test,unregistered,United States Congress official portraits,unregistered_test/C001113.jpg,Catherine Cortez Masto,1,Colleen Jones,0.37658652663230896,0.056081414222717285
+independent_test,unregistered,United States Congress official portraits,unregistered_test/V000129.jpg,David G. Valadao,1,Tommy Lasorda,0.32397526502609253,0.04368799924850464
+independent_test,unregistered,United States Congress official portraits,unregistered_test/L000601.jpg,Greg Landsman,1,Tom Craddick,0.2688326835632324,0.008262395858764648
+independent_test,unregistered,United States Congress official portraits,unregistered_test/K000386.jpg,John Katko,1,David Myers,0.3156643509864807,0.011081337928771973
+independent_test,unregistered,United States Congress official portraits,unregistered_test/C001109.jpg,Liz Cheney,1,Emma Thompson,0.2825729250907898,0.019121646881103516
+independent_test,unregistered,United States Congress official portraits,unregistered_test/H001072.jpg,J. French Hill,1,Sue Slavec,0.31071221828460693,0.032272517681121826
+independent_test,unregistered,United States Congress official portraits,unregistered_test/H001090.jpg,Josh Harder,1,Bob Bowlsby,0.3007538914680481,0.006953120231628418
+independent_test,unregistered,United States Congress official portraits,unregistered_test/D000632.jpg,Anthony D’Esposito,0,,,
+independent_test,unregistered,United States Congress official portraits,unregistered_test/H001075.jpg,Kamala D. Harris,1,Michael Michele,0.3039211928844452,0.002909839153289795
+independent_test,unregistered,United States Congress official portraits,unregistered_test/K000396.jpg,Kaiali’i Kahele,1,Nicolas Latorre,0.3444809913635254,0.0203402042388916
+independent_test,unregistered,United States Congress official portraits,unregistered_test/W000820.jpg,Mimi Walters,1,Anna Faris,0.28336256742477417,0.013260900974273682
+independent_test,unregistered,United States Congress official portraits,unregistered_test/T000474.jpg,Norma J. Torres,1,Leo Ramirez,0.2937674820423126,0.004403263330459595
+independent_test,unregistered,United States Congress official portraits,unregistered_test/H001060.jpg,Robert Hurt,1,John Cruz,0.3060280382633209,0.009605437517166138
+independent_test,unregistered,United States Congress official portraits,unregistered_test/J000020.jpg,Chris Jacobs,1,Eli Rosenbaum,0.3503531813621521,0.030339986085891724
+independent_test,unregistered,United States Congress official portraits,unregistered_test/F000456.jpg,John Fleming,1,Ronald Post,0.30702996253967285,0.019197434186935425
+independent_test,unregistered,United States Congress official portraits,unregistered_test/B001289.jpg,Bradley Byrne,1,Monte Kiffin,0.30552735924720764,0.018534690141677856
+independent_test,unregistered,United States Congress official portraits,unregistered_test/H001099.jpg,Mike Haridopolos,1,Robert DeFraites,0.3270142078399658,0.005565345287322998
+independent_test,unregistered,United States Congress official portraits,unregistered_test/T000477.jpg,Scott Taylor,1,Greg Gilbert,0.3429262638092041,0.022725194692611694
+independent_test,unregistered,United States Congress official portraits,unregistered_test/W000810.jpg,Rob Woodall,1,Bode Miller,0.372464120388031,0.02046900987625122
+independent_test,unregistered,United States Congress official portraits,unregistered_test/A000371.jpg,Pete Aguilar,1,Ross Verba,0.3032360374927521,0.00407785177230835
+independent_test,unregistered,United States Congress official portraits,unregistered_test/T000471.jpg,Robert L. Turner,1,Robert Morvillo,0.3105578124523163,0.0008381903171539307
+independent_test,unregistered,United States Congress official portraits,unregistered_test/S001228.jpg,Derek Schmidt,1,Abdul Rahman,0.3500109612941742,0.047848910093307495
+independent_test,unregistered,United States Congress official portraits,unregistered_test/G000582.jpg,Jenniffer González-Colón,1,Jose Luis Rodriguez Zapatero,0.3227851092815399,0.03923618793487549
+independent_test,unregistered,United States Congress official portraits,unregistered_test/B001269.jpg,Lou Barletta,1,Arlen Specter,0.29671576619148254,0.002342909574508667
+independent_test,unregistered,United States Congress official portraits,unregistered_test/M001243.jpg,David McCormick,1,Gore Verbinski,0.29905685782432556,0.00027886033058166504
+independent_test,unregistered,United States Congress official portraits,unregistered_test/B001273.jpg,Diane Black,1,Fatma Kusibeh,0.2899419069290161,0.0005063414573669434
+independent_test,unregistered,United States Congress official portraits,unregistered_test/W000817.jpg,Elizabeth Warren,1,Ray Lewis,0.30690279603004456,0.012501686811447144
+independent_test,unregistered,United States Congress official portraits,unregistered_test/B001263.jpg,John Boccieri,1,Julian Fantino,0.2961844205856323,0.01185232400894165
+independent_test,unregistered,United States Congress official portraits,unregistered_test/W000809.jpg,Steve Womack,1,Robert Bonner,0.295218825340271,0.002156376838684082
+independent_test,unregistered,United States Congress official portraits,unregistered_test/R000590.jpg,David Rivera,1,Joe Mantegna,0.28267228603363037,0.0016457736492156982
+independent_test,unregistered,United States Congress official portraits,unregistered_test/T000487.jpg,Jill N. Tokuda,1,Kimberly Bruckner,0.26670709252357483,0.0018803775310516357
+independent_test,unregistered,United States Congress official portraits,unregistered_test/D000626.jpg,Warren Davidson,1,Frank Pallone,0.35511356592178345,0.04388594627380371
+independent_test,unregistered,United States Congress official portraits,unregistered_test/W000827.jpg,Ron Wright,1,Stephen Thompson,0.3813043236732483,0.09406518936157227
+independent_test,unregistered,United States Congress official portraits,unregistered_test/C001103.jpg,"Earl L. ""Buddy"" Carter",1,Art Howe,0.3346523642539978,0.0008105337619781494
+independent_test,unregistered,United States Congress official portraits,unregistered_test/J000296.jpg,David W. Jolly,1,Jan van Breda Kolff,0.312520295381546,0.03448688983917236
+independent_test,unregistered,United States Congress official portraits,unregistered_test/D000622.jpg,Tammy Duckworth,1,Queen Sofia,0.33956509828567505,0.041327059268951416
+independent_test,unregistered,United States Congress official portraits,unregistered_test/D000230.jpg,Donald G. Davis,1,Kenneth Evans,0.31241244077682495,0.03181600570678711
+independent_test,unregistered,United States Congress official portraits,unregistered_test/P000601.jpg,Steven M. Palazzo,1,Mike Leach,0.34228357672691345,0.0126228928565979
+independent_test,unregistered,United States Congress official portraits,unregistered_test/B001274.jpg,Mo Brooks,1,Kaspar Villiger,0.3604762554168701,0.05327051877975464
+independent_test,unregistered,United States Congress official portraits,unregistered_test/A000368.jpg,Kelly Ayotte,1,Fran Drescher,0.3216697573661804,0.048250794410705566
+independent_test,unregistered,United States Congress official portraits,unregistered_test/S001227.jpg,Eric Schmitt,1,Juergen Schrempp,0.3469877541065216,0.030305922031402588
+independent_test,unregistered,United States Congress official portraits,unregistered_test/G000605.jpg,Adam Gray,1,Peter Holmberg,0.30226409435272217,0.0011041462421417236
+independent_test,unregistered,United States Congress official portraits,unregistered_test/M001184.jpg,Thomas Massie,1,Noel Forgeard,0.2931175231933594,0.004133164882659912
+independent_test,unregistered,United States Congress official portraits,unregistered_test/G000563.jpg,Bob Gibbs,1,Yannos Papantoniou,0.3556048274040222,0.006906449794769287
+independent_test,unregistered,United States Congress official portraits,unregistered_test/O000175.jpg,Andrew Ogles,1,Jack Grubman,0.28403520584106445,0.0016118884086608887
+independent_test,unregistered,United States Congress official portraits,unregistered_test/Q000023.jpg,Mike Quigley,1,Sven Ottke,0.36801421642303467,0.024558156728744507
+independent_test,unregistered,United States Congress official portraits,unregistered_test/C001122.jpg,Joe Cunningham,1,Andrew Jarecki,0.26354265213012695,0.0020265281200408936
+independent_test,unregistered,United States Congress official portraits,unregistered_test/C001105.jpg,Barbara Comstock,1,Lee Ann Womack,0.286027729511261,0.0036953985691070557
+independent_test,unregistered,United States Congress official portraits,unregistered_test/B001267.jpg,Michael F. Bennet,1,Jeb Bush,0.33659908175468445,0.019638627767562866
+independent_test,unregistered,United States Congress official portraits,unregistered_test/Z000017.jpg,Lee M. Zeldin,1,Chang Tso,0.3226187229156494,0.004218757152557373
+independent_test,unregistered,United States Congress official portraits,unregistered_test/R000612.jpg,John W. Rose,1,Devin Harris,0.3094109296798706,0.006428062915802002
+independent_test,unregistered,United States Congress official portraits,unregistered_test/F000460.jpg,Blake Farenthold,1,Hassanal Bolkiah,0.31946834921836853,0.02242329716682434
+independent_test,unregistered,United States Congress official portraits,unregistered_test/M001233.jpg,Mark B. Messmer,1,Thomas Wyman,0.3903259038925171,0.039957642555236816
+independent_test,unregistered,United States Congress official portraits,unregistered_test/T000469.jpg,Paul Tonko,1,Vadim Devyatovskiy,0.29237717390060425,0.01572287082672119
+independent_test,unregistered,United States Congress official portraits,unregistered_test/R000587.jpg,Reid J. Ribble,1,Michael Leavitt,0.31644755601882935,0.002879917621612549
+independent_test,unregistered,United States Congress official portraits,unregistered_test/L000573.jpg,Raúl R. Labrador,1,Angel Maza,0.3207847476005554,0.022039473056793213
+independent_test,unregistered,United States Congress official portraits,unregistered_test/H000273.jpg,John W. Hickenlooper,1,Alexander Rumyantsev,0.29457151889801025,0.003523707389831543
+independent_test,unregistered,United States Congress official portraits,unregistered_test/R000610.jpg,Guy Reschenthaler,1,Mario Lemieux,0.3262861967086792,0.009379804134368896
+independent_test,unregistered,United States Congress official portraits,unregistered_test/B001271.jpg,Dan Benishek,1,Harry Kalas,0.3657429814338684,0.067251056432724
+independent_test,unregistered,United States Congress official portraits,unregistered_test/M001237.jpg,Kristen McDonald Rivet,1,Christian Lacroix,0.291623592376709,0.012500524520874023
+independent_test,unregistered,United States Congress official portraits,unregistered_test/S001225.jpg,Eric Sorensen,1,Peter Ahearn,0.34046670794487,0.031149059534072876
+independent_test,unregistered,United States Congress official portraits,unregistered_test/R000620.jpg,Luz M. Rivas,1,Zorica Radovic,0.30628976225852966,0.039359718561172485
+independent_test,unregistered,United States Congress official portraits,unregistered_test/A000373.jpg,Brad Ashford,1,Ray Bradbury,0.4282071888446808,0.0920497477054596
+independent_test,unregistered,United States Congress official portraits,unregistered_test/M001175.jpg,Walter Minnick,1,Ariel Sharon,0.36101746559143066,0.06181570887565613
+independent_test,unregistered,United States Congress official portraits,unregistered_test/R000591.jpg,Martha Roby,1,Katie Boone,0.32937702536582947,0.042905598878860474
+independent_test,unregistered,United States Congress official portraits,unregistered_test/A000382.jpg,Angela D. Alsobrooks,1,Angela Bassett,0.35444971919059753,0.03650707006454468
+independent_test,unregistered,United States Congress official portraits,unregistered_test/S001187.jpg,Steve Stivers,1,Chris Moore,0.32960349321365356,0.010798037052154541
+independent_test,unregistered,United States Congress official portraits,unregistered_test/F000457.jpg,Al Franken,1,Vojislav Kostunica,0.3088265657424927,0.030468225479125977
+independent_test,unregistered,United States Congress official portraits,unregistered_test/P000603.jpg,Rand Paul,1,Joe Strummer,0.31459105014801025,0.024957358837127686
+independent_test,unregistered,United States Congress official portraits,unregistered_test/A000369.jpg,Mark E. Amodei,1,Robert Blackwill,0.323116660118103,0.032911717891693115
+independent_test,unregistered,United States Congress official portraits,unregistered_test/D000609.jpg,Steve Driehaus,1,Jim Talent,0.3040141463279724,0.013560235500335693
+independent_test,unregistered,United States Congress official portraits,unregistered_test/D000628.jpg,Neal P. Dunn,1,Dennis Erickson,0.3270314037799835,0.007836848497390747
+independent_test,unregistered,United States Congress official portraits,unregistered_test/S001183.jpg,David Schweikert,1,Buford Blount,0.35273277759552,0.033161163330078125
+independent_test,unregistered,United States Congress official portraits,unregistered_test/L000571.jpg,Cynthia M. Lummis,1,Laurie Hobbs,0.3190735876560211,0.0024657845497131348
+independent_test,unregistered,United States Congress official portraits,unregistered_test/F000471.jpg,Scott Fitzgerald,1,Peter Gilmour,0.3243717551231384,0.01719754934310913
+independent_test,unregistered,United States Congress official portraits,unregistered_test/S001204.jpg,Michael F. Q. San Nicolas,1,Joe Metz,0.26611799001693726,0.002884089946746826
+independent_test,unregistered,United States Congress official portraits,unregistered_test/H001044.jpg,Deborah Halvorson,1,Lisa Murkowski,0.3125302493572235,0.03521239757537842
+independent_test,unregistered,United States Congress official portraits,unregistered_test/P000604.jpg,"Donald M. Payne, Jr.",1,Brian Jordan,0.35619908571243286,0.08306050300598145
+independent_test,unregistered,United States Congress official portraits,unregistered_test/M001202.jpg,Stephanie N. Murphy,1,Edward Lohn,0.2765081822872162,0.029586568474769592
+independent_test,unregistered,United States Congress official portraits,unregistered_test/B001307.jpg,James R. Baird,1,Mike OConnell,0.35992932319641113,0.041598379611968994
+independent_test,unregistered,United States Congress official portraits,unregistered_test/C001116.jpg,Andrew S. Clyde,1,Mohammed Salmane,0.36775630712509155,0.03986841440200806
+independent_test,unregistered,United States Congress official portraits,unregistered_test/K000380.jpg,Daniel T. Kildee,1,Enrique Medina Gomez,0.29428496956825256,0.008014202117919922
+independent_test,unregistered,United States Congress official portraits,unregistered_test/E000300.jpg,Gabe Evans,1,Nate Blackwell,0.3229149580001831,0.02404952049255371
+independent_test,unregistered,United States Congress official portraits,unregistered_test/H001054.jpg,Nan A. S. Hayworth,1,Hidetoshi Nakata,0.259202241897583,0.0027757883071899414
+independent_test,unregistered,United States Congress official portraits,unregistered_test/C001075.jpg,Bill Cassidy,1,Paul Tagliabue,0.33773428201675415,0.04045462608337402
+independent_test,unregistered,United States Congress official portraits,unregistered_test/R000617.jpg,Delia C. Ramirez,1,Nida Blanca,0.3425840139389038,0.053239792585372925
+independent_test,unregistered,United States Congress official portraits,unregistered_test/B001284.jpg,Susan W. Brooks,1,Martha Stewart,0.2896682024002075,0.00993049144744873
+independent_test,unregistered,United States Congress official portraits,unregistered_test/S001221.jpg,Hillary J. Scholten,1,Candice Beatty,0.25863415002822876,0.01696506142616272
+independent_test,unregistered,United States Congress official portraits,unregistered_test/H001089.jpg,Josh Hawley,1,Howard Schultz,0.32545435428619385,0.015581458806991577
+independent_test,unregistered,United States Congress official portraits,unregistered_test/R000582.jpg,David P. Roe,1,Clemente de la Vega,0.35748255252838135,0.07846546173095703
+independent_test,unregistered,United States Congress official portraits,unregistered_test/H001080.jpg,Debra A. Haaland,1,Svetlana Belousova,0.3041173815727234,0.022922277450561523
+independent_test,unregistered,United States Congress official portraits,unregistered_test/H001056.jpg,Jaime Herrera Beutler,1,Robin Wagner,0.32528531551361084,0.030271947383880615
+independent_test,unregistered,United States Congress official portraits,unregistered_test/M000194.jpg,Nancy Mace,1,Mary Bono,0.32499784231185913,0.012725889682769775
+independent_test,unregistered,United States Congress official portraits,unregistered_test/F000480.jpg,Vince Fong,1,Sung Hong Choi,0.33741796016693115,0.03843581676483154
+independent_test,unregistered,United States Congress official portraits,unregistered_test/H001093.jpg,Erin Houchin,1,Brenda van Dam,0.31782329082489014,0.028753459453582764
+independent_test,unregistered,United States Congress official portraits,unregistered_test/L000585.jpg,Darin LaHood,1,Jim Hahn,0.2890082001686096,0.014605402946472168
+independent_test,unregistered,United States Congress official portraits,unregistered_test/W000821.jpg,Bruce Westerman,1,Casey Mears,0.3321915864944458,0.06539252400398254
+independent_test,unregistered,United States Congress official portraits,unregistered_test/O000168.jpg,Pete Olson,1,Kevin Gil,0.36018985509872437,0.05800330638885498
+independent_test,unregistered,United States Congress official portraits,unregistered_test/T000466.jpg,Harry Teague,1,John Marburger,0.3385531008243561,0.058046191930770874
+independent_test,unregistered,United States Congress official portraits,unregistered_test/C001039.jpg,Kat Cammack,1,Michael Weiss,0.30454134941101074,0.0566985160112381
+independent_test,unregistered,United States Congress official portraits,unregistered_test/K000376.jpg,Mike Kelly,1,Don Matthews,0.32462912797927856,0.018644779920578003
+independent_test,unregistered,United States Congress official portraits,unregistered_test/M001209.jpg,Ben McAdams,1,Joe Carnahan,0.3568583130836487,0.008997440338134766
+independent_test,unregistered,United States Congress official portraits,unregistered_test/B001282.jpg,Andy Barr,1,Lars Von Trier,0.30565860867500305,0.008275359869003296
+independent_test,unregistered,United States Congress official portraits,unregistered_test/D000621.jpg,Ron DeSantis,1,Steve Allee,0.3430778980255127,0.0036376118659973145
+independent_test,unregistered,United States Congress official portraits,unregistered_test/K000392.jpg,David Kustoff,1,Mary Lou Markakis,0.32137399911880493,0.04356956481933594
+independent_test,unregistered,United States Congress official portraits,unregistered_test/W000816.jpg,Roger Williams,1,Baz Luhrmann,0.32260262966156006,0.034204304218292236
+independent_test,unregistered,United States Congress official portraits,unregistered_test/J000290.jpg,Lynn Jenkins,1,Carla Myers,0.3144298493862152,0.00925472378730774
+independent_test,unregistered,United States Congress official portraits,unregistered_test/H001063.jpg,Janice Hahn,1,Larry Donald,0.2768173813819885,0.006128132343292236
+independent_test,unregistered,United States Congress official portraits,unregistered_test/C001078.jpg,Gerald E. Connolly,1,James Brosnahan,0.3213399648666382,0.03236973285675049
+independent_test,unregistered,United States Congress official portraits,unregistered_test/R000589.jpg,E. Scott Rigell,1,Helmut Panke,0.33288171887397766,0.045228004455566406
+independent_test,unregistered,United States Congress official portraits,unregistered_test/J000306.jpg,Mondaire Jones,1,Isaiah Washington,0.3176390528678894,0.01807492971420288
+independent_test,unregistered,United States Congress official portraits,unregistered_test/W000824.jpg,Steve Watkins,1,Chris Pronger,0.3332352638244629,0.0066468119621276855
+independent_test,unregistered,United States Congress official portraits,unregistered_test/B001288.jpg,Cory A. Booker,1,Franco Dragone,0.33386778831481934,0.0422515869140625
+independent_test,unregistered,United States Congress official portraits,unregistered_test/P000609.jpg,Gary J. Palmer,1,Eugene Teslovic,0.32721689343452454,0.022708922624588013
+independent_test,unregistered,United States Congress official portraits,unregistered_test/B001270.jpg,Karen Bass,1,Tara Kirk,0.319884330034256,0.06672218441963196
+independent_test,unregistered,United States Congress official portraits,unregistered_test/D000617.jpg,Suzan K. DelBene,1,Tara VanDerveer,0.3081238865852356,0.03066164255142212
+independent_test,unregistered,United States Congress official portraits,unregistered_test/M001135.jpg,Kathy E. Manning,1,Naomi Bronstein,0.276317298412323,0.019199609756469727
+independent_test,unregistered,United States Congress official portraits,unregistered_test/W000830.jpg,George Whitesides,1,David Caraway,0.31665629148483276,0.016894519329071045
+independent_test,unregistered,United States Congress official portraits,unregistered_test/N000194.jpg,Wiley Nickel,1,Phil Jackson,0.30809730291366577,0.008841246366500854
+independent_test,unregistered,United States Congress official portraits,unregistered_test/C001126.jpg,Mike Carey,1,Manfred Reyes Villa,0.3052394986152649,0.01640695333480835
+independent_test,unregistered,United States Congress official portraits,unregistered_test/H001073.jpg,Will Hurd,1,Ramon Santana,0.346880704164505,0.04132106900215149
+independent_test,unregistered,United States Congress official portraits,unregistered_test/J000304.jpg,Ronny Jackson,1,Pernilla Bjorn,0.3397591710090637,0.003160417079925537
+independent_test,unregistered,United States Congress official portraits,unregistered_test/S001207.jpg,Mikie Sherrill,1,Carly Fiorina,0.3527294993400574,0.08166664838790894
+independent_test,unregistered,United States Congress official portraits,unregistered_test/R000603.jpg,David Rouzer,1,Brandon Larson,0.2779291272163391,0.00014889240264892578
+independent_test,unregistered,United States Congress official portraits,unregistered_test/G000574.jpg,Ruben Gallego,1,Jan Peter Balkenende,0.3133105933666229,0.0031332075595855713
+independent_test,unregistered,United States Congress official portraits,unregistered_test/L000570.jpg,Ben Ray Luján,1,Taoufik Mathlouthi,0.3104889988899231,0.007956862449645996
+independent_test,unregistered,United States Congress official portraits,unregistered_test/M001218.jpg,Richard McCormick,1,Mario Dominguez,0.3665090799331665,0.04688292741775513
+independent_test,unregistered,United States Congress official portraits,unregistered_test/B001292.jpg,"Donald S. Beyer, Jr.",1,Dick Posthumus,0.2943127155303955,0.007568269968032837
+independent_test,unregistered,United States Congress official portraits,unregistered_test/S001190.jpg,Bradley Scott Schneider,1,Jaime Orti,0.33650684356689453,0.04213523864746094
+independent_test,unregistered,United States Congress official portraits,unregistered_test/M001203.jpg,Tom Malinowski,1,Jens Lehmann,0.26936230063438416,0.0007932186126708984
+independent_test,unregistered,United States Congress official portraits,unregistered_test/K000400.jpg,Sydney Kamlager-Dove,1,Intisar Ajouri,0.2880879044532776,0.011306822299957275
+independent_test,unregistered,United States Congress official portraits,unregistered_test/B001264.jpg,Bobby Bright,1,Mike Holmgren,0.36455172300338745,0.011718928813934326
+independent_test,unregistered,United States Congress official portraits,unregistered_test/D000625.jpg,"Daniel M. Donovan, Jr.",1,Peter Mullan,0.3350854516029358,0.002344965934753418
+independent_test,unregistered,United States Congress official portraits,unregistered_test/S001179.jpg,Aaron Schock,1,Mike Richter,0.3117679953575134,0.022773265838623047
+independent_test,unregistered,United States Congress official portraits,unregistered_test/B001317.jpg,Josh Brecheen,1,Jake Brace,0.28787606954574585,0.0037040114402770996
+independent_test,unregistered,United States Congress official portraits,unregistered_test/S001159.jpg,Marilyn Strickland,1,Janice Abreu,0.2429375797510147,0.018087461590766907
+independent_test,unregistered,United States Congress official portraits,unregistered_test/Y000067.jpg,Rudy Yakym III,1,Nick Markakis,0.31878623366355896,0.022157639265060425
+independent_test,unregistered,United States Congress official portraits,unregistered_test/G000564.jpg,Christopher P. Gibson,1,Daniel Darnell,0.3470514416694641,0.013662546873092651
+independent_test,unregistered,United States Congress official portraits,unregistered_test/L000581.jpg,Brenda L. Lawrence,1,Wanda de la Jesus,0.33349716663360596,0.062230050563812256
+independent_test,unregistered,United States Congress official portraits,unregistered_test/L000606.jpg,George Latimer,1,Bustam A Zedan Aljanabi,0.3888901472091675,0.06919318437576294
+independent_test,unregistered,United States Congress official portraits,unregistered_test/G000572.jpg,Pete P. Gallego,1,Francisco Santos,0.3853367567062378,0.00924578309059143
+independent_test,unregistered,United States Congress official portraits,unregistered_test/T000476.jpg,Thom Tillis,1,Roy Blunt,0.31839868426322937,0.01038399338722229
+independent_test,unregistered,United States Congress official portraits,unregistered_test/T000482.jpg,Lori Trahan,1,Dan Ackroyd,0.29731494188308716,0.011645525693893433
+independent_test,unregistered,United States Congress official portraits,unregistered_test/M001179.jpg,Tom Marino,1,Jim Cantalupo,0.33671313524246216,0.0210951566696167
+independent_test,unregistered,United States Congress official portraits,unregistered_test/K000387.jpg,Stephen Knight,1,Robert F Kennedy Jr,0.34293416142463684,0.035992443561553955
+independent_test,unregistered,United States Congress official portraits,unregistered_test/S001201.jpg,Thomas R. Suozzi,1,Michael Richards,0.331915020942688,0.029434621334075928
+independent_test,unregistered,United States Congress official portraits,unregistered_test/L000576.jpg,Billy Long,1,Enrica Fico,0.27412161231040955,0.005493432283401489
+independent_test,unregistered,United States Congress official portraits,unregistered_test/K000383.jpg,"Angus S. King, Jr.",1,Mel Brooks,0.3280322551727295,0.004614979028701782
+independent_test,unregistered,United States Congress official portraits,unregistered_test/M001197.jpg,Martha McSally,1,Janela Jara,0.2974569499492645,0.009953558444976807
+independent_test,unregistered,United States Congress official portraits,unregistered_test/S001177.jpg,Gregorio Kilili Camacho Sablan,1,Lokendra Bahadur Chand,0.356049120426178,0.0629042387008667
+independent_test,unregistered,United States Congress official portraits,unregistered_test/J000302.jpg,John Joyce,1,Jeremy Greenstock,0.2830924987792969,0.013530164957046509
+independent_test,unregistered,United States Congress official portraits,unregistered_test/M001224.jpg,Nathaniel Moran,1,Diana Taylor,0.30056822299957275,0.006296813488006592
+independent_test,unregistered,United States Congress official portraits,unregistered_test/K000405.jpg,Brad Knott,1,Stephen Push,0.3222012519836426,0.015348374843597412
+independent_test,unregistered,United States Congress official portraits,unregistered_test/S001211.jpg,Greg Stanton,1,Steve Spurrier,0.35559719800949097,0.02953469753265381
+independent_test,unregistered,United States Congress official portraits,unregistered_test/S001195.jpg,Jason Smith,1,Ryan Leaf,0.31249621510505676,0.004823356866836548
+independent_test,unregistered,United States Congress official portraits,unregistered_test/M001182.jpg,Mick Mulvaney,1,Rich Brooks,0.38532859086990356,0.0400618314743042
+independent_test,unregistered,United States Congress official portraits,unregistered_test/G000584.jpg,Greg Gianforte,1,Pierce Brosnan,0.31726348400115967,0.018930643796920776
+independent_test,unregistered,United States Congress official portraits,unregistered_test/G000566.jpg,Trey Gowdy,1,Shamai Leibowitz,0.35916656255722046,0.05755770206451416
+independent_test,unregistered,United States Congress official portraits,unregistered_test/L000589.jpg,Debbie Lesko,1,Shirley Jones,0.3235473036766052,0.01125413179397583
+independent_test,unregistered,United States Congress official portraits,unregistered_test/E000301.jpg,Sarah Elfreth,1,Paul Greengrass,0.2759467661380768,0.019589722156524658
+independent_test,unregistered,United States Congress official portraits,unregistered_test/D000618.jpg,Steve Daines,1,Rand Beers,0.3074614107608795,0.020749270915985107
+independent_test,unregistered,United States Congress official portraits,unregistered_test/K000384.jpg,Tim Kaine,1,Jonathan Fine,0.3243197202682495,0.00446927547454834
+independent_test,unregistered,United States Congress official portraits,unregistered_test/E000293.jpg,Elizabeth H. Esty,1,Elisabeth Schumacher,0.2870098352432251,0.011479377746582031
+independent_test,unregistered,United States Congress official portraits,unregistered_test/W000813.jpg,Jackie Walorski,1,Anne Donovan,0.3356950581073761,0.05186617374420166
+independent_test,unregistered,United States Congress official portraits,unregistered_test/S001223.jpg,Emilia Strong Sykes,1,Arnold Scott,0.28641563653945923,0.007925719022750854
+independent_test,unregistered,United States Congress official portraits,unregistered_test/G000569.jpg,Michael G. Grimm,1,Ben Affleck,0.2914953827857971,0.0027168989181518555
+independent_test,unregistered,United States Congress official portraits,unregistered_test/B001301.jpg,Jack Bergman,1,Bernard Law,0.2966462969779968,0.005886644124984741
+independent_test,unregistered,United States Congress official portraits,unregistered_test/J000311.jpg,Brian Jack,1,Rick Stansbury,0.30640333890914917,0.004416465759277344
+independent_test,unregistered,United States Congress official portraits,unregistered_test/M001198.jpg,Roger Marshall,1,Edward Egan,0.30695056915283203,0.001109093427658081
+independent_test,unregistered,United States Congress official portraits,unregistered_test/D000623.jpg,Mark DeSaulnier,1,Michael Sheehan,0.32661211490631104,0.01042291522026062
+independent_test,unregistered,United States Congress official portraits,unregistered_test/C001121.jpg,Jason Crow,1,Percy Gibson,0.3435576260089874,0.0366082489490509
+independent_test,unregistered,United States Congress official portraits,unregistered_test/S001198.jpg,Dan Sullivan,1,Richard Myers,0.31382662057876587,0.02392411231994629
+independent_test,unregistered,United States Congress official portraits,unregistered_test/R000103.jpg,"Matthew M. Rosendale, Sr.",1,Frank Schmoekel,0.3450039327144623,0.014903277158737183
+independent_test,unregistered,United States Congress official portraits,unregistered_test/P000598.jpg,Jared Polis,1,Frank Bell,0.3241751194000244,0.00989598035812378
+independent_test,unregistered,United States Congress official portraits,unregistered_test/R000607.jpg,Francis Rooney,1,Russell Coutts,0.29053443670272827,0.015268445014953613
+independent_test,unregistered,United States Congress official portraits,unregistered_test/M001227.jpg,Jennifer L. McClellan,1,Intisar Ajouri,0.2939075231552124,0.0059659481048583984
+independent_test,unregistered,United States Congress official portraits,unregistered_test/C001097.jpg,Tony Cárdenas,1,Steve Patterson,0.34443235397338867,0.05210930109024048
+independent_test,unregistered,United States Congress official portraits,unregistered_test/F000458.jpg,Stephen Lee Fincher,1,George Karl,0.3294147849082947,0.018649935722351074
+independent_test,unregistered,United States Congress official portraits,unregistered_test/G000600.jpg,Marie Gluesenkamp Perez,1,Suzanne Torrance,0.29963189363479614,0.01837635040283203
+independent_test,unregistered,United States Congress official portraits,unregistered_test/B000740.jpg,Stephanie I. Bice,1,Claudine Farrell,0.3128831386566162,9.632110595703125e-05
+independent_test,unregistered,United States Congress official portraits,unregistered_test/M001212.jpg,Barry Moore,1,Mike Johanns,0.3130798935890198,0.014909535646438599
+independent_test,unregistered,United States Congress official portraits,unregistered_test/S001194.jpg,Brian Schatz,1,Zico,0.332413911819458,0.006971120834350586
+independent_test,unregistered,United States Congress official portraits,unregistered_test/C001131.jpg,Greg Casar,1,Antanas Valionis,0.3020469546318054,0.025160402059555054
+independent_test,unregistered,United States Congress official portraits,unregistered_test/H001047.jpg,James A. Himes,1,Percy Gibson,0.38491564989089966,0.057054728269577026
+independent_test,unregistered,United States Congress official portraits,unregistered_test/M001186.jpg,Peter Meijer,1,Damon van Dam,0.3143150508403778,0.023745685815811157
+independent_test,unregistered,United States Congress official portraits,unregistered_test/B001315.jpg,Nikki Budzinski,1,Heather Willson,0.3149886429309845,0.026865780353546143
+independent_test,unregistered,United States Congress official portraits,unregistered_test/P000617.jpg,Ayanna Pressley,1,Denise Johnson,0.3331240117549896,0.0291576087474823
+independent_test,unregistered,United States Congress official portraits,unregistered_test/K000398.jpg,"Thomas H. Kean, Jr.",1,David Brent,0.32818377017974854,0.02655893564224243
+independent_test,unregistered,United States Congress official portraits,unregistered_test/N000187.jpg,Gloria Negrete McLeod,1,Lima Azimi,0.29760468006134033,0.02025824785232544
+independent_test,unregistered,United States Congress official portraits,unregistered_test/T000481.jpg,Rashida Tlaib,1,Anita DeFrantz,0.28545495867729187,0.012747913599014282
+independent_test,unregistered,United States Congress official portraits,unregistered_test/B001313.jpg,Shontel M. Brown,1,Tom Smothers,0.3017394244670868,0.023808062076568604
+independent_test,unregistered,United States Congress official portraits,unregistered_test/B000825.jpg,Lauren Boebert,1,Amy Brenneman,0.2818461060523987,0.00516781210899353
+independent_test,unregistered,United States Congress official portraits,unregistered_test/B001268.jpg,Scott P. Brown,1,Ricardo Maduro,0.38352474570274353,0.05587539076805115
+independent_test,unregistered,United States Congress official portraits,unregistered_test/K000391.jpg,Raja Krishnamoorthi,1,Mohammed Al-Douri,0.3328815698623657,0.03269076347351074
+independent_test,unregistered,United States Congress official portraits,unregistered_test/B001299.jpg,Jim Banks,1,John Wolf,0.3141968846321106,0.012500584125518799
+independent_test,unregistered,United States Congress official portraits,unregistered_test/S001181.jpg,Jeanne Shaheen,1,Marsha Sharp,0.3241375684738159,0.04681795835494995
+independent_test,unregistered,United States Congress official portraits,unregistered_test/F000246.jpg,Pat Fallon,1,Douglas Gansler,0.3114434480667114,0.007354766130447388
+independent_test,unregistered,United States Congress official portraits,unregistered_test/S001232.jpg,Tim Sheehy,1,Gregory Peck,0.31034141778945923,0.017759710550308228
+independent_test,unregistered,United States Congress official portraits,unregistered_test/T000278.jpg,Tommy Tuberville,1,Tommy Tubberville,0.630852222442627,0.2941285967826843
+independent_test,unregistered,United States Congress official portraits,unregistered_test/J000307.jpg,John James,1,Arthur Johnson,0.32715412974357605,0.017711788415908813
+independent_test,unregistered,United States Congress official portraits,unregistered_test/O000174.jpg,Jon Ossoff,1,Ekke Hard Forberg,0.3279586136341095,0.016594380140304565
+independent_test,unregistered,United States Congress official portraits,unregistered_test/Z000018.jpg,Ryan K. Zinke,1,Sean Combs,0.32046371698379517,0.010861963033676147
+independent_test,unregistered,United States Congress official portraits,unregistered_test/P000599.jpg,Bill Posey,1,Stipe Mesic,0.2987136244773865,0.00701412558555603
+independent_test,unregistered,United States Congress official portraits,unregistered_test/E000294.jpg,Tom Emmer,1,Mike Bair,0.33136647939682007,0.045106589794158936
+independent_test,unregistered,United States Congress official portraits,unregistered_test/P000620.jpg,Brittany Pettersen,1,Jane Clayson,0.27907583117485046,0.010867327451705933
+independent_test,unregistered,United States Congress official portraits,unregistered_test/C001095.jpg,Tom Cotton,1,Janette Husarova,0.337775319814682,0.04046317934989929
+independent_test,unregistered,United States Congress official portraits,unregistered_test/H001085.jpg,Chrissy Houlahan,1,Claudia Pechstein,0.3562276065349579,0.0259648859500885
+independent_test,unregistered,United States Congress official portraits,unregistered_test/N000190.jpg,Ralph Norman,1,Enrique Medina Gomez,0.2953852415084839,0.0036349594593048096
+independent_test,unregistered,United States Congress official portraits,unregistered_test/C001098.jpg,Ted Cruz,1,Ricardo Maduro,0.32319551706314087,0.032667189836502075
+independent_test,unregistered,United States Congress official portraits,unregistered_test/D000630.jpg,Antonio Delgado,1,Vince Carter,0.3697480857372284,0.07790127396583557
+independent_test,unregistered,United States Congress official portraits,unregistered_test/M001190.jpg,Markwayne Mullin,1,Ringo Starr,0.30866357684135437,0.0030890703201293945
+independent_test,unregistered,United States Congress official portraits,unregistered_test/G000595.jpg,Bob Good,1,Job Cohen,0.3579045832157135,0.0457705557346344
+independent_test,unregistered,United States Congress official portraits,unregistered_test/E000292.jpg,William L. Enyart,1,Jacques Rogge,0.30360472202301025,0.025236308574676514
+independent_test,unregistered,United States Congress official portraits,unregistered_test/M001230.jpg,Ryan Mackenzie,1,Brady Rodgers,0.3033570945262909,0.020214110612869263
+independent_test,unregistered,United States Congress official portraits,unregistered_test/F000464.jpg,John J. Faso,1,Gordon Lightfoot,0.2986145615577698,0.005676954984664917
+independent_test,unregistered,United States Congress official portraits,unregistered_test/R000586.jpg,James B. Renacci,1,John Anderson,0.2979387640953064,0.012195616960525513
+independent_test,unregistered,United States Congress official portraits,unregistered_test/A000378.jpg,Cynthia Axne,1,Columba Bush,0.3213147521018982,0.03161945939064026
+independent_test,unregistered,United States Congress official portraits,unregistered_test/C001136.jpg,"Herbert C. Conaway, Jr.",1,Tina Brown,0.2771134376525879,0.0029217004776000977
+independent_test,unregistered,United States Congress official portraits,unregistered_test/G000570.jpg,Frank C. Guinta,1,Robert Lee Yates Jr,0.32262998819351196,0.012620389461517334
+independent_test,unregistered,United States Congress official portraits,unregistered_test/R000605.jpg,Mike Rounds,1,Alex Cejka,0.34469693899154663,0.013000667095184326
+independent_test,unregistered,United States Congress official portraits,unregistered_test/M001176.jpg,Jeff Merkley,1,Eddy Merckx,0.3333510756492615,0.0003941357135772705
+independent_test,unregistered,United States Congress official portraits,unregistered_test/F000469.jpg,Russ Fulcher,1,Randy Travis,0.3792817294597626,0.03612592816352844
+independent_test,unregistered,United States Congress official portraits,unregistered_test/C001087.jpg,"Eric A. ""Rick"" Crawford",1,Hal Sutton,0.2985372543334961,0.003604114055633545
+independent_test,unregistered,United States Congress official portraits,unregistered_test/H001103.jpg,Pablo José Hernández,1,Michael Goldrich,0.27812182903289795,0.011508524417877197
+independent_test,unregistered,United States Congress official portraits,unregistered_test/H001045.jpg,Gregg Harper,1,Chris Penn,0.30666500329971313,0.01170530915260315
+independent_test,unregistered,United States Congress official portraits,unregistered_test/G000577.jpg,Garret Graves,1,Brad Garrett,0.360601544380188,0.05896943807601929
+independent_test,unregistered,United States Congress official portraits,unregistered_test/G000579.jpg,Mike Gallagher,1,Demetrius Ferraciu,0.31569811701774597,0.03010803461074829
+independent_test,unregistered,United States Congress official portraits,unregistered_test/D000610.jpg,Theodore E. Deutch,1,Francis George,0.31576088070869446,0.04344746470451355
+independent_test,unregistered,United States Congress official portraits,unregistered_test/S001202.jpg,Luther Strange,1,Carlos Bianchi,0.2812313437461853,0.0033124685287475586
+independent_test,unregistered,United States Congress official portraits,unregistered_test/M001211.jpg,Mary E. Miller,1,Melissa Joan Hart,0.29545730352401733,0.0006895065307617188
+independent_test,unregistered,United States Congress official portraits,unregistered_test/I000058.jpg,Glenn Ivey,1,Gavyn Arthur,0.29546234011650085,0.01812136173248291
+independent_test,unregistered,United States Congress official portraits,unregistered_test/Y000065.jpg,Ted S. Yoho,1,Manuel Llorente,0.36754071712493896,0.039376020431518555
+independent_test,unregistered,United States Congress official portraits,unregistered_test/L000590.jpg,Susie Lee,1,John Swofford,0.30608436465263367,0.012147873640060425
+independent_test,unregistered,United States Congress official portraits,unregistered_test/C001102.jpg,Curt Clawson,1,Tim Robbins,0.29510754346847534,0.0020426511764526367
+independent_test,unregistered,United States Congress official portraits,unregistered_test/G000599.jpg,Daniel S. Goldman,1,Ann Veneman,0.3620575964450836,0.031049221754074097
+independent_test,unregistered,United States Congress official portraits,unregistered_test/C001123.jpg,"Gilbert Ray Cisneros, Jr.",1,Gary Stevens,0.3006132245063782,0.010175466537475586
+independent_test,unregistered,United States Congress official portraits,unregistered_test/L000580.jpg,Michelle Lujan Grisham,1,Katie Couric,0.4040466547012329,0.10083091259002686
+independent_test,unregistered,United States Congress official portraits,unregistered_test/H000601.jpg,Bill Hagerty,1,Prince Charles,0.33912307024002075,0.05516630411148071
+independent_test,unregistered,United States Congress official portraits,unregistered_test/S001186.jpg,Steve Southerland II,1,Martin Frost,0.3609480857849121,0.039234548807144165
+independent_test,unregistered,United States Congress official portraits,unregistered_test/L000602.jpg,Summer L. Lee,1,Bob Herz,0.30270278453826904,0.008026063442230225
+independent_test,unregistered,United States Congress official portraits,unregistered_test/K000401.jpg,Kevin Kiley,1,Pierre Pettigrew,0.27371060848236084,0.011829644441604614
+independent_test,unregistered,United States Congress official portraits,unregistered_test/R000592.jpg,Todd Rokita,1,Dave Lewis,0.3319748640060425,0.03492942452430725
+independent_test,unregistered,United States Congress official portraits,unregistered_test/D000608.jpg,Kathleen Dahlkemper,1,Kathy Gannon,0.39122724533081055,0.08172088861465454
+independent_test,unregistered,United States Congress official portraits,unregistered_test/S001191.jpg,Kyrsten Sinema,1,Tara Dawn Christensen,0.33342891931533813,0.026602119207382202
+independent_test,unregistered,United States Congress official portraits,unregistered_test/F000466.jpg,Brian K. Fitzpatrick,1,Andy Garcia,0.3438029885292053,0.03245490789413452
+independent_test,unregistered,United States Congress official portraits,unregistered_test/B001304.jpg,Anthony G. Brown,1,Frank Van Ecke,0.3498266339302063,0.015358984470367432
+independent_test,unregistered,United States Congress official portraits,unregistered_test/R000588.jpg,Cedric L. Richmond,1,Greg Frers,0.27687883377075195,0.007159709930419922
+independent_test,unregistered,United States Congress official portraits,unregistered_test/M001174.jpg,Michael McMahon,1,Gavyn Arthur,0.31059524416923523,0.00607946515083313
+independent_test,unregistered,United States Congress official portraits,unregistered_test/G000578.jpg,Matt Gaetz,1,Thomas Watjen,0.2981818914413452,0.020609527826309204
+independent_test,unregistered,United States Congress official portraits,unregistered_test/H001061.jpg,John Hoeven,1,Iain Anderson,0.38522037863731384,0.08526074886322021
+independent_test,unregistered,United States Congress official portraits,unregistered_test/M001181.jpg,Patrick Meehan,1,Frank Abagnale Jr,0.3086242079734802,0.01775437593460083
+independent_test,unregistered,United States Congress official portraits,unregistered_test/G000581.jpg,Vicente Gonzalez,1,Muhammad Ali,0.33618247509002686,0.014165133237838745
+independent_test,unregistered,United States Congress official portraits,unregistered_test/B001277.jpg,Richard Blumenthal,1,Robert Morvillo,0.33187341690063477,0.014193475246429443
+independent_test,unregistered,United States Congress official portraits,unregistered_test/H001071.jpg,Jody B. Hice,1,Lincoln Chafee,0.31399667263031006,0.007623732089996338
+independent_test,unregistered,United States Congress official portraits,unregistered_test/C001114.jpg,John R. Curtis,1,Peter Mullan,0.3017438054084778,0.016693979501724243
+independent_test,unregistered,United States Congress official portraits,unregistered_test/E000071.jpg,Jake Ellzey,1,Michael Richards,0.28951698541641235,0.00043779611587524414
+independent_test,unregistered,United States Congress official portraits,unregistered_test/J000305.jpg,Sara Jacobs,1,Hugh Campbell,0.24113492667675018,0.0002642124891281128
+independent_test,unregistered,United States Congress official portraits,unregistered_test/J000297.jpg,Evan H. Jenkins,1,Michael Smith Foster,0.300734281539917,0.011590421199798584
+independent_test,unregistered,United States Congress official portraits,unregistered_test/R000594.jpg,Jon Runyan,1,Dean Sheremet,0.30890730023384094,0.011746317148208618
+independent_test,unregistered,United States Congress official portraits,unregistered_test/S001220.jpg,Dale W. Strong,1,Bob Herz,0.3123078942298889,0.0006382465362548828
+independent_test,unregistered,United States Congress official portraits,unregistered_test/R000593.jpg,Dennis A. Ross,1,Milan Kucan,0.3506036102771759,0.06275960803031921
+independent_test,unregistered,United States Congress official portraits,unregistered_test/L000599.jpg,Michael Lawler,1,Hushiar Zebari,0.3204849362373352,0.04523986577987671
+independent_test,unregistered,United States Congress official portraits,unregistered_test/H001065.jpg,George Holding,1,Iain Richmond,0.354244589805603,0.0072692930698394775
+independent_test,unregistered,United States Congress official portraits,unregistered_test/P000610.jpg,Stacey E. Plaskett,1,Natalie Cole,0.3522026836872101,0.044438332319259644
+independent_test,unregistered,United States Congress official portraits,unregistered_test/R000606.jpg,Jamie Raskin,1,Felipe Fernandez,0.279349684715271,0.012198954820632935
+independent_test,unregistered,United States Congress official portraits,unregistered_test/N000184.jpg,Kristi L. Noem,1,Sherry Fisher,0.32039085030555725,0.03697562217712402
+independent_test,unregistered,United States Congress official portraits,unregistered_test/L000578.jpg,Doug LaMalfa,1,Joshua Davey,0.28833016753196716,0.006256699562072754
+independent_test,unregistered,United States Congress official portraits,unregistered_test/B001302.jpg,Andy Biggs,1,Richard Chamberlain,0.3394356667995453,0.051771700382232666
+independent_test,unregistered,United States Congress official portraits,unregistered_test/S001203.jpg,Tina Smith,1,Leni Bjorklund,0.3331029415130615,0.07168805599212646
+independent_test,unregistered,United States Congress official portraits,unregistered_test/P000619.jpg,Mary Sattler Peltola,1,Charlie Zaa,0.3292422294616699,0.02149069309234619
+independent_test,unregistered,United States Congress official portraits,unregistered_test/A000376.jpg,Colin Z. Allred,1,Jose Luis Chilavert,0.4387086033821106,0.06554979085922241
+independent_test,unregistered,United States Congress official portraits,unregistered_test/C001081.jpg,Mark S. Critz,1,George Pataki,0.3471856415271759,0.0104236900806427
+independent_test,unregistered,United States Congress official portraits,unregistered_test/W000826.jpg,Susan Wild,1,Enrica Fico,0.3841817080974579,0.07673841714859009
+independent_test,unregistered,United States Congress official portraits,unregistered_test/M001210.jpg,Gregory F. Murphy,1,Jon Corzine,0.3135383129119873,0.006831645965576172
+independent_test,unregistered,United States Congress official portraits,unregistered_test/A000375.jpg,Jodey C. Arrington,1,Jose Miguel Aleman,0.3537348508834839,0.06010031700134277
+independent_test,unregistered,United States Congress official portraits,unregistered_test/B001286.jpg,Cheri Bustos,1,Stephanie Zimbalist,0.27934157848358154,0.008269011974334717
+independent_test,unregistered,United States Congress official portraits,unregistered_test/B001281.jpg,Joyce Beatty,1,Natalie Cole,0.4104478061199188,0.12811169028282166
+independent_test,unregistered,United States Congress official portraits,unregistered_test/M001136.jpg,Lisa C. McClain,1,Teresa Heinz Kerry,0.35123175382614136,0.0028826892375946045
+independent_test,unregistered,United States Congress official portraits,unregistered_test/B001291.jpg,Brian Babin,1,George Voinovich,0.31504103541374207,0.017222732305526733
+independent_test,unregistered,United States Congress official portraits,unregistered_test/H001051.jpg,Richard L. Hanna,1,Oleg Romantsev,0.35800671577453613,0.03274446725845337
+independent_test,unregistered,United States Congress official portraits,unregistered_test/F000481.jpg,Shomari Figures,1,Paul Vathis,0.3195650279521942,0.01011928915977478
+independent_test,unregistered,United States Congress official portraits,unregistered_test/E000235.jpg,Mike Ezell,1,Gordon Cooper,0.3619830310344696,0.04877963662147522

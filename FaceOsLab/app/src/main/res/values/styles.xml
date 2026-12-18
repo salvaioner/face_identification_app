@@ -1,11 +1,11 @@
 <resources>
     <string name="app_name">眸界智识</string>
     <style name="AppTheme" parent="android:style/Theme.Material.NoActionBar">
-        <item name="android:fontFamily">sans</item>
+        <item name="android:fontFamily">sans-serif</item>
         <item name="android:windowLightStatusBar">false</item>
-        <item name="android:windowBackground">#0D0F1A</item>
-        <item name="android:statusBarColor">#0D0F1A</item>
-        <item name="android:navigationBarColor">#0D0F1A</item>
-        <item name="android:colorAccent">#7C9BFF</item>
+        <item name="android:windowBackground">#0A1224</item>
+        <item name="android:statusBarColor">#00000000</item>
+        <item name="android:navigationBarColor">#00000000</item>
+        <item name="android:colorAccent">#84BDFF</item>
     </style>
 </resources>

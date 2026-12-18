@@ -1,0 +1,50 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path android:pathData="M0,0h108v108h-108z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="linear"
+                android:startX="10"
+                android:startY="8"
+                android:endX="98"
+                android:endY="100">
+                <item android:offset="0.0" android:color="#FF08132B" />
+                <item android:offset="0.48" android:color="#FF182247" />
+                <item android:offset="1.0" android:color="#FF3A1E36" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <path android:pathData="M54,54m-46,0a46,46 0 1,1 92,0a46,46 0 1,1 -92,0">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="radial"
+                android:centerX="54"
+                android:centerY="50"
+                android:gradientRadius="48">
+                <item android:offset="0.0" android:color="#387EB6FF" />
+                <item android:offset="0.58" android:color="#1AFFB89E" />
+                <item android:offset="1.0" android:color="#00000000" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <!-- Subtle outer cosmic star-trail rings -->
+    <path
+        android:strokeColor="#22A8D5FF"
+        android:strokeWidth="1.1"
+        android:strokeLineCap="round"
+        android:pathData="M18,40A38.5,38.5 0 0,1 86,32" />
+    <path
+        android:strokeColor="#24FFD4B8"
+        android:strokeWidth="1.1"
+        android:strokeLineCap="round"
+        android:pathData="M90,68A38.5,38.5 0 0,1 22,76" />
+    <path
+        android:strokeColor="#18A8D5FF"
+        android:strokeWidth="0.9"
+        android:strokeLineCap="round"
+        android:pathData="M12,56A42.5,42.5 0 0,1 52,11.5" />
+</vector>
